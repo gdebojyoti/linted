@@ -4,6 +4,7 @@ import { LiveMessage } from "@/components/common/live-message";
 import { Notice } from "@/components/common/notice";
 import { Button } from "@/components/ui/button";
 import type { DropSide } from "@/components/common/drag/use-reorderable";
+import { useEditorSettings } from "@/components/editor/settings/use-editor-settings";
 import { useTheme } from "@/components/editor/theme/use-theme";
 import {
   canMoveSection,
@@ -62,6 +63,7 @@ const FOCUS_AFTER: Record<SectionMoveDirection, SectionMoveDirection> = {
  */
 export function LayoutPane({ resume, onEdit }: { resume: Resume; onEdit: (edit: ResumeEdit) => void }) {
   const theme = useTheme(resume.themeSettings.themeId);
+  const { arrowButtons } = useEditorSettings();
   const [lastAction, setLastAction] = useState<LastAction>(null);
   /** The chip just moved by an arrow, and the arrow it should focus once it's drawn again. */
   const focusAfterMove = useRef<{ sectionId: string; direction: SectionMoveDirection } | null>(null);
@@ -188,8 +190,10 @@ export function LayoutPane({ resume, onEdit }: { resume: Resume; onEdit: (edit: 
       </div>
       <p className="flex items-start gap-2.5 text-[12.5px] leading-normal text-ink-muted">
         <Info aria-hidden="true" className="mt-px size-4 shrink-0" />
-        Drag a section to move it, or point to it or Tab to it and use its arrows. Empty and disabled sections can be placed too; they
-        won&apos;t appear in your resume. Switching theme resets this layout to the new theme&apos;s default.
+        {arrowButtons
+          ? "Use a section's arrows to move it."
+          : "Drag a section to move it, or turn on arrow buttons in Settings."}{" "}
+        Empty and disabled sections can be placed too; they won&apos;t appear in your resume. Switching theme resets this layout to the new theme&apos;s default.
       </p>
       <LiveMessage message={announcement()} />
     </div>

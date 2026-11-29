@@ -4,25 +4,28 @@ import { DropMarker } from "@/components/common/drag/drop-marker";
 import { MoveArrows } from "@/components/common/drag/move-arrows";
 import { useReorderable } from "@/components/common/drag/use-reorderable";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useEditorSettings } from "@/components/editor/settings/use-editor-settings";
 import { DeleteEntryButton } from "./delete-entry-button";
 import type { EntryHeading } from "./entry-name";
 import type { RowReorder } from "@/components/common/drag/row-reorder";
 import { ExpandButton } from "./expand-button";
 import { isControlClick } from "./is-control-click";
-import { arrowsOnHoverOrFocusClass, movableRowClass } from "@/components/common/drag/movable-row-classes";
+import { movableRowClass } from "@/components/common/drag/movable-row-classes";
 
 /**
  * An Entry with many fields (a job, a project, a degree) as a card: a header
  * line with its grip, its Enabled checkbox, its heading (e.g. the company in
- * bold and the role in grey), its move arrows, its delete button and a chevron. Clicking anywhere on the
+ * bold and the role in grey), its move arrows in place of the grip, its
+ * delete button and a chevron. Clicking anywhere on the
  * line opens or closes its fields, except on its controls; keyboard and
  * screen reader users get the chevron button. Whether it's open is up to the
  * parent, which keeps one card open at a time. The heading is grey
  * while the Entry is Disabled.
  *
- * Open or closed, the card is dragged by its grip, within its Section; a
- * marker shows where it will land. Its arrows are the keyboard path: they
- * show while the pointer is over the card or focus is in it.
+ * Open or closed, the card is moved within its Section one of two ways, as
+ * the Editor Settings say: dragged by its grip, with a marker showing where
+ * it will land, or, with arrow buttons on, by its arrows, and then it has
+ * no grip.
  *
  * A card takes drops over its own half of the gap either side, past its
  * 1px border (see movable-row-classes), so no drop between cards is lost.
@@ -54,18 +57,22 @@ export function EntryCard({
   children: ReactNode;
 }) {
   const bodyId = useId();
-  const { ref, handleRef, dragging, dropSide } = useReorderable<HTMLLIElement>(reorder);
+  const { arrowButtons } = useEditorSettings();
+  const { ref, handleRef, dragging, dropSide } = useReorderable<HTMLLIElement>({
+    ...reorder,
+    draggable: !arrowButtons,
+  });
 
   return (
     <li
       ref={ref}
-      className={`${movableRowClass("entry", dragging)} before:inset-x-0 rounded-lg border border-line bg-surface before:-inset-y-[calc(var(--row-gap)/2_+_1px)]`}
+      className={`${movableRowClass(dragging)} before:inset-x-0 rounded-lg border border-line bg-surface before:-inset-y-[calc(var(--row-gap)/2_+_1px)]`}
     >
       <div
         onClick={(event) => !isControlClick(event) && onToggle()}
         className="flex min-h-12 cursor-pointer items-center gap-2.5 pr-1 pl-2 select-none"
       >
-        <DragGrip ref={handleRef} />
+        {!arrowButtons && <DragGrip ref={handleRef} />}
         <Checkbox
           checked={enabled}
           onCheckedChange={(checked) => onEnabledChange(checked)}
@@ -82,12 +89,7 @@ export function EntryCard({
           )}
         </div>
         {meta && <div className="shrink-0 text-xs text-ink-meta">{meta}</div>}
-        <MoveArrows
-          name={name}
-          canMove={reorder.canMove}
-          onMove={reorder.onMove}
-          className={arrowsOnHoverOrFocusClass("entry")}
-        />
+        {arrowButtons && <MoveArrows name={name} canMove={reorder.canMove} onMove={reorder.onMove} />}
         <DeleteEntryButton label={`Delete ${name}`} onClick={onDelete} />
         <ExpandButton expanded={expanded} onClick={onToggle} controls={bodyId} name={name} />
       </div>

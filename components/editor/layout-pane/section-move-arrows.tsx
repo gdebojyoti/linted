@@ -4,28 +4,24 @@ import type { SectionMoveDirection } from "@/lib/resume/layout";
 import { ZONE_WORDS } from "./zone-words";
 
 /**
- * A Section chip's arrows, the keyboard path for moving it: left, up, down,
+ * A Section chip's arrows, for moving it without dragging: left, up, down,
  * right, as in the design. Up and down are always there, disabled where the
  * move can't happen. Left and right show only where they can move the
  * Section (#108): left in main, right in the sidebar, neither in Ledger.
- * `className` sets when they show, e.g. only while the chip is pointed at or
- * has focus.
  */
 export function SectionMoveArrows({
   name,
   canMove,
   onMove,
-  className = "",
   ref,
 }: {
   name: string;
   canMove: (direction: SectionMoveDirection) => boolean;
   onMove: (direction: SectionMoveDirection) => void;
-  className?: string;
   ref?: Ref<HTMLDivElement>;
 }) {
   return (
-    <div ref={ref} className={`relative flex shrink-0 gap-px ${className}`}>
+    <div ref={ref} className="relative flex shrink-0 gap-px">
       {canMove("left") && (
         <MoveButton
           direction="left"

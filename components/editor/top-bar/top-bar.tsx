@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EditorTabList } from "@/components/editor/tabs/editor-tab-list";
 import { ResumeTitleEditor } from "./resume-title-editor";
+import { SettingsButton } from "./settings-button";
 
 type TopBarProps =
   /** The Resume is being read: a skeleton for its title, and the buttons disabled. */
@@ -62,6 +63,7 @@ export function TopBar(props: TopBarProps) {
 
       {props.status !== "missing" && (
         <div className="flex items-center gap-2.5">
+          <SettingsButton disabled={!ready} />
           <Button
             variant="outline"
             size="lg"
