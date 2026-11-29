@@ -109,3 +109,9 @@ _Avoid_: Arrangement, placement, order
 **Export**:
 Producing a PDF of a Resume's Enabled Content in its Theme.
 _Avoid_: Download, print
+
+### The editor
+
+**Editor Settings**:
+How the editor behaves, such as whether Sections, Entries and Bullets are moved with arrow buttons or by dragging. Chosen in the editor's Settings dialog, kept in this browser and the same for every Resume. Not part of any Resume, so they aren't exported or duplicated with one, and are unrelated to Theme Settings.
+_Avoid_: Preferences, options, Theme Settings

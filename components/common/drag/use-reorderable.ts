@@ -31,6 +31,8 @@ function isRow(data: Record<string | symbol, unknown>): data is RowData {
  *
  * `onDragChange` hears when the row starts and stops being dragged, for
  * rows that go with it (a Bullet's children).
+ *
+ * With `draggable` false, the row can't be dragged or dropped on.
  */
 export function useReorderable<T extends HTMLElement>({
   group,
@@ -38,12 +40,14 @@ export function useReorderable<T extends HTMLElement>({
   accepts,
   onDrop,
   onDragChange,
+  draggable: canDrag = true,
 }: {
   group: string;
   id: string;
   accepts: (sourceId: string, side: DropSide) => boolean;
   onDrop: (sourceId: string, side: DropSide) => void;
   onDragChange?: (dragging: boolean) => void;
+  draggable?: boolean;
 }) {
   const ref = useRef<T>(null);
   const handleRef = useRef<HTMLElement>(null);
@@ -64,7 +68,7 @@ export function useReorderable<T extends HTMLElement>({
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || !canDrag) return;
     const handle = handleRef.current;
     const data: RowData = { [ROW]: true, group, id };
     return combine(
@@ -93,7 +97,7 @@ export function useReorderable<T extends HTMLElement>({
         },
       }),
     );
-  }, [group, id]);
+  }, [group, id, canDrag]);
 
   return { ref, handleRef, dragging, dropSide };
 }

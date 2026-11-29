@@ -74,10 +74,11 @@ const eslintConfig = defineConfig([
     },
   },
   // Only the localStorage Resume store may touch localStorage (ADR 0002), so
-  // swapping it for IndexedDB later changes one file.
+  // swapping it for IndexedDB later changes one file. The Editor Settings
+  // store is the one other exception: they stay in localStorage (ADR 0008).
   {
     files: ["**/*.{ts,tsx}"],
-    ignores: ["lib/storage/local-storage-resume-store.ts"],
+    ignores: ["lib/storage/local-storage-resume-store.ts", "lib/storage/editor-settings-store.ts"],
     rules: {
       "no-restricted-globals": ["error", { name: "localStorage", message: useResumeStore }],
       "no-restricted-properties": [

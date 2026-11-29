@@ -2,7 +2,7 @@ import { IndentDecrease, IndentIncrease } from "lucide-react";
 import { useId } from "react";
 import { DragGrip } from "@/components/common/drag/drag-grip";
 import { DropMarker } from "@/components/common/drag/drop-marker";
-import { arrowsOnHoverOrFocusClass, movableRowClass } from "@/components/common/drag/movable-row-classes";
+import { movableRowClass } from "@/components/common/drag/movable-row-classes";
 import { MoveArrows } from "@/components/common/drag/move-arrows";
 import type { RowReorder } from "@/components/common/drag/row-reorder";
 import { useReorderable } from "@/components/common/drag/use-reorderable";
@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { brokenLinks } from "@/lib/prose/parse-prose";
 import type { BulletLine } from "@/lib/resume/bullet-lines";
+import { useEditorSettings } from "@/components/editor/settings/use-editor-settings";
 import { BrokenLinksMessage } from "./broken-links-message";
 import { DeleteEntryButton } from "./delete-entry-button";
 
@@ -25,11 +26,12 @@ import { DeleteEntryButton } from "./delete-entry-button";
  * which has nothing above it) or un-nests a child; staying the same button
  * keeps focus on it as the Bullet moves.
  *
- * It's dragged by its grip within its Entry, with a marker showing where it
- * will land, or moved with its arrows, the keyboard path, which show while
- * the pointer is over the row or focus is in it. A top-level Bullet takes
- * its children along, so they fade with it while it's dragged (`faded`). A
- * child Bullet's row takes drops over its indent too, so no drop is lost.
+ * It's moved within its Entry one of two ways, as the Editor Settings say:
+ * dragged by its grip, with a marker showing where it will land, or, with
+ * arrow buttons on, by its arrows, and then it has no grip. A top-level
+ * Bullet takes its children along, so they fade with it while it's dragged
+ * (`faded`). A child Bullet's row takes drops over its indent too, so no
+ * drop is lost.
  *
  * Bullets have no line breaks (#75): Enter adds the next Bullet, and Enter
  * with Shift or another modifier does nothing. Line breaks already in the
@@ -66,7 +68,12 @@ export function BulletRow({
   autoFocus?: boolean;
 }) {
   const errorId = useId();
-  const { ref, handleRef, dragging, dropSide } = useReorderable<HTMLLIElement>({ ...reorder, onDragChange });
+  const { arrowButtons } = useEditorSettings();
+  const { ref, handleRef, dragging, dropSide } = useReorderable<HTMLLIElement>({
+    ...reorder,
+    onDragChange,
+    draggable: !arrowButtons,
+  });
   const { bullet, number, nested, canNest, parentEnabled } = line;
   const name = `Bullet ${number}`;
   const broken = brokenLinks(bullet.text);
@@ -75,13 +82,13 @@ export function BulletRow({
   return (
     <li
       ref={ref}
-      className={`${movableRowClass("bullet", dragging || faded)} py-1 before:inset-y-0 before:right-0 ${
+      className={`${movableRowClass(dragging || faded)} py-1 before:inset-y-0 before:right-0 ${
         nested ? "ml-6.5 border-l border-line pl-2.5 before:-left-6.75" : "before:left-0"
       }`}
     >
       <div className="flex items-start gap-2">
         <div className="flex h-9 shrink-0 items-center gap-2">
-          <DragGrip ref={handleRef} />
+          {!arrowButtons && <DragGrip ref={handleRef} />}
           <Checkbox
             checked={bullet.enabled}
             onCheckedChange={(enabled) => onEnabledChange(enabled)}
@@ -109,12 +116,7 @@ export function BulletRow({
           <BrokenLinksMessage id={errorId} links={broken} />
         </div>
         <div className="flex h-9 shrink-0 items-center">
-          <MoveArrows
-            name={name}
-            canMove={reorder.canMove}
-            onMove={reorder.onMove}
-            className={arrowsOnHoverOrFocusClass("bullet")}
-          />
+          {arrowButtons && <MoveArrows name={name} canMove={reorder.canMove} onMove={reorder.onMove} />}
           <Button
             variant="ghost"
             size="icon-sm"

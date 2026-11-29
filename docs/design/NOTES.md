@@ -178,6 +178,27 @@ Where we build something different from `PreviewTwoCol`:
 
 **While the Resume loads**, the Content skeleton is a row of grey chips with a heading below them.
 
+## The Settings dialog (`linted-settings-dialog/`)
+
+`linted-settings-dialog/` is a seventh Claude Design export: a gear button in the editor's top bar, just left of Duplicate, opens **Settings**. Its one setting so far is **"Reorder with arrow buttons"**, under the group label "Editing". The setting is saved in this browser (localStorage) and used for every Resume; it isn't part of a Resume. Its own `README.md` describes the layout. Everything above about colours and fonts applies. Where we build something different:
+
+| The design shows | Build this instead |
+|---|---|
+| A Pine green switch | **Amethyst**, like the rest of the app |
+| Geist | **Open Sans** everywhere |
+| A hand-built dialog and switch | shadcn's **Dialog**, styled like the title dialog, and shadcn's **Switch**, as in the Content tab |
+| A "Settings" tooltip on the gear button | **No tooltip**: the button's `aria-label` only |
+| A `#45453F` gear | **The ink colour**, like the Duplicate button's text |
+| 34px top-bar buttons | Button's **set sizes**: `icon-lg` (36px) for the gear, like the other top-bar buttons (`lg`) |
+| Off: drag handles, and arrows on hover or focus. On: arrows always visible, no drag handles | **Off (the default): drag handles only, no arrows. On: arrows always visible, no drag handles.** A row never has both |
+| The setting covering Bullets and Layout chips | **Entries too**: the Experience, Education, Project and Custom cards and the Skills and Summary rows. Positions have neither, as today |
+| Layout chips dragged by their body | **With the switch on, nothing can be dragged**, Layout chips included |
+| "Bullets and Sections get arrow buttons that are always visible, instead of drag handles." | **"Move Sections, Entries and Bullets with arrow buttons instead of dragging them."** |
+
+**The Layout tab's footer note** starts "Drag a section to move it, or turn on arrow buttons in Settings." with the switch off, and "Use a section's arrows to move it." with it on. The rest of the note is as before.
+
+**With the switch off, nothing can be reordered from the keyboard or with a screen reader**, since the arrows are the only way to. This is noted on #125.
+
 ## The delete confirmation (no design yet)
 
 "Delete resume" in a row's "…" menu (#13) asks first, in shadcn's **Alert Dialog** styled like the title dialog: same width, radius, shadow and footer strip. It reads "Delete resume?" and "“<title>” will be deleted from this browser. This can't be undone.", with **Cancel** and a red **Delete resume** button. Focus starts on Cancel, and clicking outside doesn't close it. Replace this with a Claude Design export when there is one.
