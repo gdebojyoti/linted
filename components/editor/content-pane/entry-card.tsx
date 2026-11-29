@@ -63,7 +63,7 @@ export function EntryCard({
     >
       <div
         onClick={(event) => !isControlClick(event) && onToggle()}
-        className="flex min-h-11 cursor-pointer items-center gap-2.5 pr-1 pl-2 select-none"
+        className="flex min-h-12 cursor-pointer items-center gap-2.5 pr-1 pl-2 select-none"
       >
         <DragGrip ref={handleRef} />
         <Checkbox

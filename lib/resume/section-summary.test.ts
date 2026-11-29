@@ -80,9 +80,9 @@ describe("entrySummary", () => {
     expect(entrySummary(headerOf(resume))).toBe("2 of 4 entries");
   });
 
-  test("the Header's name comes first", () => {
+  test("the Header's name isn't shown", () => {
     const resume = updateHeader(withEmail(), { name: "Asha Rao" });
-    expect(entrySummary(headerOf(resume))).toBe("Asha Rao · 1 of 3 entries");
+    expect(entrySummary(headerOf(resume))).toBe("1 of 3 entries");
   });
 
   test("disabling the Header doesn't change the count of its items", () => {
@@ -90,12 +90,53 @@ describe("entrySummary", () => {
     expect(entrySummary(header)).toBe("1 of 3 entries");
   });
 
-  test("other Sections count all their Entries", () => {
-    const resume = newResume();
-    expect(entrySummary(sectionOf(resume, "skills"))).toBe("No entries");
+  test("a Header with no contact items has none added yet", () => {
+    expect(entrySummary({ ...headerOf(newResume()), entries: [] })).toBe("No entries added yet");
+  });
 
+  test("a Header whose contact items will all be shown counts them only once", () => {
+    const resume = withEmail();
+    const header = { ...headerOf(resume), entries: headerOf(resume).entries.filter((e) => e.kind === "email") };
+    expect(entrySummary(header)).toBe("1 entry");
+  });
+
+  test("a Section with no Entries has none added yet", () => {
+    expect(entrySummary(sectionOf(newResume(), "skills"))).toBe("No entries added yet");
+  });
+
+  test("other Sections count the Entries that will be shown, out of all of them", () => {
+    const summary = {
+      ...sectionOf(newResume(), "summary"),
+      entries: [
+        { id: "s1", enabled: true, text: "Backend engineer." },
+        { id: "s2", enabled: true, text: "Platform engineer." },
+        { id: "s3", enabled: false, text: "Filled in but Disabled." },
+        { id: "s4", enabled: true, text: "   " },
+      ],
+    } as Section;
+    expect(entrySummary(summary)).toBe("2 of 4 entries");
+  });
+
+  test("when every Entry will be shown, only the total is given", () => {
+    const summary = {
+      ...sectionOf(newResume(), "summary"),
+      entries: [
+        { id: "s1", enabled: true, text: "Backend engineer." },
+        { id: "s2", enabled: true, text: "Platform engineer." },
+      ],
+    } as Section;
+    expect(entrySummary(summary)).toBe("2 entries");
+    expect(entrySummary({ ...summary, entries: summary.entries.slice(0, 1) } as Section)).toBe("1 entry");
+  });
+
+  test("new, Empty Entries aren't counted as shown", () => {
+    const resume = newResume();
     const skillsId = sectionOf(resume, "skills").id;
-    const twoEntries = addEntry(addEntry(resume, skillsId), skillsId);
-    expect(entrySummary(sectionOf(twoEntries, "skills"))).toBe("2 entries");
+    expect(entrySummary(sectionOf(addEntry(addEntry(resume, skillsId), skillsId), "skills"))).toBe("0 of 2 entries");
+  });
+
+  test("disabling a Section doesn't change the count of its Entries", () => {
+    const summary = sectionOf(filled({ summaryEnabled: false }), "summary");
+    expect(entrySummary(summary)).toBe("1 entry");
   });
 });

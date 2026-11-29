@@ -1,28 +1,34 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { LeftPane } from "@/components/editor/left-pane";
 
-/** Title widths for the six Default Sections every Resume has, so the rows look like them. */
-const TITLE_WIDTHS = ["w-14", "w-18", "w-22", "w-17", "w-12", "w-21"];
+/** Chip widths for the six Default Sections every Resume has, then "Add", so the chips look like them. */
+const CHIP_WIDTHS = ["w-16", "w-18", "w-22", "w-19", "w-15", "w-21", "w-14"];
 
 /**
- * The Content pane while the Resume is read: one row for each Default
- * Section, shaped like the real ones. Screen readers hear "Loading resume…".
+ * The Content pane while the Resume is read: a row of chips shaped like the
+ * real ones, and the selected Section's heading below them. Screen readers
+ * hear "Loading resume…".
  */
 export function ContentPaneSkeleton() {
   return (
     <LeftPane>
-      <div className="flex grow flex-col gap-2 px-6 pt-4 pb-8">
-        <p role="status" className="sr-only">
-          Loading resume…
-        </p>
-        <ul aria-hidden="true" className="flex flex-col gap-2">
-          {TITLE_WIDTHS.map((width) => (
-            <li key={width} className="flex min-h-12 items-center gap-2.5 rounded-lg border border-line pr-2 pl-3">
-              <Skeleton className="size-4 rounded-sm" />
-              <Skeleton className={`h-3.5 ${width}`} />
-            </li>
+      <p role="status" className="sr-only">
+        Loading resume…
+      </p>
+      <div aria-hidden="true" className="flex grow flex-col">
+        <div className="flex shrink-0 flex-wrap gap-1.5 border-b border-line px-4 py-3">
+          {CHIP_WIDTHS.map((width, index) => (
+            <Skeleton key={index} className={`h-7 rounded-full ${width}`} />
           ))}
-        </ul>
+        </div>
+        <div className="mt-1 flex min-h-13 items-center gap-3 px-6 pt-2">
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-4.5 w-20" />
+            <Skeleton className="h-3 w-24" />
+          </div>
+          <span className="grow" />
+          <Skeleton className="h-5 w-32" />
+        </div>
       </div>
     </LeftPane>
   );

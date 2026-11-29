@@ -47,7 +47,7 @@ export function PositionCard({
     <li className="rounded-lg border border-line bg-surface-nested">
       <div
         onClick={(event) => !isControlClick(event) && onToggle()}
-        className="flex min-h-11 cursor-pointer items-center gap-2.5 pr-1 pl-3 select-none"
+        className="flex min-h-10 cursor-pointer items-center gap-2.5 pr-1 pl-3 select-none"
       >
         <Checkbox
           checked={position.enabled}

@@ -96,6 +96,16 @@ export function hasShownContent(section: Section): boolean {
 }
 
 /**
+ * How many of this Section's Entries (for the Header, its contact items)
+ * would be drawn if the Section were Enabled: Enabled and not Empty. Uses
+ * the same rule as the rendering itself.
+ */
+export function shownEntryCount(section: Section): number {
+  if (section.type === "header") return section.entries.filter(isContactShown).length;
+  return renderSection({ ...section, enabled: true })?.entries.length ?? 0;
+}
+
+/**
  * Whether this contact item is drawn when its Header is: it is Enabled and
  * not Empty. Uses the same rule as the rendering itself, so the two can't differ.
  */

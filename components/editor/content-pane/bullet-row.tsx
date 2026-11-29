@@ -117,7 +117,7 @@ export function BulletRow({
           />
           <Button
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             onClick={nested ? onUnnest : onNest}
             disabled={!nested && !canNest}
             aria-label={nested ? `Un-nest ${name}` : `Nest ${name}`}

@@ -1,7 +1,7 @@
 /**
- * The chevron that opens and closes a Section's or an Entry's fields.
- * `name` completes its label for screen readers: "Expand Experience",
- * "Collapse Paystream entry".
+ * The chevron that opens and closes an Entry's or a Position's fields.
+ * `name` completes its label for screen readers: "Expand Paystream entry",
+ * "Collapse Staff Engineer position".
  */
 export function ExpandButton({
   expanded,
@@ -22,7 +22,7 @@ export function ExpandButton({
       aria-expanded={expanded}
       aria-controls={controls}
       aria-label={`${expanded ? "Collapse" : "Expand"} ${name}`}
-      className="flex size-8 shrink-0 items-center justify-center rounded-sm text-ink-muted hover:bg-subtle"
+      className="flex size-7 shrink-0 items-center justify-center rounded-sm text-ink-muted hover:bg-subtle"
     >
       <svg
         width="16"

@@ -1,5 +1,5 @@
 import { formatCount } from "@/lib/format/count";
-import { isContactShown, renderableView } from "./renderable-view";
+import { renderableView, shownEntryCount } from "./renderable-view";
 import type { Resume, Section } from "./types";
 
 /**
@@ -13,18 +13,17 @@ export function sectionSummary(resume: Resume): string {
 }
 
 /**
- * The short description next to a Section's title in the Content pane, e.g.
- * "2 entries". The Header's reads "Asha Rao · 1 of 3 entries", counting the
- * contact items that will be shown (Enabled and not Empty), like
- * sectionSummary does for Sections. It counts them as if the Header itself
- * were Enabled: disabling the Header doesn't change its items' own state.
+ * The line under a Section's title in the Content pane. It counts the
+ * Entries (for the Header, its contact items) that will be shown, Enabled
+ * and not Empty, out of all of them: "2 of 4 entries", or "4 entries" when
+ * every one will be shown, or "No entries added yet" when it has none. It
+ * counts them as if the Section itself were Enabled: disabling a Section
+ * doesn't change its Entries' own state.
  */
 export function entrySummary(section: Section): string {
   const entries = section.entries.length;
-  if (section.type === "header") {
-    const shown = section.entries.filter(isContactShown).length;
-    const contacts = `${shown} of ${formatCount(entries, "entry", "entries")}`;
-    return section.name ? `${section.name} · ${contacts}` : contacts;
-  }
-  return entries === 0 ? "No entries" : formatCount(entries, "entry", "entries");
+  if (entries === 0) return "No entries added yet";
+  const all = formatCount(entries, "entry", "entries");
+  const shown = shownEntryCount(section);
+  return shown === entries ? all : `${shown} of ${all}`;
 }

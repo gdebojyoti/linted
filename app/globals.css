@@ -98,6 +98,7 @@ body {
   [role="button"]:not([aria-disabled="true"]),
   input[type="checkbox"]:not(:disabled),
   [role="checkbox"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
   [role="menuitem"]:not([aria-disabled="true"]),
   [role="menuitemcheckbox"]:not([aria-disabled="true"]),
   [role="menuitemradio"]:not([aria-disabled="true"]) {

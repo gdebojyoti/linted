@@ -4,7 +4,7 @@ import type { EditorTab } from "./editor-tab";
 
 /**
  * One tab's panel in the left pane. Kept mounted while another tab is shown,
- * so coming back finds it as it was (which Section is open, for example).
+ * so coming back finds it as it was (which Section is selected, for example).
  */
 export function EditorTabPanel({ value, children }: { value: EditorTab; children: ReactNode }) {
   return (
