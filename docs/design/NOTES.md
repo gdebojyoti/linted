@@ -188,6 +188,7 @@ Where we build something different from `PreviewTwoCol`:
 | Geist | **Open Sans** everywhere |
 | A hand-built dialog and switch | shadcn's **Dialog**, styled like the title dialog, and shadcn's **Switch**, as in the Content tab |
 | A "Settings" tooltip on the gear button | **No tooltip**: the button's `aria-label` only |
+| A `#45453F` gear | **The ink colour**, like the Duplicate button's text |
 | 34px top-bar buttons | Button's **set sizes**: `icon-lg` (36px) for the gear, like the other top-bar buttons (`lg`) |
 | Off: drag handles, and arrows on hover or focus. On: arrows always visible, no drag handles | **Off (the default): drag handles only, no arrows. On: arrows always visible, no drag handles.** A row never has both |
 | The setting covering Bullets and Layout chips | **Entries too**: the Experience, Education, Project and Custom cards and the Skills and Summary rows. Positions have neither, as today |

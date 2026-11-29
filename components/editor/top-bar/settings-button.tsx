@@ -12,7 +12,7 @@ export function SettingsButton({ disabled }: { disabled: boolean }) {
     <Dialog>
       <DialogTrigger
         disabled={disabled}
-        render={<Button variant="ghost" size="icon-lg" aria-label="Settings" className="text-[#45453f]" />}
+        render={<Button variant="ghost" size="icon-lg" aria-label="Settings" />}
       >
         <Settings aria-hidden="true" />
       </DialogTrigger>
