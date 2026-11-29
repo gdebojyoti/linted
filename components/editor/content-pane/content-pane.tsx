@@ -21,7 +21,7 @@ import { SummaryFields } from "./summary-fields";
  * back to the top. Every Section stays on the page, hidden while another is
  * selected, so nothing typed in it is lost and its open cards stay open.
  *
- * "Add" adds a Custom Section, selects it, and puts its title straight into
+ * "Add custom section" adds a Custom Section, selects it, and puts its title straight into
  * the rename field. Deleting one selects the Header.
  */
 export function ContentPane({
@@ -94,6 +94,7 @@ export function ContentPane({
         return (
           <EntryCardList
             section={section}
+            addLabel="Add company"
             onEdit={onEdit}
             card={(entry, props) => <ExperienceEntryCard entry={entry} onEdit={onEdit} {...props} />}
           />
@@ -102,6 +103,7 @@ export function ContentPane({
         return (
           <EntryCardList
             section={section}
+            addLabel="Add project"
             onEdit={onEdit}
             card={(entry, props) => <ProjectEntryCard entry={entry} onEdit={onEdit} {...props} />}
           />
@@ -112,6 +114,7 @@ export function ContentPane({
         return (
           <EntryCardList
             section={section}
+            addLabel="Add degree"
             onEdit={onEdit}
             card={(entry, props) => <EducationEntryCard entry={entry} onEdit={onEdit} {...props} />}
           />
@@ -120,6 +123,7 @@ export function ContentPane({
         return (
           <EntryCardList
             section={section}
+            addLabel="Add entry"
             onEdit={onEdit}
             card={(entry, props) => <CustomEntryCard entry={entry} onEdit={onEdit} {...props} />}
           />

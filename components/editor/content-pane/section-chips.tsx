@@ -8,8 +8,8 @@ import { SectionChip } from "./section-chip";
 /**
  * The row of Section chips at the top of the Content pane, the tabs that
  * pick which Section shows below. Arrow keys, Home and End move between
- * them. They wrap onto more lines rather than scroll, and "Add" (a Custom
- * Section) follows the last one. It isn't a tab, so it sits after the tab
+ * them. They wrap onto more lines rather than scroll, and "Add custom
+ * section" follows the last one. It isn't a tab, so it sits after the tab
  * list; both flow inline, so it wraps with the chips.
  */
 export function SectionChips({
@@ -41,11 +41,10 @@ export function SectionChips({
         variant="outline"
         size="sm"
         onClick={onAdd}
-        aria-label="Add custom section"
         className="mb-1.5 h-7 rounded-full border-dashed border-line-input bg-transparent px-2.5 align-top text-[12.5px] text-ink-muted"
       >
         <Plus aria-hidden="true" className="size-3" />
-        Add
+        Add custom section
       </Button>
     </div>
   );

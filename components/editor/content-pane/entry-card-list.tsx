@@ -23,8 +23,8 @@ export type EntryCardProps = {
 };
 
 /**
- * A Section's Entries as cards (a job, a project, a degree), with "Add
- * entry" under them. One card is open at a time: opening one, or adding one,
+ * A Section's Entries as cards (a job, a project, a degree), with an add
+ * button labelled `addLabel` under them. One card is open at a time: opening one, or adding one,
  * closes the others. All start closed. `card` draws one Entry's card.
  *
  * Cards are dragged or moved with their arrows within the Section, and each
@@ -32,10 +32,13 @@ export type EntryCardProps = {
  */
 export function EntryCardList<S extends CardSection>({
   section,
+  addLabel,
   onEdit,
   card,
 }: {
   section: S;
+  /** The add button's label, e.g. "Add company". */
+  addLabel: string;
   onEdit: (edit: ResumeEdit) => void;
   card: (entry: S["entries"][number], props: EntryCardProps) => ReactNode;
 }) {
@@ -64,7 +67,7 @@ export function EntryCardList<S extends CardSection>({
         </ul>
       )}
       <AddEntryButton ref={addButtonRef} onClick={() => setOpenId(add())}>
-        Add entry
+        {addLabel}
       </AddEntryButton>
       <LiveMessage message={announcement} />
     </div>
