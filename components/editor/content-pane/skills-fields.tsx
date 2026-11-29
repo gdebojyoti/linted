@@ -42,7 +42,7 @@ export function SkillsFields({
         </ul>
       )}
       <AddEntryButton ref={addButtonRef} onClick={add}>
-        Add entry
+        Add skill group
       </AddEntryButton>
       <LiveMessage message={announcement} />
     </div>

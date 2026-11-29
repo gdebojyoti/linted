@@ -43,7 +43,7 @@ export function SummaryFields({
         </ul>
       )}
       <AddEntryButton ref={addButtonRef} onClick={add}>
-        Add summary
+        Add entry
       </AddEntryButton>
       <LiveMessage message={announcement} />
     </div>
