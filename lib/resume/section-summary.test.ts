@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { addEntry, setEntryEnabled } from "./entries";
 import { newResume } from "./new-resume";
-import { entrySummary, sectionSummary } from "./section-summary";
+import { entryCount, entrySummary, sectionSummary } from "./section-summary";
 import type { ContactKind, HeaderSection, Resume, Section } from "./types";
 import { updateContact } from "./update-contact";
 import { updateHeader } from "./update-header";
@@ -80,9 +80,9 @@ describe("entrySummary", () => {
     expect(entrySummary(headerOf(resume))).toBe("2 of 4 entries");
   });
 
-  test("the Header's name comes first", () => {
+  test("the Header's name isn't shown", () => {
     const resume = updateHeader(withEmail(), { name: "Asha Rao" });
-    expect(entrySummary(headerOf(resume))).toBe("Asha Rao · 1 of 3 entries");
+    expect(entrySummary(headerOf(resume))).toBe("1 of 3 entries");
   });
 
   test("disabling the Header doesn't change the count of its items", () => {
@@ -90,12 +90,34 @@ describe("entrySummary", () => {
     expect(entrySummary(header)).toBe("1 of 3 entries");
   });
 
+  test("a Header with no contact items has none added yet", () => {
+    expect(entrySummary({ ...headerOf(newResume()), entries: [] })).toBe("No entries added yet");
+  });
+
   test("other Sections count all their Entries", () => {
     const resume = newResume();
-    expect(entrySummary(sectionOf(resume, "skills"))).toBe("No entries");
+    expect(entrySummary(sectionOf(resume, "skills"))).toBe("No entries added yet");
 
     const skillsId = sectionOf(resume, "skills").id;
-    const twoEntries = addEntry(addEntry(resume, skillsId), skillsId);
+    const oneEntry = addEntry(resume, skillsId);
+    expect(entrySummary(sectionOf(oneEntry, "skills"))).toBe("1 entry");
+
+    const twoEntries = addEntry(oneEntry, skillsId);
     expect(entrySummary(sectionOf(twoEntries, "skills"))).toBe("2 entries");
+  });
+});
+
+describe("entryCount", () => {
+  test("the Header counts the contact items that will be shown out of all of them", () => {
+    expect(entryCount(headerOf(newResume()))).toBe("0 of 3");
+    expect(entryCount(headerOf(withEmail()))).toBe("1 of 3");
+  });
+
+  test("other Sections count all their Entries, even none", () => {
+    const resume = newResume();
+    expect(entryCount(sectionOf(resume, "skills"))).toBe("0");
+
+    const skillsId = sectionOf(resume, "skills").id;
+    expect(entryCount(sectionOf(addEntry(addEntry(resume, skillsId), skillsId), "skills"))).toBe("2");
   });
 });

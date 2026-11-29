@@ -16,7 +16,7 @@ export function DeleteEntryButton({
   onClick: () => void;
 }) {
   return (
-    <Button ref={ref} variant="ghost" size="icon" onClick={onClick} aria-label={label}>
+    <Button ref={ref} variant="ghost" size="icon-sm" onClick={onClick} aria-label={label}>
       <Trash2 aria-hidden="true" />
     </Button>
   );

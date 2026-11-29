@@ -1,23 +1,28 @@
-import { Plus } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import type { CustomSection, ResumeEdit, Section } from "@/lib/resume/types";
 import { addCustomSection, deleteSection, hasContent, renameSection, setSectionEnabled } from "@/lib/resume/sections";
 import { ConfirmDeleteDialog } from "@/components/common/confirm-delete-dialog";
-import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { CustomEntryCard } from "./custom-entry-card";
 import { EducationEntryCard } from "./education-entry-card";
 import { EntryCardList } from "./entry-card-list";
 import { ExperienceEntryCard } from "./experience-entry-card";
 import { HeaderFields } from "./header-fields";
 import { ProjectEntryCard } from "./project-entry-card";
-import { SectionRow } from "./section-row";
+import { SectionChips } from "./section-chips";
+import { SectionHeading } from "./section-heading";
 import { SkillsFields } from "./skills-fields";
 import { SummaryFields } from "./summary-fields";
 
 /**
- * The Resume's Sections, one open at a time: opening one closes the others.
- * The Header starts open. Custom Sections are added with the button under
- * them all.
+ * The Resume's Sections as tabs: a row of chips pinned to the top of the
+ * pane, and below it the selected Section's heading and fields, which
+ * scroll. The Header is selected at first. Picking another chip scrolls
+ * back to the top. Every Section stays on the page, hidden while another is
+ * selected, so nothing typed in it is lost and its open cards stay open.
+ *
+ * "Add" adds a Custom Section, selects it, and puts its title straight into
+ * the rename field. Deleting one selects the Header.
  */
 export function ContentPane({
   sections,
@@ -26,32 +31,43 @@ export function ContentPane({
   sections: Section[];
   onEdit: (edit: ResumeEdit) => void;
 }) {
-  const [openId, setOpenId] = useState(() => sections.find((s) => s.type === "header")?.id ?? null);
+  // Every Resume has a Header.
+  const headerId = sections.find((s) => s.type === "header")!.id;
+  const [selectedId, setSelectedId] = useState(headerId);
+  /** The selected Section, or the Header once that one is gone. */
+  const selected = sections.some((s) => s.id === selectedId) ? selectedId : headerId;
   const [addedId, setAddedId] = useState<string | null>(null);
-  const addSectionRef = useRef<HTMLButtonElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const headerChipRef = useRef<HTMLButtonElement>(null);
   const [toDelete, setToDelete] = useState<CustomSection | null>(null);
   const [confirming, setConfirming] = useState(false);
   /** The delete button that asked, and whether the delete went ahead: where focus goes after the dialog. */
   const openerRef = useRef<HTMLElement | null>(null);
   const deletedRef = useRef(false);
 
-  /** Adds a Custom Section, opens it, and puts its title straight into the rename field. */
+  function select(id: string) {
+    setSelectedId(id);
+    scrollRef.current?.scrollTo({ top: 0 });
+  }
+
+  /** Adds a Custom Section, selects it, and puts its title straight into the rename field. */
   function addSection() {
     const id = crypto.randomUUID();
     onEdit((r) => addCustomSection(r, { newId: () => id }));
     setAddedId(id);
-    setOpenId(id);
+    select(id);
   }
 
   /**
    * Deletes a Custom Section, asking first if anything in it is filled in.
-   * Focus then goes to "Add custom section", or back to the delete button if
-   * the user cancels.
+   * The Header is then selected and its chip gets focus; if the user
+   * cancels, focus goes back to the delete button.
    */
   function requestDelete(section: CustomSection, opener: HTMLElement) {
     if (!hasContent(section)) {
       onEdit((r) => deleteSection(r, section.id));
-      addSectionRef.current?.focus();
+      select(headerId);
+      headerChipRef.current?.focus();
       return;
     }
     openerRef.current = opener;
@@ -64,6 +80,7 @@ export function ContentPane({
     if (!toDelete) return;
     deletedRef.current = true;
     onEdit((r) => deleteSection(r, toDelete.id));
+    select(headerId);
     setConfirming(false);
   }
 
@@ -112,35 +129,35 @@ export function ContentPane({
 
   return (
     <>
-      <div className="flex grow flex-col gap-2 overflow-auto px-6 pt-4 pb-8">
-        <ul className="flex flex-col gap-2">
+      <Tabs value={selected} onValueChange={(value) => select(value as string)} className="min-h-0 grow gap-0">
+        <SectionChips
+          sections={sections}
+          selectedId={selected}
+          headerChipRef={headerChipRef}
+          onAdd={addSection}
+        />
+        <div ref={scrollRef} className="min-h-0 grow overflow-auto px-6 pt-2 pb-8">
           {sections.map((section) => (
-            <SectionRow
+            <TabsContent
               key={section.id}
-              section={section}
-              onEnabledChange={(enabled) => onEdit((r) => setSectionEnabled(r, section.id, enabled))}
-              onRename={
-                section.type === "header" ? undefined : (title) => onEdit((r) => renameSection(r, section.id, title))
-              }
-              onDelete={section.type === "custom" ? (opener) => requestDelete(section, opener) : undefined}
-              isNew={section.id === addedId}
-              expanded={section.id === openId}
-              onToggle={() => setOpenId(section.id === openId ? null : section.id)}
+              value={section.id}
+              keepMounted
+              className="flex flex-col gap-2 rounded-sm text-base focus-visible:ring-2 focus-visible:ring-ring/50"
             >
+              <SectionHeading
+                section={section}
+                onEnabledChange={(enabled) => onEdit((r) => setSectionEnabled(r, section.id, enabled))}
+                onRename={
+                  section.type === "header" ? undefined : (title) => onEdit((r) => renameSection(r, section.id, title))
+                }
+                onDelete={section.type === "custom" ? (opener) => requestDelete(section, opener) : undefined}
+                isNew={section.id === addedId}
+              />
               {fieldsOf(section)}
-            </SectionRow>
+            </TabsContent>
           ))}
-        </ul>
-        <Button
-          ref={addSectionRef}
-          variant="outline"
-          onClick={addSection}
-          className="h-12 w-full shrink-0 border-dashed bg-transparent text-[13px] font-medium"
-        >
-          <Plus aria-hidden="true" />
-          Add custom section
-        </Button>
-      </div>
+        </div>
+      </Tabs>
       <ConfirmDeleteDialog
         open={confirming}
         onOpenChange={setConfirming}
@@ -152,7 +169,7 @@ export function ContentPane({
         }
         action="Delete section"
         onConfirm={confirmDelete}
-        returnFocusTo={() => (deletedRef.current ? addSectionRef.current : openerRef.current)}
+        returnFocusTo={() => (deletedRef.current ? headerChipRef.current : openerRef.current)}
       />
     </>
   );
