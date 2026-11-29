@@ -14,12 +14,10 @@ import { SectionChip } from "./section-chip";
  */
 export function SectionChips({
   sections,
-  selectedId,
   headerChipRef,
   onAdd,
 }: {
   sections: Section[];
-  selectedId: string;
   /** The Header's chip, which gets focus after a Custom Section is deleted. */
   headerChipRef: Ref<HTMLButtonElement>;
   onAdd: () => void;
@@ -36,7 +34,6 @@ export function SectionChips({
             key={section.id}
             ref={section.type === "header" ? headerChipRef : undefined}
             section={section}
-            selected={section.id === selectedId}
           />
         ))}
       </TabsList>

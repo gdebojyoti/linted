@@ -132,7 +132,6 @@ export function ContentPane({
       <Tabs value={selected} onValueChange={(value) => select(value as string)} className="min-h-0 grow gap-0">
         <SectionChips
           sections={sections}
-          selectedId={selected}
           headerChipRef={headerChipRef}
           onAdd={addSection}
         />

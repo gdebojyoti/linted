@@ -158,15 +158,16 @@ Where we build something different from `PreviewTwoCol`:
 
 | The design shows | Build this instead |
 |---|---|
-| Pine chip border and fill, and a Pine count on the selected chip | **Amethyst**: the accent border, the accent tint and the strong accent for the count |
-| Geist, and Geist Mono for the chip counts and the line under the Section title | **Open Sans** everywhere |
+| Pine chip border and fill | **Amethyst**: the accent border and the accent tint |
+| Each chip with its Entry count, e.g. "Experience 2" | **No count on the chips**, only the title. The count is in the line under the Section's title |
+| Geist, and Geist Mono for the line under the Section title | **Open Sans** everywhere |
 | A hand-built chip row with `role="tablist"` | shadcn's **Tabs** (Base UI), like Content · Layout · Theme, styled as the chips. Arrow keys move between them |
 | A hand-built switch for "Show on resume" | shadcn's **Switch**, styled to the design |
 | The chip row scrolling away with the Section | The chip row is **pinned** to the top of the pane; only the Section below it scrolls |
 | A "+ Add" chip | **As designed**, named "Add custom section" for screen readers. It adds a Custom Section, selects its chip and puts its title in the rename field |
 | No delete button for a Custom Section | A **delete button** in the heading, left of the switch. It asks first only when the Section has something filled in, as before (#31). After a delete, the **Header** chip is selected and has focus |
 | No Section badges | A **"Custom"** Badge next to a Custom Section's title. **No "Pinned"** Badge: Layout has its own tab now |
-| "2 entries" under the title | "2 entries", and **"No entries added yet"** when a Section has none. The Header's reads e.g. **"4 of 5 entries"**, counting the contact items that will be shown, without the name. Its chip reads "4 of 5" |
+| "2 entries" under the title | **The Entries that will be shown** (Enabled and not Empty) out of all of them, in every Section including the Header (its contact items): **"2 of 4 entries"**, or **"4 entries"** when every one will be shown, or **"No entries added yet"** when it has none. They're counted as if the Section were Enabled. The Header's name isn't shown |
 | A Disabled Section's chip in faint text | **Disabled means "Show on resume" is off**; an Empty Section's chip has no style of its own. A Disabled chip that's selected has the selected border and fill, with faint text |
 | Unticking an Entry, Position or Bullet greys everything nested under it | **As today**: each greys only itself, and a child Bullet greys with its parent Bullet |
 | Single-line Bullet fields | The **field that grows** with its text (#75) |

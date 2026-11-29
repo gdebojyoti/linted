@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { LeftPane } from "@/components/editor/left-pane";
 
 /** Chip widths for the six Default Sections every Resume has, then "Add", so the chips look like them. */
-const CHIP_WIDTHS = ["w-22", "w-23", "w-25", "w-21", "w-17", "w-23", "w-14"];
+const CHIP_WIDTHS = ["w-16", "w-18", "w-22", "w-19", "w-15", "w-21", "w-14"];
 
 /**
  * The Content pane while the Resume is read: a row of chips shaped like the
