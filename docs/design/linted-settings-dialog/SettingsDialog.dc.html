@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D — Settings dialog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;font-family:'Geist',system-ui,sans-serif;color:#1A1A18;background:#F6F6F3}
+a{color:#17784A}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 940px; display: flex; flex-direction: column; background: #F6F6F3; overflow: hidden; font-family: 'Geist', system-ui, sans-serif; color: #1A1A18"><header style="height: 56px; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 0 20px; background: #FFFFFF; border-bottom: 1px solid #E3E3DE">
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="width: 24px; height: 24px; border-radius: 6px; background: #17784A; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<span style="font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: -0.02em">linted</span>
+</div>
+<div style="width: 1px; height: 20px; background: #E3E3DE"></div>
+<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+<a href="#" style="color: #5F5F58; text-decoration: none">Resumes</a>
+<span style="color: #B5B5AE">/</span>
+<span style="font-weight: 600">Backend — payments v2</span>
+<button aria-label="Rename resume" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; border-radius: 6px; color: #5F5F58; cursor: pointer; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg></button>
+</nav>
+<div style="flex-grow: 1; display: flex; justify-content: center">
+<div role="tablist" aria-label="Editor panels" style="display: flex; gap: 2px; padding: 3px; background: #EFEFEB; border-radius: 8px">
+<a href="EditorTabContent.dc.html" role="tab" aria-selected="true" style="height: 30px; padding: 0 16px; display: flex; align-items: center; font-size: 13px; font-weight: 500; color: #1A1A18; background: #FFFFFF; border-radius: 6px; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Content</a>
+<a href="EditorTabLayout.dc.html" role="tab" aria-selected="false" style="height: 30px; padding: 0 16px; display: flex; align-items: center; font-size: 13px; font-weight: 500; color: #5F5F58; border-radius: 6px; text-decoration: none">Layout</a>
+<a href="EditorTabTheme.dc.html" role="tab" aria-selected="false" style="height: 30px; padding: 0 16px; display: flex; align-items: center; font-size: 13px; font-weight: 500; color: #5F5F58; border-radius: 6px; text-decoration: none">Theme</a>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<button aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="true" style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border: 0; background: #F2F2EE; border-radius: 7px; color: #45453F; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+<button style="height: 34px; padding: 0 12px; display: flex; align-items: center; gap: 6px; border: 1px solid #D9D9D3; background: #FFFFFF; border-radius: 7px; font-size: 13px; font-weight: 500; color: #1A1A18; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>Duplicate</button>
+<button style="height: 34px; padding: 0 14px; display: flex; align-items: center; gap: 6px; border: 1px solid #17784A; background: #17784A; border-radius: 7px; font-size: 13px; font-weight: 500; color: #FFFFFF; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Export PDF</button>
+</div>
+</header><div style="flex-grow: 1; display: flex; min-height: 0"><aside aria-label="Content (not drawn)" style="width: 640px; flex-shrink: 0; background: #FFFFFF; border-right: 1px solid #E3E3DE"></aside><main aria-label="Preview (not drawn)" style="flex-grow: 1; background: #EDEDE9"></main></div><div style="position: absolute; inset: 0; background: rgba(26, 26, 24, 0.38); display: flex; align-items: center; justify-content: center"><div role="dialog" aria-modal="true" aria-labelledby="settings-title" style="width: 460px; box-sizing: border-box; background: #FFFFFF; border-radius: 12px; box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.04); display: flex; flex-direction: column"><div style="display: flex; align-items: center; padding: 20px 16px 0 24px"><h2 id="settings-title" style="margin: 0; flex-grow: 1; font-size: 18px; font-weight: 600; letter-spacing: -0.01em">Settings</h2><button aria-label="Close settings" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; border-radius: 6px; color: #5F5F58; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button></div><div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12.5px; font-weight: 500; color: #5F5F58">Editing</span><div style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid #EFEFEA; border-bottom: 1px solid #EFEFEA"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span id="set-arrows" style="font-size: 14px; font-weight: 500; color: #1A1A18">Reorder with arrow buttons</span><span id="set-arrows-desc" style="font-size: 12.5px; line-height: 1.45; color: #5F5F58">Bullets and Sections get arrow buttons that are always visible, instead of drag handles.</span></div><button role="switch" aria-checked="{{ariaOn}}" aria-labelledby="set-arrows" aria-describedby="set-arrows-desc" onClick="{{toggle}}" style="position: relative; width: 34px; height: 20px; flex-shrink: 0; border: 0; border-radius: 10px; background: {{track}}; cursor: pointer; padding: 0"><span style="position: absolute; top: 2px; left: {{knob}}; width: 16px; height: 16px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.2)"></span></button></div></div><div style="padding: 14px 24px; border-top: 1px solid #EFEFEA; background: #FAFAF8; border-radius: 0 0 12px 12px; font-size: 12.5px; color: #5F5F58">Saved in this browser and used for all your resumes.</div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var on = !!(this.state || {}).on;
+    return {
+      ariaOn: on ? 'true' : 'false', track: on ? '#17784A' : '#D9D9D3', knob: on ? '16px' : '2px',
+      toggle: function () { self.setState({ on: !on }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
