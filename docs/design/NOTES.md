@@ -152,6 +152,31 @@ Where we build something different from `PreviewTwoCol`:
 
 **The last Position can't be deleted.** An Entry with one Position shows the single-Position form (Company, Role, Location, dates, Bullets, then "Add position" with the hint "Promoted, or changed roles at the same company?"), with no Position card and so no delete button. Deleting down to one Position brings that form back, and **Enables** that Position if it was Disabled, since the form has no checkbox for it.
 
+## The Content panel with Sections as tabs (`linted-a8-content-panel/`)
+
+`linted-a8-content-panel/` is a sixth Claude Design export, for the Content tab. It replaces the list of Section cards that open one at a time with a row of **Section chips** at the top of the pane. The chips work as tabs: the selected Section's heading and fields show below them, one Section at a time. Its own `README.md` describes the layout. Everything above about colours and fonts applies, and so do the Content pane rows of the first table (5, 6, 7, 10 and 11) and everything in the Positions section. Row 12 changes: see the delete button below. Where we build something different, or the export leaves it open:
+
+| The design shows | Build this instead |
+|---|---|
+| Pine chip border and fill, and a Pine count on the selected chip | **Amethyst**: the accent border, the accent tint and the strong accent for the count |
+| Geist, and Geist Mono for the chip counts and the line under the Section title | **Open Sans** everywhere |
+| A hand-built chip row with `role="tablist"` | shadcn's **Tabs** (Base UI), like Content · Layout · Theme, styled as the chips. Arrow keys move between them |
+| A hand-built switch for "Show on resume" | shadcn's **Switch**, styled to the design |
+| The chip row scrolling away with the Section | The chip row is **pinned** to the top of the pane; only the Section below it scrolls |
+| A "+ Add" chip | **As designed**, named "Add custom section" for screen readers. It adds a Custom Section, selects its chip and puts its title in the rename field |
+| No delete button for a Custom Section | A **delete button** in the heading, left of the switch. It asks first only when the Section has something filled in, as before (#31). After a delete, the **Header** chip is selected and has focus |
+| No Section badges | A **"Custom"** Badge next to a Custom Section's title. **No "Pinned"** Badge: Layout has its own tab now |
+| "2 entries" under the title | "2 entries", and **"No entries added yet"** when a Section has none. The Header's reads e.g. **"4 of 5 entries"**, counting the contact items that will be shown, without the name. Its chip reads "4 of 5" |
+| A Disabled Section's chip in faint text | **Disabled means "Show on resume" is off**; an Empty Section's chip has no style of its own. A Disabled chip that's selected has the selected border and fill, with faint text |
+| Unticking an Entry, Position or Bullet greys everything nested under it | **As today**: each greys only itself, and a child Bullet greys with its parent Bullet |
+| Single-line Bullet fields | The **field that grows** with its text (#75) |
+| The Positions rules in its README (sorted when saving, "newest first", "+1", End fields disabled while Current, an outlined "Current" tag) | **As in the Positions section** above |
+| Sizes drawn before the style guide | **The README's "Build with" sizes**: 28px chips, fully rounded; 48px Entry rows; 40px Position rows; 28px (`sm`) add buttons; 28px row icon buttons (delete, chevron, indent, and the move arrows too); 36px top-bar buttons |
+
+**Which Section is selected:** the Header when the editor opens. The selection is kept while another editor tab is shown.
+
+**While the Resume loads**, the Content skeleton is a row of grey chips with a heading below them.
+
 ## The delete confirmation (no design yet)
 
 "Delete resume" in a row's "…" menu (#13) asks first, in shadcn's **Alert Dialog** styled like the title dialog: same width, radius, shadow and footer strip. It reads "Delete resume?" and "“<title>” will be deleted from this browser. This can't be undone.", with **Cancel** and a red **Delete resume** button. Focus starts on Cancel, and clicking outside doesn't close it. Replace this with a Claude Design export when there is one.
