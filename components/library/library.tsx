@@ -160,7 +160,7 @@ export function Library() {
           status.kind === "ready" && (
             <NewResumeButton
               ref={showingList ? newResumeRef : undefined}
-              creating={saving}
+              disabled={saving}
               onCreate={openNew}
               className="max-md:hidden"
             />

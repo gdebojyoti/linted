@@ -27,7 +27,7 @@ export function EmptyLibrary({
         {/* xl on mobile; back to lg's height, padding and text from md up. */}
         <NewResumeButton
           ref={newResumeRef}
-          creating={creating}
+          disabled={creating}
           onCreate={onCreate}
           size="xl"
           className="md:h-9 md:gap-1.5 md:rounded-lg md:px-2.5 md:text-sm"
