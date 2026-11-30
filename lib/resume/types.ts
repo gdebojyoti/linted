@@ -43,7 +43,7 @@ export type ThemeSettings = {
 export const ACCENT_IDS = ["pine", "cobalt", "ink", "rust", "plum", "teal", "wine", "slate", "ochre"] as const;
 export type AccentId = (typeof ACCENT_IDS)[number];
 
-export const TYPEFACE_IDS = ["serif", "sans", "classic"] as const;
+export const TYPEFACE_IDS = ["serif", "sans"] as const;
 export type TypefaceId = (typeof TYPEFACE_IDS)[number];
 
 export const DENSITY_IDS = ["comfortable", "compact"] as const;

@@ -257,7 +257,6 @@ describe("MarginDocument", () => {
   describe.each([
     ["serif", "SourceSerif4"],
     ["sans", "IBMPlexSans"],
-    ["classic", "EBGaramond"],
   ] as const)("in the %s Typeface", (typeface, font) => {
     test("draws Prose in its fonts, with real bold, italic and bold italic", async () => {
       const resume = setThemeOption(resumeOf([header, summary("Plain, **bold**, *italic* and ***both***.")]), "typeface", typeface);

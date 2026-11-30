@@ -37,9 +37,9 @@ describe("themeOptionsOf", () => {
   const ledgerDefaults = { accent: "pine", typeface: "serif", density: "comfortable", outerMargins: 1 } as const;
 
   test("gives each option picked, and the Theme's default for each one not picked", () => {
-    const resume = setThemeOption(sampleResume, "typeface", "classic", { now });
+    const resume = setThemeOption(sampleResume, "typeface", "sans", { now });
 
-    expect(themeOptionsOf(resume, ledgerDefaults)).toEqual({ accent: "pine", typeface: "classic", density: "comfortable", outerMargins: 1 });
+    expect(themeOptionsOf(resume, ledgerDefaults)).toEqual({ accent: "pine", typeface: "sans", density: "comfortable", outerMargins: 1 });
   });
 
   test("a name it doesn't know, from hand-edited or future data, means the default", () => {

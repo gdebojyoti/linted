@@ -9,5 +9,4 @@ import { FONT_FAMILIES } from "@/themes/fonts/fonts";
 export const MARGIN_FONT_FAMILIES: Record<TypefaceId, string> = {
   serif: FONT_FAMILIES.sourceSerif4,
   sans: FONT_FAMILIES.ibmPlexSans,
-  classic: FONT_FAMILIES.ebGaramond,
 };

@@ -208,7 +208,6 @@ describe("LedgerDocument", () => {
 
   describe.each([
     ["sans", "IBMPlexSans"],
-    ["classic", "EBGaramond"],
   ] as const)("in the %s Typeface", (typeface, font) => {
     test("draws Prose in its fonts, with real bold, italic and bold italic", async () => {
       const resume = setThemeOption(withSummary("Plain, **bold**, *italic* and ***both***."), "typeface", typeface);

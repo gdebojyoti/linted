@@ -96,6 +96,7 @@ The export was updated with three mobile screens (`LibraryMobileEmpty`, `Library
 | "Empty" and "Disabled" chip tags as filled grey pills | The app's grey **Badge**, as for "Current" |
 | Footer note: "Drag sections between zones, or select one and use the arrows. Empty and disabled sections can be placed too; they won't print. Switching theme resets this layout to the new theme's default." | **"Drag a section to move it, or point to it or Tab to it and use its arrows. Empty and disabled sections can be placed too; they won't appear in your resume. Switching theme resets this layout to the new theme's default."** (#107) |
 | Theme cards for Ledger and Margin | **As designed** (#107), as a single-select **Toggle Group** like the Theme Options: arrow keys move between the cards. Picking a card switches straight away, with no confirmation. The mini page diagrams draw Section titles in the Resume's accent; the ring and check badge are Amethyst. Margin's page and defaults are settled in its own section below |
+| Three Typefaces: Serif (Source Serif 4), Sans (IBM Plex Sans) and Classic (EB Garamond) | **Serif and Sans only.** Classic was dropped (#133) |
 | A 640px left pane beside the preview, at desktop width only | **Desktop only for now.** A mobile layout comes later |
 
 ## The Margin page (`linted-editor-tabs-design/PreviewTwoCol.dc.html`)

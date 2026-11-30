@@ -4,7 +4,6 @@ import { Font } from "@react-pdf/renderer";
 export const FONT_FAMILIES = {
   sourceSerif4: "Source Serif 4",
   ibmPlexSans: "IBM Plex Sans",
-  ebGaramond: "EB Garamond",
 } as const;
 
 /** One family's four files: regular and semibold, each upright and italic. */
@@ -30,8 +29,8 @@ let registered = false;
  * react-pdf fetches a family's files only when a PDF uses it.
  *
  * - WOFF, not WOFF2: react-pdf crashes while embedding WOFF2.
- * - From Fontsource 5 (Source Serif 4 5.3.1, IBM Plex Sans and EB Garamond
- *   5.3.0), latin subset, under the SIL Open Font License (./OFL-*.txt).
+ * - From Fontsource 5 (Source Serif 4 5.3.1 and IBM Plex Sans 5.3.0),
+ *   latin subset, under the SIL Open Font License (./OFL-*.txt).
  *   Other letters fall back to Helvetica, which can't draw most of them (#62).
  * - `new URL(..., import.meta.url)` makes the bundler serve each file, so each
  *   path is written out in full.
@@ -51,12 +50,6 @@ export function registerFonts() {
     italic: new URL("./ibm-plex-sans-latin-400-italic.woff", import.meta.url),
     bold: new URL("./ibm-plex-sans-latin-600-normal.woff", import.meta.url),
     boldItalic: new URL("./ibm-plex-sans-latin-600-italic.woff", import.meta.url),
-  });
-  registerFamily(FONT_FAMILIES.ebGaramond, {
-    regular: new URL("./eb-garamond-latin-400-normal.woff", import.meta.url),
-    italic: new URL("./eb-garamond-latin-400-italic.woff", import.meta.url),
-    bold: new URL("./eb-garamond-latin-600-normal.woff", import.meta.url),
-    boldItalic: new URL("./eb-garamond-latin-600-italic.woff", import.meta.url),
   });
 
   // Words are never split with a hyphen at the end of a line, as on the web.
