@@ -67,7 +67,7 @@ export function EducationEntryCard({
           />
           <TextField
             label="GPA / results"
-            placeholder="e.g. First-class honours"
+            placeholder="e.g. CGPA: 8.2/10"
             value={entry.results}
             onChange={(results) => onEdit((r) => updateEducationEntry(r, entry.id, { results }))}
           />
