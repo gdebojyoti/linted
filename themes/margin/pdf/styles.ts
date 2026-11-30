@@ -45,22 +45,35 @@ export const BULLET_INDENT = 14;
 
 const BULLET_DOT = 3.4;
 
-const PAGE_SIDE_MARGIN = 48;
+/** The page's top margin, in pt. */
+export const PAGE_TOP_MARGIN = 46;
+
+/** The page's left and right margins, in pt. */
+export const PAGE_SIDE_MARGIN = 48;
 
 /** A4's width, in pt. */
 const A4_WIDTH = 595.28;
 
+/** The sidebar's width at Margin's own page margins, in pt. */
 const SIDEBAR_WIDTH = 164;
 const SPACE_BETWEEN_COLUMNS = 28;
 
-/** What's left of the page for `main` beside the sidebar: about 307pt. */
-const MAIN_WIDTH = A4_WIDTH - 2 * PAGE_SIDE_MARGIN - SIDEBAR_WIDTH - SPACE_BETWEEN_COLUMNS;
+/**
+ * The sidebar's and `main`'s widths, in pt, when the side margins are
+ * `sideMargin` pt. At Margin's own margins the sidebar is 164pt and `main`
+ * about 307pt. Narrower margins widen both and wider ones narrow both,
+ * keeping that proportion; the space between them stays the same.
+ */
+export function columnWidths(sideMargin: number): { sidebar: number; main: number } {
+  const full = A4_WIDTH - 2 * PAGE_SIDE_MARGIN - SPACE_BETWEEN_COLUMNS;
+  const available = A4_WIDTH - 2 * sideMargin - SPACE_BETWEEN_COLUMNS;
+  const sidebar = (available * SIDEBAR_WIDTH) / full;
+  return { sidebar, main: available - sidebar };
+}
 
 export const styles = StyleSheet.create({
+  // The margins are set by MarginDocument, which can shrink them.
   page: {
-    paddingTop: 46,
-    paddingHorizontal: PAGE_SIDE_MARGIN,
-    paddingBottom: PAGE_BOTTOM_MARGIN,
     backgroundColor: "#ffffff",
     color: colors.ink,
     fontSize: BODY_SIZE,
@@ -89,10 +102,10 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-start",
   },
+  // Each column's width is set by MarginDocument (columnWidths).
   sidebar: {
     flexDirection: "column",
     flexShrink: 0,
-    width: SIDEBAR_WIDTH,
   },
   // A fixed width pushed to the right, not a flex-grown one: once the sidebar
   // ends, react-pdf would otherwise draw `main` at the left edge of later
@@ -100,7 +113,6 @@ export const styles = StyleSheet.create({
   main: {
     flexDirection: "column",
     flexShrink: 0,
-    width: MAIN_WIDTH,
     marginLeft: "auto",
   },
 

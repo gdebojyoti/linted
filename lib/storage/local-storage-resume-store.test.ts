@@ -54,8 +54,19 @@ describe("localStorageResumeStore", () => {
       accent: null,
       typeface: null,
       density: null,
+      outerMargins: null,
     });
     expect(await store.list()).toEqual([resume]);
+  });
+
+  test("a Theme Option value the app doesn't know is read as it was stored, not fixed", async () => {
+    const resume = newResume();
+    const stored = { ...resume, themeSettings: { ...resume.themeSettings, options: { ...resume.themeSettings.options, outerMargins: 9 } } };
+    const storage = fakeStorage({ [`linted:resume:${resume.metadata.id}`]: JSON.stringify(stored) });
+    const store = localStorageResumeStore(storage);
+
+    expect((await store.get(resume.metadata.id))?.themeSettings.options.outerMargins).toBe(9);
+    expect(storage.getItem(`linted:resume:${resume.metadata.id}`)).toBe(JSON.stringify(stored));
   });
 
   test("an Experience Entry saved before Positions existed reads as an Entry with one Position", async () => {
