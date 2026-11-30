@@ -1,3 +1,7 @@
+// Copied from Classic (themes/classic/pdf/section-title.tsx), so each Theme stays independent.
+// The copies may drift apart. When you fix one, check whether the other
+// needs the same fix.
+
 import { Text } from "@react-pdf/renderer";
 import { useLedgerLook } from "./look";
 import { styles } from "./styles";

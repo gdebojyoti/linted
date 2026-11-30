@@ -5,10 +5,12 @@ import type { SkillsEntry as StoredSkillsEntry } from "@/lib/resume/types";
 import { styles } from "./styles";
 
 /**
- * "Languages      Go, Python, SQL, TypeScript"
+ * "Languages"
+ * "Go, Python, SQL, TypeScript"
  *
- * For a Section's first Entry, `heading` is the Section's title, kept on the
- * same page.
+ * The label above its list, so it fits the sidebar, in any Zone. For a
+ * Section's first Entry, `heading` is the Section's title, kept on the same
+ * page.
  */
 export function SkillsEntry({
   entry,
@@ -21,8 +23,8 @@ export function SkillsEntry({
     <View wrap={false}>
       {heading}
       <View style={styles.skillsEntry}>
-        <Text style={styles.skillsLabel}>{entry.label}</Text>
-        <Text style={styles.skillsList}>{entry.skills}</Text>
+        {entry.label && <Text style={styles.skillsLabel}>{entry.label}</Text>}
+        {entry.skills && <Text>{entry.skills}</Text>}
       </View>
     </View>
   );

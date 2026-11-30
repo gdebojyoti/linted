@@ -1,3 +1,7 @@
+// Copied from Classic (themes/classic/pdf/text-link.tsx), so each Theme stays independent.
+// The copies may drift apart. When you fix one, check whether the other
+// needs the same fix.
+
 import { Link } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 import { linkHref } from "@/lib/format/link-href";

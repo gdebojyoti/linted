@@ -1,3 +1,7 @@
+// Copied from Classic (themes/classic/pdf/entry-list.tsx), so each Theme stays independent.
+// The copies may drift apart. When you fix one, check whether the other
+// needs the same fix.
+
 import { View } from "@react-pdf/renderer";
 import type { ComponentType, ReactNode } from "react";
 import { SectionTitle } from "./section-title";

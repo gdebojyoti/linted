@@ -1,4 +1,4 @@
-import { DEFAULT_THEME_ID, MARGIN_THEME_ID } from "@/lib/resume/types";
+import { DEFAULT_THEME_ID, LEDGER_THEME_ID } from "@/lib/resume/types";
 import type { Theme } from "./theme";
 
 /**
@@ -6,13 +6,13 @@ import type { Theme } from "./theme";
  * load in their own chunk and never hold up the rest of the editor.
  */
 const THEMES: Record<string, () => Promise<Theme>> = {
-  [DEFAULT_THEME_ID]: () => import("./ledger/ledger").then((module) => module.ledger),
-  [MARGIN_THEME_ID]: () => import("./margin/margin").then((module) => module.margin),
+  [DEFAULT_THEME_ID]: () => import("./classic/classic").then((module) => module.classic),
+  [LEDGER_THEME_ID]: () => import("./ledger/ledger").then((module) => module.ledger),
 };
 
 /**
  * Loads the Theme with this id. An unknown id (only possible with
- * hand-edited or future data) falls back to Ledger; the stored id is left as
+ * hand-edited or future data) falls back to Classic; the stored id is left as
  * it is.
  */
 export function themeFor(themeId: string): Promise<Theme> {

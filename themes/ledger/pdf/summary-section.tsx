@@ -1,3 +1,7 @@
+// Copied from Classic (themes/classic/pdf/summary-section.tsx), so each Theme stays independent.
+// The copies may drift apart. When you fix one, check whether the other
+// needs the same fix.
+
 import { Text } from "@react-pdf/renderer";
 import { parseProse } from "@/lib/prose/parse-prose";
 import type { Rendered } from "@/lib/resume/renderable-view";

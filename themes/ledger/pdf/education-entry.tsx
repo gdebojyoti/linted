@@ -1,14 +1,18 @@
+import { Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 import { formatDateRange } from "@/lib/format/date-range";
 import type { Rendered } from "@/lib/resume/renderable-view";
 import type { EducationEntry as StoredEducationEntry } from "@/lib/resume/types";
 import { joinMeta } from "@/themes/ledger/join-meta";
 import { EntryBlock } from "./entry-block";
-import { EntryLine } from "./entry-line";
+import { styles } from "./styles";
 
 /**
- * "University of Manchester        Manchester · 2013 – 2017"
- * "BSc Computer Science            First-class honours"
+ * "University of Manchester"
+ * "BSc Computer Science"
+ * "Manchester · 2013 – 2017 · First-class honours"
+ *
+ * Stacked, as in the design, so it fits the sidebar, in any Zone.
  */
 export function EducationEntry({
   entry,
@@ -19,21 +23,18 @@ export function EducationEntry({
   heading?: ReactNode;
   spaceAfter: number;
 }) {
-  const firstLine = joinMeta(entry.location, formatDateRange(entry.dates));
+  const meta = joinMeta(entry.location, formatDateRange(entry.dates), entry.results);
 
   return (
     <EntryBlock
       heading={heading}
       spaceAfter={spaceAfter}
       lines={
-        <>
-          {(entry.institution || firstLine) && (
-            <EntryLine strong={entry.institution} meta={firstLine} />
-          )}
-          {(entry.degree || entry.results) && (
-            <EntryLine strong="" rest={entry.degree} meta={entry.results} />
-          )}
-        </>
+        <View style={styles.educationLines}>
+          {entry.institution && <Text style={styles.strong}>{entry.institution}</Text>}
+          {entry.degree && <Text>{entry.degree}</Text>}
+          {meta && <Text style={styles.meta}>{meta}</Text>}
+        </View>
       }
       bullets={entry.bullets}
     />

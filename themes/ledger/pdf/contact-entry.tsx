@@ -1,3 +1,7 @@
+// Copied from Classic (themes/classic/pdf/contact-entry.tsx), so each Theme stays independent.
+// The copies may drift apart. When you fix one, check whether the other
+// needs the same fix.
+
 import type { Rendered } from "@/lib/resume/renderable-view";
 import type { ContactEntry as StoredContactEntry } from "@/lib/resume/types";
 import { TextLink } from "./text-link";

@@ -10,11 +10,11 @@ export const DEFAULT_RESUME_TITLE = "Untitled Resume";
 /** A new Custom Section's title, until the user renames it. */
 export const DEFAULT_CUSTOM_SECTION_TITLE = "Untitled Section";
 
-/** Ledger: the Theme of every new Resume, and the one an unknown Theme id falls back to. */
-export const DEFAULT_THEME_ID = "ledger";
+/** Classic: the Theme of every new Resume, and the one an unknown Theme id falls back to. */
+export const DEFAULT_THEME_ID = "classic";
 
 /** The two-column Theme (#105), picked in the Theme tab (#107). */
-export const MARGIN_THEME_ID = "margin";
+export const LEDGER_THEME_ID = "ledger";
 
 export type Resume = {
   schemaVersion: typeof SCHEMA_VERSION;
@@ -43,7 +43,7 @@ export type ThemeSettings = {
 export const ACCENT_IDS = ["pine", "cobalt", "ink", "rust", "plum", "teal", "wine", "slate", "ochre"] as const;
 export type AccentId = (typeof ACCENT_IDS)[number];
 
-export const TYPEFACE_IDS = ["serif", "sans", "classic"] as const;
+export const TYPEFACE_IDS = ["serif", "sans"] as const;
 export type TypefaceId = (typeof TYPEFACE_IDS)[number];
 
 export const DENSITY_IDS = ["comfortable", "compact"] as const;

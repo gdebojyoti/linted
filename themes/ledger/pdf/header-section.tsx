@@ -1,3 +1,7 @@
+// Copied from Classic (themes/classic/pdf/header-section.tsx), so each Theme stays independent.
+// The copies may drift apart. When you fix one, check whether the other
+// needs the same fix.
+
 import { Text, View } from "@react-pdf/renderer";
 import type { Rendered } from "@/lib/resume/renderable-view";
 import type { HeaderSection as StoredHeaderSection } from "@/lib/resume/types";

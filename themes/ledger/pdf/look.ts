@@ -1,3 +1,7 @@
+// Copied from Classic (themes/classic/pdf/look.ts), so each Theme stays independent.
+// The copies may drift apart. When you fix one, check whether the other
+// needs the same fix.
+
 import { createContext, useContext } from "react";
 import type { ResolvedThemeOptions } from "@/lib/resume/theme-options";
 import type { DensityId } from "@/lib/resume/types";
@@ -5,7 +9,7 @@ import { ACCENTS } from "@/lib/theme/theme-option-choices";
 import { LEDGER_FONT_FAMILIES } from "./fonts";
 import { BODY_SIZE } from "./styles";
 
-/** The parts of Ledger's look that its Theme Options change (#89). */
+/** The parts of Ledger's look that its Theme Options change. */
 export type LedgerLook = {
   /** For Section titles and links. */
   accent: string;
@@ -16,11 +20,15 @@ export type LedgerLook = {
   oneLine: number;
   /** Two lines of body text, in pt: the least that must follow a title on its page. */
   twoLines: number;
-  /** Space between Sections, in pt. */
+  /** Space between Sections, in pt, the `header` Zone and the columns below it included. */
   spaceBetweenSections: number;
 };
 
-/** Each Density's line height and space between Sections (docs/design/linted-editor-tabs-design/README.md). */
+/**
+ * Each Density's line height and space between Sections (docs/design/NOTES.md,
+ * the Ledger page). The same space sits below the `header` Zone, so Sections
+ * are spaced alike whether they run in one column or two.
+ */
 const DENSITY: Record<DensityId, { lineHeight: number; spaceBetweenSections: number }> = {
   comfortable: { lineHeight: 1.42, spaceBetweenSections: 14 },
   compact: { lineHeight: 1.32, spaceBetweenSections: 9 },

@@ -17,10 +17,10 @@ function customised(): Resume {
 
 describe("switchTheme", () => {
   test("sets the new Theme, resets the Layout and Theme Options to its defaults, and updates last-edited-at", () => {
-    const switched = switchTheme(customised(), "margin", { now });
+    const switched = switchTheme(customised(), "ledger", { now });
 
     expect(switched.themeSettings).toEqual({
-      themeId: "margin",
+      themeId: "ledger",
       layout: null,
       options: { accent: null, typeface: null, density: null, outerMargins: null },
     });
@@ -30,12 +30,12 @@ describe("switchTheme", () => {
   test("never changes the Content", () => {
     const resume = customised();
 
-    expect(switchTheme(resume, "margin", { now }).content).toBe(resume.content);
+    expect(switchTheme(resume, "ledger", { now }).content).toBe(resume.content);
   });
 
   test("picking the Theme the Resume already has isn't an edit, so its Layout and Theme Options stay", () => {
     const resume = customised();
 
-    expect(switchTheme(resume, "ledger", { now })).toBe(resume);
+    expect(switchTheme(resume, "classic", { now })).toBe(resume);
   });
 });

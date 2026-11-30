@@ -22,7 +22,6 @@ export const ACCENTS: Record<AccentId, { label: string; hex: string }> = {
 export const TYPEFACES: Record<TypefaceId, { label: string }> = {
   serif: { label: "Serif" },
   sans: { label: "Sans" },
-  classic: { label: "Classic" },
 };
 
 export const DENSITIES: Record<DensityId, { label: string }> = {

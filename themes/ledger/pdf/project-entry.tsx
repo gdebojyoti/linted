@@ -1,3 +1,7 @@
+// Copied from Classic (themes/classic/pdf/project-entry.tsx), so each Theme stays independent.
+// The copies may drift apart. When you fix one, check whether the other
+// needs the same fix.
+
 import type { ReactNode } from "react";
 import { formatDateRange } from "@/lib/format/date-range";
 import type { Rendered } from "@/lib/resume/renderable-view";

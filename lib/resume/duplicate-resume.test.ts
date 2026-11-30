@@ -78,9 +78,9 @@ describe("duplicateResume", () => {
   });
 
   test("keeps a Theme other than the default", () => {
-    const original = switchTheme(sampleResume, "margin", { now });
+    const original = switchTheme(sampleResume, "ledger", { now });
 
-    expect(duplicateResume(original, { now }).themeSettings.themeId).toBe("margin");
+    expect(duplicateResume(original, { now }).themeSettings.themeId).toBe("ledger");
   });
 
   test("keeps the original's Theme Options", () => {

@@ -1,3 +1,9 @@
+// Copied from Classic (themes/classic/pdf/entry-line.tsx), so each Theme stays independent.
+// Changed for Ledger: only the description below. The dates move below the
+// main line when they don't fit beside it because of `styles.line` (./styles.ts).
+// The copies may drift apart. When you fix one, check whether the other
+// needs the same fix.
+
 import { Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 import { styles } from "./styles";
@@ -5,7 +11,8 @@ import { styles } from "./styles";
 /**
  * One line of an Entry: `strong` in bold (or in italic, for a Position's
  * role), then `rest` muted after `separator` (each only when filled), and
- * `meta` on the right.
+ * `meta` on the right, or below them when they don't fit side by side, as in
+ * the narrow sidebar.
  */
 export function EntryLine({
   strong,

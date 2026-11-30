@@ -7,7 +7,7 @@ import { ZONE_WORDS } from "./zone-words";
  * A Section chip's arrows, for moving it without dragging: left, up, down,
  * right, as in the design. Up and down are always there, disabled where the
  * move can't happen. Left and right show only where they can move the
- * Section (#108): left in main, right in the sidebar, neither in Ledger.
+ * Section (#108): left in main, right in the sidebar, neither in Classic.
  */
 export function SectionMoveArrows({
   name,
