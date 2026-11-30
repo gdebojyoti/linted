@@ -1,7 +1,9 @@
-/** The "linted" wordmark with its tick badge, shown at the left of every header. */
+import Link from "next/link";
+
+/** The "linted" wordmark with its tick badge, shown at the left of every header. Links to the home page. */
 export function Logo() {
   return (
-    <div className="flex items-center gap-2">
+    <Link href="/" className="flex items-center gap-2">
       <div className="flex size-6 items-center justify-center rounded-sm bg-accent text-white">
         <svg
           width="14"
@@ -18,6 +20,6 @@ export function Logo() {
         </svg>
       </div>
       <span className="text-[15px] font-semibold tracking-tight">linted</span>
-    </div>
+    </Link>
   );
 }

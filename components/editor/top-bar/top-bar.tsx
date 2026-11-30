@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Copy, Download } from "lucide-react";
+import { ChevronRight, Copy, Download } from "lucide-react";
 import { Logo } from "@/components/common/logo";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -47,7 +47,7 @@ export function TopBar(props: TopBarProps) {
         </Link>
         {props.status !== "missing" && (
           <>
-            <span className="text-ink-disabled">/</span>
+            <ChevronRight className="size-3.5 text-ink-disabled" aria-hidden="true" />
             {ready ? (
               <ResumeTitleEditor title={ready.resumeTitle} onRename={ready.onRename} />
             ) : (
