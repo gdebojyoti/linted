@@ -137,7 +137,7 @@ describe("ClassicDocument", () => {
       "EDUCATION",
       "University of Manchester",
       "Manchester, UK · 2013 – 2017",
-      "BSc Computer Science",
+      "BSc in Computer Science",
       "First-class honours",
       "TALKS",
       "Idempotency at scale — GopherCon UK",

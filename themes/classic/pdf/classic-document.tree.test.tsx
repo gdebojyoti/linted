@@ -102,7 +102,7 @@ describe("ClassicDocument's look", () => {
     const group = unbreakableAround("University of Manchester");
 
     expect(group && textOf(group)).toContain("Education");
-    expect(group && textOf(group)).toContain("BSc Computer Science");
+    expect(group && textOf(group)).toContain("BSc in Computer Science");
     expect(group && textOf(group)).toContain("Dissertation:");
   });
 

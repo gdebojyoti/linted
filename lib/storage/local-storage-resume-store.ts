@@ -3,6 +3,7 @@ import {
   SCHEMA_VERSION,
   type Bullet,
   type DateRange,
+  type EducationEntry,
   type ExperienceEntry,
   type Resume,
 } from "@/lib/resume/types";
@@ -74,7 +75,34 @@ export function localStorageResumeStore(injected?: StringStorage): ResumeStore {
       "schemaVersion" in value &&
       value.schemaVersion === SCHEMA_VERSION &&
       (value as Resume).metadata?.id === key.slice(KEY_PREFIX.length);
-    return readable ? withPositions(withThemeOptions(value as Resume)) : null;
+    return readable ? withFieldsOfStudy(withPositions(withThemeOptions(value as Resume))) : null;
+  }
+
+  /**
+   * An Education Entry saved before the field of study existed has none, so
+   * it gets an empty one; its degree is left as it was, even if it names the
+   * subject too. It's saved in the new shape with the next edit.
+   * SCHEMA_VERSION stays 1 while there are no other users.
+   */
+  function withFieldsOfStudy(resume: Resume): Resume {
+    const sections = resume.content?.sections;
+    if (!Array.isArray(sections)) return resume;
+    const isWithout = (entry: EducationEntry) => typeof entry.fieldOfStudy !== "string";
+    if (!sections.some((s) => s.type === "education" && s.entries.some(isWithout))) return resume;
+    return {
+      ...resume,
+      content: {
+        ...resume.content,
+        sections: sections.map((section) =>
+          section.type === "education"
+            ? {
+                ...section,
+                entries: section.entries.map((entry) => (isWithout(entry) ? { ...entry, fieldOfStudy: "" } : entry)),
+              }
+            : section,
+        ),
+      },
+    };
   }
 
   /**

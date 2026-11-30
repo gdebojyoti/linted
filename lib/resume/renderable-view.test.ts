@@ -481,6 +481,7 @@ describe("renderableView", () => {
       enabled: true,
       institution: "",
       degree: "",
+      fieldOfStudy: "",
       location: "",
       dates: noDates,
       results: "",
@@ -515,7 +516,7 @@ describe("renderableView", () => {
       const resume = resumeWith(education([{ ...emptyDegree, location: "\t", results: "First" }]));
 
       expect(renderableView(resume).sections[0].entries).toEqual([
-        { id: "degree", institution: "", degree: "", location: "", dates: noDates, results: "First", bullets: [] },
+        { id: "degree", institution: "", degree: "", fieldOfStudy: "", location: "", dates: noDates, results: "First", bullets: [] },
       ]);
     });
 

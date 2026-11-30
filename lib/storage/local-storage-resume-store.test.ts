@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { newResume } from "@/lib/resume/new-resume";
 import { sampleResume } from "@/lib/resume/sample-resume";
-import type { Resume } from "@/lib/resume/types";
+import type { EducationEntry, Resume } from "@/lib/resume/types";
 import { fakeStorage } from "./fake-storage";
 import { localStorageResumeStore } from "./local-storage-resume-store";
 import { resumeStoreContract } from "./resume-store-contract";
@@ -99,6 +99,34 @@ describe("localStorageResumeStore", () => {
       resume.content.sections.filter((s) => s.type !== "experience"),
     );
     expect(await store.list()).toEqual([read]);
+  });
+
+  test("an Education Entry saved before the field of study existed reads with an empty one", async () => {
+    const resume = sampleResume;
+    const oldSections = resume.content.sections.map((section) =>
+      section.type === "education"
+        ? {
+            ...section,
+            entries: section.entries.map((entry) => {
+              const old: Partial<EducationEntry> = { ...entry };
+              delete old.fieldOfStudy;
+              return old;
+            }),
+          }
+        : section,
+    );
+    const storage = fakeStorage({
+      [`linted:resume:${resume.metadata.id}`]: JSON.stringify({ ...resume, content: { sections: oldSections } }),
+    });
+    const store = localStorageResumeStore(storage);
+
+    const read = await store.get(resume.metadata.id);
+
+    const education = read?.content.sections.find((s) => s.type === "education");
+    expect(education?.entries.map((e) => [e.degree, e.fieldOfStudy])).toEqual([["BSc", ""]]);
+    expect(read?.content.sections.filter((s) => s.type !== "education")).toEqual(
+      resume.content.sections.filter((s) => s.type !== "education"),
+    );
   });
 
   test("a Resume already saved with Positions reads as it was saved", async () => {

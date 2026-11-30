@@ -11,9 +11,9 @@ import type { EntryCardProps } from "./entry-card-list";
 
 /**
  * An Education Entry: a degree. Its card's header line shows the institution
- * and degree, and "Current" or its dates; the card holds its institution and
- * degree side by side, its location and GPA or results side by side, then
- * its dates and Bullets. A new Entry has focus on Institution.
+ * and degree, and "Current" or its dates; the card holds its institution,
+ * then its degree and field of study side by side, its location and GPA or
+ * results side by side, then its dates and Bullets. A new Entry has focus on Institution.
  */
 export function EducationEntryCard({
   entry,
@@ -43,19 +43,25 @@ export function EducationEntryCard({
       meta={entry.dates.current ? <Badge>Current</Badge> : formatDateRange(entry.dates)}
     >
       <div className="flex flex-col gap-4">
+        <TextField
+          label="Institution"
+          placeholder="e.g. University of Manchester"
+          value={entry.institution}
+          onChange={(institution) => onEdit((r) => updateEducationEntry(r, entry.id, { institution }))}
+          autoFocus={isNew}
+        />
         <div className="grid grid-cols-2 gap-3">
           <TextField
-            label="Institution"
-            placeholder="e.g. University of Manchester"
-            value={entry.institution}
-            onChange={(institution) => onEdit((r) => updateEducationEntry(r, entry.id, { institution }))}
-            autoFocus={isNew}
-          />
-          <TextField
             label="Degree"
-            placeholder="e.g. BSc Computer Science"
+            placeholder="e.g. BSc"
             value={entry.degree}
             onChange={(degree) => onEdit((r) => updateEducationEntry(r, entry.id, { degree }))}
+          />
+          <TextField
+            label="Field of study"
+            placeholder="e.g. Computer Science"
+            value={entry.fieldOfStudy}
+            onChange={(fieldOfStudy) => onEdit((r) => updateEducationEntry(r, entry.id, { fieldOfStudy }))}
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
