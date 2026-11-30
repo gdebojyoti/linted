@@ -22,14 +22,15 @@
 
 ## Agreed on top of the design
 
-- The v1 Theme is called **Ledger**.
+- The v1 Theme is called **Classic**.
+- **The Themes were renamed in #133**: the one-column Theme was called **Ledger** before then, and the two-column Theme **Margin**. The design exports, closed issues, commits and PR titles from before #133 use the old names, so "Ledger" there means the one-column Theme, now Classic.
 - v1 uses the **one-column** page (`PreviewPage.dc.html`). The two-column boards are reference for a later version.
 - The header bar's **"Saved"** indicator is fine to keep. Its **Duplicate** button works (#12): it opens the same dialog as the Library's Duplicate. The **"Rename resume"** pencil next to the title works (#11), and so does clicking the title: it's renamed in place, with Enter or clicking away to save and Esc to cancel.
 - **Export PDF** stays disabled until Export works (#20).
 - **A "…" menu appears only when it has more than one option.** A single action gets its own button. For example, a Resume row in the Library has a menu (Rename, Duplicate, Delete), but a Section has none: it gets a rename button, and a Custom Section a delete button too.
 - **App accent: Amethyst** (`#9b59b6`), in place of the design's Pine green. This is the app only; a Theme's colours are its own.
-- **Ledger accent: Pine green** (`#17784a`), as in the design, for the Theme's headings and links (about 5.5:1 on white). Set in the Theme's own variables (#15), separate from the app accent.
-- **Font: Open Sans** for now for the app, in place of the design's Geist and Geist Mono. **Ledger uses Source Serif 4**, as in the design.
+- **Classic accent: Pine green** (`#17784a`), as in the design, for the Theme's headings and links (about 5.5:1 on white). Set in the Theme's own variables (#15), separate from the app accent.
+- **Font: Open Sans** for now for the app, in place of the design's Geist and Geist Mono. **Classic uses Source Serif 4**, as in the design.
 
 ## The Library (`linted-library-design/`)
 
@@ -83,39 +84,39 @@ The export was updated with three mobile screens (`LibraryMobileEmpty`, `Library
 
 | The design shows | Build this instead |
 |---|---|
-| Pine green tabs, chips, selection rings and buttons | **Amethyst**, like the rest of the app. Pine stays only as Ledger's default accent, inside the Theme |
+| Pine green tabs, chips, selection rings and buttons | **Amethyst**, like the rest of the app. Pine stays only as Classic's default accent, inside the Theme |
 | Geist, and Geist Mono for zone labels, tags and the preview toolbar | **Open Sans** everywhere in the app |
 | A disabled **Duplicate** button ("disabled in v1") | **It works** (#12), as today |
 | A US Letter page (612 × 792) | An **A4** page, as today. The app has no page size option |
 | Zones named `top`, `side`, `main` | **Our Zones** (`ZONES` in `lib/resume/types.ts`): `top` is `header`, `side` is `aside-left` |
-| A Layout tab with Margin's zone diagram only | **Ledger's Layout tab is a single list**: the Header Pinned first, then every other Section |
-| Four arrows on a selected chip, moving between Top, Sidebar and Main, with left and right dimmed where they can't move it | **Ledger: up and down only, within a Zone** (#87). **Margin** (#108): left and right **show only where they can move the chip**, left in Main and right in the Sidebar, and are hidden elsewhere. As in the design, left and right put the chip at the end of the other column, up from the top of a column goes to the end of Top, and down from the end of Top to the start of Main |
+| A Layout tab with Ledger's zone diagram only | **Classic's Layout tab is a single list**: the Header Pinned first, then every other Section |
+| Four arrows on a selected chip, moving between Top, Sidebar and Main, with left and right dimmed where they can't move it | **Classic: up and down only, within a Zone** (#87). **Ledger** (#108): left and right **show only where they can move the chip**, left in Main and right in the Sidebar, and are hidden elsewhere. As in the design, left and right put the chip at the end of the other column, up from the top of a column goes to the end of Top, and down from the end of Top to the start of Main |
 | Clicking a chip's handle selects it, and only the selected chip shows its arrows | **No selecting.** A chip's arrows show while the pointer is over it or focus is in it, and they are ordinary Tab stops. The whole chip can be dragged, not just its grip (#88). After an arrow moves a chip into another Zone, focus follows it to the same arrow, or after left or right to the arrow that moves it back (#108) |
 | A 250px Sidebar box beside Main | The Sidebar and Main boxes **share the width** in about the design's proportions, and chip titles wrap. When the pane is narrower than about 520px, the Sidebar box sits **above** Main (#108) |
 | No drop marker | **A 2px Amethyst line** in the gap where a dragged chip will land, shown only where a drop would move it (#88) |
 | "Empty" and "Disabled" chip tags as filled grey pills | The app's grey **Badge**, as for "Current" |
 | Footer note: "Drag sections between zones, or select one and use the arrows. Empty and disabled sections can be placed too; they won't print. Switching theme resets this layout to the new theme's default." | **"Drag a section to move it, or point to it or Tab to it and use its arrows. Empty and disabled sections can be placed too; they won't appear in your resume. Switching theme resets this layout to the new theme's default."** (#107) |
-| Theme cards for Ledger and Margin | **As designed** (#107), as a single-select **Toggle Group** like the Theme Options: arrow keys move between the cards. Picking a card switches straight away, with no confirmation. The mini page diagrams draw Section titles in the Resume's accent; the ring and check badge are Amethyst. Margin's page and defaults are settled in its own section below |
+| Theme cards for Classic and Ledger | **As designed** (#107), as a single-select **Toggle Group** like the Theme Options: arrow keys move between the cards. Picking a card switches straight away, with no confirmation. The mini page diagrams draw Section titles in the Resume's accent; the ring and check badge are Amethyst. Ledger's page and defaults are settled in its own section below |
 | Three Typefaces: Serif (Source Serif 4), Sans (IBM Plex Sans) and Classic (EB Garamond) | **Serif and Sans only.** Classic was dropped (#133) |
 | A 640px left pane beside the preview, at desktop width only | **Desktop only for now.** A mobile layout comes later |
 
-## The Margin page (`linted-editor-tabs-design/PreviewTwoCol.dc.html`)
+## The Ledger page (`linted-editor-tabs-design/PreviewTwoCol.dc.html`)
 
-**Margin** is the second Theme: the `header` Zone across the full width, then the sidebar (`aside-left`) on the left beside `main`. Its look comes from `PreviewTwoCol`: a 164px sidebar and 28px between the sidebar and `main`, both used as pt, as Ledger does. Line height and the space between Sections follow Density as in Ledger (1.42 and 14pt, or 1.32 and 9pt). Decided in #105. **The space below the `header` Zone is the space between Sections**, not the design's 30px or 20px, so Sections are spaced alike in one column or two (#107).
+**Ledger** is the second Theme: the `header` Zone across the full width, then the sidebar (`aside-left`) on the left beside `main`. Its look comes from `PreviewTwoCol`: a 164px sidebar and 28px between the sidebar and `main`, both used as pt, as Classic does. Line height and the space between Sections follow Density as in Classic (1.42 and 14pt, or 1.32 and 9pt). Decided in #105. **The space below the `header` Zone is the space between Sections**, not the design's 30px or 20px, so Sections are spaced alike in one column or two (#107).
 
 **Zones and defaults:**
 
 - **Zones:** `header` (full width), `aside-left` (the sidebar) and `main`.
 - **Default Layout**, as in the design: the Header (Pinned) and Summary in `header`; Skills and Education in `aside-left`; Experience, Projects and Custom Sections in `main`.
-- **Default Theme Options:** Pine, Serif (Source Serif 4) and Comfortable, the same as Ledger's.
+- **Default Theme Options:** Pine, Serif (Source Serif 4) and Comfortable, the same as Classic's.
 
 **Across pages** (checked with a throwaway react-pdf `<Document>`; findings on #105):
 
-- The `header` Zone starts on page 1 and isn't repeated; if it's ever longer than a page, it breaks like Ledger. When it draws nothing, the sidebar and `main` start at the top margin, with no gap above them.
+- The `header` Zone starts on page 1 and isn't repeated; if it's ever longer than a page, it breaks like Classic. When it draws nothing, the sidebar and `main` start at the top margin, with no gap above them.
 - The sidebar and `main` each carry on onto later pages **in their own place**: the sidebar on the left, `main` on the right. Where one has ended, its place is left white. Neither widens on a later page: react-pdf can't change a View's width from one page to the next.
 - `main` has a **fixed width pushed to the right** (`marginLeft: "auto"`), not a flex-grown width. In a plain flex row, once the sidebar ends react-pdf moves `main` to the left edge on the next page at its narrow width, leaving the right of the page empty.
 - When the sidebar has **nothing to draw** (every Section in `aside-left` is Empty or Disabled, or none is there), `main` takes the full width. When `main` has nothing to draw, the sidebar takes the full width. Either way the page reads as one column.
-- Inside the sidebar and `main`, Ledger's rules hold: a Section's title stays on one page with its first Entry's lines and first Bullet, each piece that stays on one page sits straight in its Section's View (#100), and each Entry and Bullet sets the space below it, never above.
+- Inside the sidebar and `main`, Classic's rules hold: a Section's title stays on one page with its first Entry's lines and first Bullet, each piece that stays on one page sits straight in its Section's View (#100), and each Entry and Bullet sets the space below it, never above.
 
 Where we build something different from `PreviewTwoCol`:
 
@@ -126,9 +127,9 @@ Where we build something different from `PreviewTwoCol`:
 | A grip, a pin, a move toolbar, Zone and selection outlines, and Ghosted Sections with "Empty" and "Disabled" tags | **None.** The preview is the Export (ADR 0006); Sections are arranged in the Layout tab |
 | Skills and Education only ever in the sidebar | **Any Section but the Header in any Zone, drawn the same way in each.** Each uses a form that fits the 164pt sidebar: Skills with the label above its list, as in the design, and an Entry's dates moving below its main line when they don't fit beside it (the design's wrapping line) |
 | A "Talks" Section | An example of a **Custom Section** |
-| Header links shown as the address (e.g. "github.com/asharao") | **As in Ledger** (row 9 of the first table): each link shows its label, or its URL when it has no label |
-| Section titles letter-spaced 0.12em | **No letter spacing**, as in Ledger (row 13 of the first table) |
-| Pine green and Source Serif 4 only | Margin's **defaults**. Its accent, typeface and density come from its Theme Options, as Ledger's do |
+| Header links shown as the address (e.g. "github.com/asharao") | **As in Classic** (row 9 of the first table): each link shows its label, or its URL when it has no label |
+| Section titles letter-spaced 0.12em | **No letter spacing**, as in Classic (row 13 of the first table) |
+| Pine green and Source Serif 4 only | Ledger's **defaults**. Its accent, typeface and density come from its Theme Options, as Classic's do |
 
 ## Positions in an Experience Entry (`linted-multi-position-design/`)
 
@@ -136,7 +137,7 @@ Where we build something different from `PreviewTwoCol`:
 
 | The design shows | Build this instead |
 |---|---|
-| Three page options, B1 to B3, none chosen | **B1** (`PreviewTwoColPositions1`): the company in bold with "Location · overall range" on the right, then each Position as an italic role with its own dates, then its Bullets. In **Margin and Ledger** both |
+| Three page options, B1 to B3, none chosen | **B1** (`PreviewTwoColPositions1`): the company in bold with "Location · overall range" on the right, then each Position as an italic role with its own dates, then its Bullets. In **Ledger and Classic** both |
 | Positions sorted newest first automatically, when saving | **Never sorted automatically.** Positions stay in the order they're saved, and the form, the preview and the Export all show that order. "Add position" adds one **at the bottom**. When the list is out of date order, a **"Sort by date"** button shows, with lucide's `ArrowDownUp` icon and the note "These positions aren't in date order. Sort them so the most recent one is at the top." Clicking it sorts and saves the list, and the button goes away. It sits at the bottom of the list, just above "Add position", with the note **to its right**, as "Add position" has its hint |
 | "Positions · newest first" above the list | **"Positions"** only; the "newest first" label is dropped |
 | The closed card of a multi-Position Entry: the latest role and "+1" | **A count instead**: "Parcelwise · 2 positions" |

@@ -17,7 +17,7 @@ A Resume's text must be selectable, because applicant tracking systems parse it.
 
 - The page can't choose or read the print destination. Chrome starts on the system's default printer and then remembers the user's last choice. On many Windows machines that default is **Microsoft Print to PDF**.
 - Chrome's own **Save as PDF** writes real text. Microsoft Print to PDF is a printer driver, and web fonts reach it as drawn shapes, so the PDF looks right but has no text. Nothing tells the user or the app.
-- Static font files (see Ledger's font) fixed text for Save as PDF only. They don't help with the printer-driver route.
+- Static font files (see Classic's font) fixed text for Save as PDF only. They don't help with the printer-driver route.
 
 The only mitigation that keeps the print dialog is telling users to pick Save as PDF, which many won't read. This makes the v2 move more pressing: the app should produce the PDF file itself and download it, with no print dialog.
 
@@ -47,6 +47,6 @@ After v1, replace print export with **@react-pdf/renderer**, generated in the br
 - The preview then stops being live HTML, so any interaction inside the preview goes away.
 - Register fonts explicitly as static (non-variable) files.
 - Expect a bundle cost of roughly 500 KB or more.
-- Every Theme gets rewritten, so keep the Theme count at one (Ledger) for as long as possible.
+- Every Theme gets rewritten, so keep the Theme count at one (Classic) for as long as possible.
 
 Record the switch as a new ADR that supersedes this one.

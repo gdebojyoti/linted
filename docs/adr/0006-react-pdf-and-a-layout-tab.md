@@ -12,13 +12,13 @@ Supersedes ADR 0001, and the parts of ADR 0005 about arranging and Ghosting Sect
 ## Decision
 
 - **One PDF for both.** The preview and Export use the same react-pdf output, so the preview is exactly the Export. It shows no handles, outlines or Ghosted Sections.
-- **The Layout tab** shows the Theme's Zones, with a chip per Section. The user drags chips, or selects one and moves it with arrow buttons (the keyboard path). Empty and Disabled Sections appear there as chips tagged "Empty" or "Disabled", so they can still be placed, and never in the preview. Ledger, with one column, shows a single list with the Header Pinned first.
+- **The Layout tab** shows the Theme's Zones, with a chip per Section. The user drags chips, or selects one and moves it with arrow buttons (the keyboard path). Empty and Disabled Sections appear there as chips tagged "Empty" or "Disabled", so they can still be placed, and never in the preview. Classic, with one column, shows a single list with the Header Pinned first.
 - **Showing the PDF, in two steps.** First, an iframe showing the PDF file the app made, in the browser's own PDF viewer. Then **pdf.js**, drawing the pages on a canvas, which looks the same in every browser, works on phones, and can swap pages without a flicker or a jump back to the top. The preview component takes the finished PDF file, so the swap touches only that component.
 - **Themes are written in react-pdf's primitives** (`<Document>`, `<Page>`, `<View>`, `<Text>`), with fonts registered as static files, including real italics.
 
 ## Consequences
 
-- Ledger is rewritten in react-pdf before any second Theme is built.
+- Classic is rewritten in react-pdf before any second Theme is built.
 - The preview updates a moment after an edit, not at once, because the PDF is rebuilt after a short pause. The Layout tab responds at once, so moving a Section still feels immediate.
 - Until pdf.js replaces the iframe, the preview looks different in each browser, may flicker or jump to the top when it updates, and doesn't work on most phones. Export works everywhere.
 - Bundle size grows: react-pdf is roughly 500 KB or more, and pdf.js adds its own library and worker.
