@@ -10,7 +10,7 @@ import { hasShownContent } from "./renderable-view";
 export type DefaultLayout = Record<SectionType, Zone>;
 
 /**
- * How a Theme's Zones sit on the page: one column, top to bottom (Ledger), or
+ * How a Theme's Zones sit on the page: one column, top to bottom (Classic), or
  * a Zone across the top, then a sidebar beside main (Margin). It decides
  * which moves cross between Zones.
  */

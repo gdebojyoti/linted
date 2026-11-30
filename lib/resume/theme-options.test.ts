@@ -34,12 +34,12 @@ describe("setThemeOption", () => {
 });
 
 describe("themeOptionsOf", () => {
-  const ledgerDefaults = { accent: "pine", typeface: "serif", density: "comfortable", outerMargins: 1 } as const;
+  const classicDefaults = { accent: "pine", typeface: "serif", density: "comfortable", outerMargins: 1 } as const;
 
   test("gives each option picked, and the Theme's default for each one not picked", () => {
     const resume = setThemeOption(sampleResume, "typeface", "sans", { now });
 
-    expect(themeOptionsOf(resume, ledgerDefaults)).toEqual({ accent: "pine", typeface: "sans", density: "comfortable", outerMargins: 1 });
+    expect(themeOptionsOf(resume, classicDefaults)).toEqual({ accent: "pine", typeface: "sans", density: "comfortable", outerMargins: 1 });
   });
 
   test("a name it doesn't know, from hand-edited or future data, means the default", () => {
@@ -51,7 +51,7 @@ describe("themeOptionsOf", () => {
       },
     } as unknown as Resume;
 
-    expect(themeOptionsOf(resume, ledgerDefaults)).toEqual(ledgerDefaults);
+    expect(themeOptionsOf(resume, classicDefaults)).toEqual(classicDefaults);
   });
 
   test("Outer margins is one of its seven shares, or the default", () => {
@@ -62,10 +62,10 @@ describe("themeOptionsOf", () => {
       }) as unknown as Resume;
 
     for (const scale of [0.25, 0.4, 0.55, 0.7, 0.85, 1, 1.15]) {
-      expect(themeOptionsOf(withOuterMargins(scale), ledgerDefaults).outerMargins).toBe(scale);
+      expect(themeOptionsOf(withOuterMargins(scale), classicDefaults).outerMargins).toBe(scale);
     }
     for (const bad of [0, 0.3, 1.5, -1, 5, "1", "wide", true, [1], {}, Number.NaN]) {
-      expect(themeOptionsOf(withOuterMargins(bad), ledgerDefaults).outerMargins).toBe(1);
+      expect(themeOptionsOf(withOuterMargins(bad), classicDefaults).outerMargins).toBe(1);
     }
   });
 
@@ -74,6 +74,6 @@ describe("themeOptionsOf", () => {
     delete older.outerMargins;
     const resume = { ...sampleResume, themeSettings: { ...sampleResume.themeSettings, options: older } } as Resume;
 
-    expect(themeOptionsOf(resume, ledgerDefaults).outerMargins).toBe(1);
+    expect(themeOptionsOf(resume, classicDefaults).outerMargins).toBe(1);
   });
 });

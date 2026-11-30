@@ -36,6 +36,6 @@ describe("switchTheme", () => {
   test("picking the Theme the Resume already has isn't an edit, so its Layout and Theme Options stay", () => {
     const resume = customised();
 
-    expect(switchTheme(resume, "ledger", { now })).toBe(resume);
+    expect(switchTheme(resume, "classic", { now })).toBe(resume);
   });
 });

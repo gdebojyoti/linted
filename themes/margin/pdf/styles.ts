@@ -1,4 +1,4 @@
-// Copied from Ledger (themes/ledger/pdf/styles.ts), so each Theme stays independent.
+// Copied from Classic (themes/classic/pdf/styles.ts), so each Theme stays independent.
 // Changed for Margin: the sidebar and main column, Skills with the label above
 // its list, Education's stacked lines, and an Entry's dates moving below
 // its main line when they don't fit beside it.

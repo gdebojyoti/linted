@@ -6,14 +6,14 @@ import { layoutOf } from "@/lib/resume/layout";
 import { placeSections } from "@/lib/theme/place-sections";
 import { pageText, readPdf, type PdfPage } from "@/themes/testing/read-pdf";
 import { setThemeOption, themeOptionsOf } from "@/lib/resume/theme-options";
-import { LEDGER_DEFAULT_OPTIONS } from "@/themes/ledger/default-options";
-import { LEDGER_LAYOUT } from "@/themes/ledger/default-layout";
-import { LedgerDocument } from "./ledger-document";
+import { CLASSIC_DEFAULT_OPTIONS } from "@/themes/classic/default-options";
+import { CLASSIC_LAYOUT } from "@/themes/classic/default-layout";
+import { ClassicDocument } from "./classic-document";
 import { PAGE_BOTTOM_MARGIN } from "./styles";
 
-function ledgerPdf(resume: Resume) {
-  const zones = placeSections(renderableView(resume).sections, layoutOf(resume, LEDGER_LAYOUT));
-  return readPdf(<LedgerDocument zones={zones} options={themeOptionsOf(resume, LEDGER_DEFAULT_OPTIONS)} />);
+function classicPdf(resume: Resume) {
+  const zones = placeSections(renderableView(resume).sections, layoutOf(resume, CLASSIC_LAYOUT));
+  return readPdf(<ClassicDocument zones={zones} options={themeOptionsOf(resume, CLASSIC_DEFAULT_OPTIONS)} />);
 }
 
 /** A Resume with just a Header and a Summary of this one Prose text. */
@@ -101,9 +101,9 @@ function squash(text: string): string {
 // A4 in pt.
 const A4 = { width: 595.28, height: 841.89 };
 
-describe("LedgerDocument", () => {
+describe("ClassicDocument", () => {
   test("draws the Resume on an A4 page, as selectable text", async () => {
-    const [page] = await ledgerPdf(sampleResume);
+    const [page] = await classicPdf(sampleResume);
 
     expect(page.width).toBeCloseTo(A4.width, 1);
     expect(page.height).toBeCloseTo(A4.height, 1);
@@ -111,7 +111,7 @@ describe("LedgerDocument", () => {
   });
 
   test("draws the Header, every Default Section and Custom Sections, in order", async () => {
-    const [page] = await ledgerPdf(sampleResume);
+    const [page] = await classicPdf(sampleResume);
     const text = squash(pageText(page));
 
     const inOrder = [
@@ -168,7 +168,7 @@ describe("LedgerDocument", () => {
         }),
       ],
     };
-    const [page] = await ledgerPdf(withExperience([parcelwise]));
+    const [page] = await classicPdf(withExperience([parcelwise]));
     const text = squash(pageText(page));
     const fontOf = (part: string) => page.text.find((run) => run.text.includes(part))?.font;
 
@@ -190,7 +190,7 @@ describe("LedgerDocument", () => {
   });
 
   test("draws Prose in Source Serif 4, with real bold and italic fonts", async () => {
-    const [page] = await ledgerPdf(sampleResume);
+    const [page] = await classicPdf(sampleResume);
     const fontOf = (text: string) => page.text.find((run) => run.text.includes(text))?.font;
 
     expect(fontOf("Backend engineer with")).toBe("SourceSerif4-Regular");
@@ -200,7 +200,7 @@ describe("LedgerDocument", () => {
   });
 
   test("draws bold italic Prose in the bold italic font", async () => {
-    const [page] = await ledgerPdf(withSummary("Shipped ***fast*** and safely."));
+    const [page] = await classicPdf(withSummary("Shipped ***fast*** and safely."));
     const fontOf = (text: string) => page.text.find((run) => run.text.includes(text))?.font;
 
     expect(fontOf("fast")).toBe("SourceSerif4-SemiBoldItalic");
@@ -211,7 +211,7 @@ describe("LedgerDocument", () => {
   ] as const)("in the %s Typeface", (typeface, font) => {
     test("draws Prose in its fonts, with real bold, italic and bold italic", async () => {
       const resume = setThemeOption(withSummary("Plain, **bold**, *italic* and ***both***."), "typeface", typeface);
-      const [page] = await ledgerPdf(resume);
+      const [page] = await classicPdf(resume);
       const fontOf = (text: string) => page.text.find((run) => run.text.includes(text))?.font;
 
       expect(fontOf("Plain")).toBe(`${font}-Regular`);
@@ -223,7 +223,7 @@ describe("LedgerDocument", () => {
 
   test("Compact Density sets lines closer: 1.32 of the 9.5 pt body text, against Comfortable's 1.42", async () => {
     const lineGap = async (resume: Resume) => {
-      const [page] = await ledgerPdf(resume);
+      const [page] = await classicPdf(resume);
       const y = (text: string) => page.text.find((run) => run.text.includes(text))!.y;
       return y("Second line") - y("First line");
     };
@@ -234,7 +234,7 @@ describe("LedgerDocument", () => {
   });
 
   test("makes Header, Project and Prose links clickable", async () => {
-    const [page] = await ledgerPdf(sampleResume);
+    const [page] = await classicPdf(sampleResume);
 
     expect(page.links.map((link) => link.url)).toEqual([
       "https://github.com/example-maya",
@@ -247,7 +247,7 @@ describe("LedgerDocument", () => {
   });
 
   test("shows a link that isn't http(s) or mailto as plain text, not a link", async () => {
-    const [page] = await ledgerPdf(
+    const [page] = await classicPdf(
       withSummary("Write to [me](mailto:maya@example.com), not [there](javascript:alert(1))."),
     );
 
@@ -264,7 +264,7 @@ describe("LedgerDocument", () => {
         Array.from({ length: (i % 4) + 1 }, (_, j) => `Bullet-${n}-${j + 1} of a long Resume.`),
       );
     });
-    const pages = await ledgerPdf(withExperience(entries));
+    const pages = await classicPdf(withExperience(entries));
     const pageOf = (text: string) =>
       pages.findIndex((page) => squash(pageText(page)).includes(squash(text)));
 
@@ -295,7 +295,7 @@ describe("LedgerDocument", () => {
         })),
       };
     });
-    const pages = await ledgerPdf({
+    const pages = await classicPdf({
       ...sampleResume,
       content: { sections: [sampleResume.content.sections[0], ...sections] },
     });
@@ -313,7 +313,7 @@ describe("LedgerDocument", () => {
     // More and more Skills rows above a Custom Section, so that its title,
     // its Entry and each of its Bullets in turn land at the bottom of page 1.
     for (let skills = 34; skills <= 46; skills++) {
-      const pages = await ledgerPdf({
+      const pages = await classicPdf({
         ...sampleResume,
         content: {
           sections: [
@@ -371,7 +371,7 @@ describe("LedgerDocument", () => {
   test("starts a later page at its top margin, whether an Entry or a Bullet comes first", async () => {
     // Where a line of body text starts on a later page: a long Summary
     // paragraph carries on there with no space of its own above it.
-    const [, summaryPage] = await ledgerPdf(withSummary(Array.from({ length: 1200 }, () => "word").join(" ")));
+    const [, summaryPage] = await classicPdf(withSummary(Array.from({ length: 1200 }, () => "word").join(" ")));
     // The page's first line in body text, leaving out smaller text such as dates.
     const topLine = (page: PdfPage) =>
       page.text
@@ -391,11 +391,11 @@ describe("LedgerDocument", () => {
         );
       });
       const resume = withExperience(entries);
-      const pages = await ledgerPdf({
+      const pages = await classicPdf({
         ...resume,
         content: { sections: [...resume.content.sections, skillsSection(skills)] },
       });
-      const withSkillsFirst = await ledgerPdf({
+      const withSkillsFirst = await classicPdf({
         ...resume,
         content: {
           sections: [resume.content.sections[0], skillsSection(skills), resume.content.sections[1]],
@@ -413,7 +413,7 @@ describe("LedgerDocument", () => {
 
   test("breaks an Entry with many Bullets between Bullets, keeping every one", async () => {
     const bullets = Array.from({ length: 90 }, (_, i) => `Point-${i + 1} of a very long Entry.`);
-    const pages = await ledgerPdf(withExperience([experienceEntry("Role-01", bullets)]));
+    const pages = await classicPdf(withExperience([experienceEntry("Role-01", bullets)]));
     const text = pages.map(pageText).join("");
 
     expect(pages.length).toBeGreaterThan(1);
@@ -422,7 +422,7 @@ describe("LedgerDocument", () => {
 
   test("breaks a long Summary paragraph across pages, starting it under its title", async () => {
     const words = Array.from({ length: 1200 }, (_, i) => `word${i + 1}`).join(" ");
-    const pages = await ledgerPdf(withSummary(words));
+    const pages = await classicPdf(withSummary(words));
     const pageOf = (text: string) =>
       pages.findIndex((page) => squash(pageText(page)).includes(squash(text)));
 
@@ -450,7 +450,7 @@ describe("LedgerDocument", () => {
         })),
       };
       const summary = withSummary("Opening-words of a Summary that runs over a few lines. ".repeat(6));
-      const pages = await ledgerPdf({
+      const pages = await classicPdf({
         ...summary,
         content: { sections: [summary.content.sections[0], custom, summary.content.sections[1]] },
       });
@@ -462,14 +462,14 @@ describe("LedgerDocument", () => {
   });
 
   test("keeps the line breaks typed in a Summary", async () => {
-    const [page] = await ledgerPdf(withSummary("First line\nSecond line"));
+    const [page] = await classicPdf(withSummary("First line\nSecond line"));
     const yOf = (text: string) => page.text.find((run) => run.text.includes(text))?.y ?? 0;
 
     expect(yOf("Second line")).toBeGreaterThan(yOf("First line"));
   });
 
   test("leaves out what the renderable view dropped", async () => {
-    const [page] = await ledgerPdf(sampleResume);
+    const [page] = await classicPdf(sampleResume);
     const text = pageText(page);
 
     expect(text).not.toContain("+44 7700 900123");

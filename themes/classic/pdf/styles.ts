@@ -1,7 +1,7 @@
 import { StyleSheet } from "@react-pdf/renderer";
 
 /*
- * Ledger's look (docs/design/linted-editor-design/), apart from what the
+ * Classic's look (docs/design/linted-editor-design/), apart from what the
  * Theme Options change, which is in ./look.ts. The design is drawn on a
  * 612 x 792 page, so its px values are used as pt, on an A4 page.
  * react-pdf's lengths are in pt.
@@ -45,7 +45,7 @@ export const BULLET_INDENT = 14;
 const BULLET_DOT = 3.4;
 
 export const styles = StyleSheet.create({
-  // The margins are set by LedgerDocument, which can shrink them.
+  // The margins are set by ClassicDocument, which can shrink them.
   page: {
     backgroundColor: "#ffffff",
     color: colors.ink,

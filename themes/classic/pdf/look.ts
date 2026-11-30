@@ -2,11 +2,11 @@ import { createContext, useContext } from "react";
 import type { ResolvedThemeOptions } from "@/lib/resume/theme-options";
 import type { DensityId } from "@/lib/resume/types";
 import { ACCENTS } from "@/lib/theme/theme-option-choices";
-import { LEDGER_FONT_FAMILIES } from "./fonts";
+import { CLASSIC_FONT_FAMILIES } from "./fonts";
 import { BODY_SIZE } from "./styles";
 
-/** The parts of Ledger's look that its Theme Options change (#89). */
-export type LedgerLook = {
+/** The parts of Classic's look that its Theme Options change (#89). */
+export type ClassicLook = {
   /** For Section titles and links. */
   accent: string;
   fontFamily: string;
@@ -26,12 +26,12 @@ const DENSITY: Record<DensityId, { lineHeight: number; spaceBetweenSections: num
   compact: { lineHeight: 1.32, spaceBetweenSections: 9 },
 };
 
-export function ledgerLook(options: ResolvedThemeOptions): LedgerLook {
+export function classicLook(options: ResolvedThemeOptions): ClassicLook {
   const { lineHeight, spaceBetweenSections } = DENSITY[options.density];
   const oneLine = BODY_SIZE * lineHeight;
   return {
     accent: ACCENTS[options.accent].hex,
-    fontFamily: LEDGER_FONT_FAMILIES[options.typeface],
+    fontFamily: CLASSIC_FONT_FAMILIES[options.typeface],
     lineHeight,
     oneLine,
     twoLines: oneLine * 2,
@@ -39,11 +39,11 @@ export function ledgerLook(options: ResolvedThemeOptions): LedgerLook {
   };
 }
 
-/** Hands the look down from LedgerDocument to every part that needs it. */
-export const LedgerLookContext = createContext<LedgerLook | null>(null);
+/** Hands the look down from ClassicDocument to every part that needs it. */
+export const ClassicLookContext = createContext<ClassicLook | null>(null);
 
-export function useLedgerLook(): LedgerLook {
-  const look = useContext(LedgerLookContext);
-  if (!look) throw new Error("Ledger's parts are drawn only inside LedgerDocument, which gives them their look");
+export function useLedgerLook(): ClassicLook {
+  const look = useContext(ClassicLookContext);
+  if (!look) throw new Error("Classic's parts are drawn only inside ClassicDocument, which gives them their look");
   return look;
 }

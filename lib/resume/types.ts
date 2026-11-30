@@ -10,8 +10,8 @@ export const DEFAULT_RESUME_TITLE = "Untitled Resume";
 /** A new Custom Section's title, until the user renames it. */
 export const DEFAULT_CUSTOM_SECTION_TITLE = "Untitled Section";
 
-/** Ledger: the Theme of every new Resume, and the one an unknown Theme id falls back to. */
-export const DEFAULT_THEME_ID = "ledger";
+/** Classic: the Theme of every new Resume, and the one an unknown Theme id falls back to. */
+export const DEFAULT_THEME_ID = "classic";
 
 /** The two-column Theme (#105), picked in the Theme tab (#107). */
 export const MARGIN_THEME_ID = "margin";

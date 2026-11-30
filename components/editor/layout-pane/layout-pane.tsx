@@ -53,7 +53,7 @@ const FOCUS_AFTER: Record<SectionMoveDirection, SectionMoveDirection> = {
  * Chips are dragged, with a marker showing where they'll land, or moved
  * with their arrows, the keyboard path.
  *
- * Ledger has one column, so its Zones show as one list, the Pinned Header
+ * Classic has one column, so its Zones show as one list, the Pinned Header
  * first, and chips are dropped only within their own Zone. Margin shows a
  * box per Zone (the top Zone, then the sidebar beside main), and chips are
  * dropped and moved between them (#108).
@@ -117,7 +117,7 @@ export function LayoutPane({ resume, onEdit }: { resume: Resume; onEdit: (edit: 
     onEdit((current) => placeSection(current, theme, sourceId, placement));
   };
 
-  /** Where a chip dropped beside the target chip lands. Ledger's single list takes drops only within a chip's own Zone. */
+  /** Where a chip dropped beside the target chip lands. Classic's single list takes drops only within a chip's own Zone. */
   const placementFor = (sourceId: string, targetId: string, side: DropSide): Placement | null => {
     const placement = placementBeside(resume, theme, targetId, side);
     if (!placement) return null;

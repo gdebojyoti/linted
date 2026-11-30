@@ -1,4 +1,4 @@
-// Copied from Ledger (themes/ledger/pdf/ledger-section.tsx), so each Theme stays independent.
+// Copied from Classic (themes/classic/pdf/classic-section.tsx), so each Theme stays independent.
 // The copies may drift apart. When you fix one, check whether the other
 // needs the same fix.
 

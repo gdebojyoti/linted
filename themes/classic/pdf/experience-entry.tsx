@@ -4,7 +4,7 @@ import { formatDateRange } from "@/lib/format/date-range";
 import { positionsDateRange } from "@/lib/resume/position-dates";
 import type { Rendered } from "@/lib/resume/renderable-view";
 import type { ExperienceEntry as StoredExperienceEntry } from "@/lib/resume/types";
-import { joinMeta } from "@/themes/ledger/join-meta";
+import { joinMeta } from "@/themes/classic/join-meta";
 import { EntryBlock } from "./entry-block";
 import { EntryLine } from "./entry-line";
 import { SPACE_BETWEEN_POSITIONS, styles } from "./styles";
