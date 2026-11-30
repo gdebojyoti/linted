@@ -153,9 +153,10 @@ export function Library() {
     <div className="flex min-h-dvh flex-col">
       <LibraryHeader
         newResume={
-          // Once the Resumes are read. On mobile it's in the bar below the list, or
-          // the empty state's, instead. With no Resumes, focus falls back to the
-          // empty state's button, so this one gets `newResumeRef` only beside a list.
+          // Only once the Resumes are read; with it comes "Saved in this browser".
+          // On mobile it's in the bar below the list, or the empty state's,
+          // instead. With no Resumes, focus falls back to the empty state's
+          // button, so this one gets `newResumeRef` only beside a list.
           status.kind === "ready" && (
             <NewResumeButton
               ref={showingList ? newResumeRef : undefined}
