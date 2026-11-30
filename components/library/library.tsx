@@ -188,7 +188,7 @@ export function Library() {
       )}
       {status.kind === "ready" &&
         (status.resumes.length === 0 ? (
-          <EmptyLibrary creating={saving} onCreate={openNew} newResumeRef={newResumeRef} />
+          <EmptyLibrary disabled={saving} onCreate={openNew} newResumeRef={newResumeRef} />
         ) : (
           <ResumeList
             resumes={status.resumes}
@@ -224,7 +224,7 @@ export function Library() {
       {/* On mobile the list's footer sits closer to it, and the New resume bar below it. */}
       <LibraryFooter className={`px-4 md:px-6 md:pt-5 md:pb-6 ${showingList ? "pt-6 pb-4" : "pt-4 pb-6"}`} />
       {showingList && (
-        <MobileNewResumeBar creating={saving} onCreate={openNew} newResumeRef={barNewResumeRef} />
+        <MobileNewResumeBar disabled={saving} onCreate={openNew} newResumeRef={barNewResumeRef} />
       )}
     </div>
   );

@@ -5,11 +5,11 @@ import { StackedPages } from "./stacked-pages";
 
 /** What the Library shows before the user has any Resumes. */
 export function EmptyLibrary({
-  creating,
+  disabled,
   onCreate,
   newResumeRef,
 }: {
-  creating: boolean;
+  disabled: boolean;
   onCreate: (opener: HTMLElement) => void;
   newResumeRef: Ref<HTMLButtonElement>;
 }) {
@@ -27,7 +27,7 @@ export function EmptyLibrary({
         {/* xl on mobile; back to lg's height, padding and text from md up. */}
         <NewResumeButton
           ref={newResumeRef}
-          disabled={creating}
+          disabled={disabled}
           onCreate={onCreate}
           size="xl"
           className="md:h-9 md:gap-1.5 md:rounded-lg md:px-2.5 md:text-sm"
