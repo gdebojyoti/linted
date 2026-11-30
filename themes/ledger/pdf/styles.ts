@@ -104,7 +104,8 @@ export const styles = StyleSheet.create({
     borderBottomStyle: "solid",
     fontSize: SECTION_TITLE_SIZE,
     fontWeight: 600,
-    letterSpacing: SECTION_TITLE_SIZE * 0.12,
+    // No letter spacing: react-pdf draws spaced letters one by one, and PDF
+    // readers then read them as separate words ("E X P E R I E NC E").
     textTransform: "uppercase",
   },
   // No gap: an Entry's pieces sit straight in here (see EntryBlock), and

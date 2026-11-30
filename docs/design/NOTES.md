@@ -18,6 +18,7 @@
 | 10 | A greyed-out End field reading "Present" while the Entry is Current | The End fields are **hidden** while it's Current (#23) |
 | 11 | An Entry card with no delete button, a green "Current" tag, and its fields indented 44px | A **delete button** on the card's header line, next to the chevron; the app's grey **Badge** for "Current"; fields indented **12px**, so the date and Bullet rows fit the Content pane at its narrowest. Cards start **closed**, except a newly added one (#25) |
 | 12 | A "…" menu on a Custom Section, with Rename section and Delete section | **No menu.** A **pencil** next to the title, as on every Section but the Header, and a **delete button** next to the chevron, as on Entry cards. Deleting asks first only when the Section has something filled in (#31) |
+| 13 | Section titles letter-spaced 0.12em | **No letter spacing.** react-pdf draws spaced letters one by one, and PDF text readers, such as applicant tracking systems, then read "EXPERIENCE" as "E X P E R I E NC E" and may miss the Section |
 
 ## Agreed on top of the design
 
@@ -125,6 +126,7 @@ Where we build something different from `PreviewTwoCol`:
 | Skills and Education only ever in the sidebar | **Any Section but the Header in any Zone, drawn the same way in each.** Each uses a form that fits the 164pt sidebar: Skills with the label above its list, as in the design, and an Entry's dates moving below its main line when they don't fit beside it (the design's wrapping line) |
 | A "Talks" Section | An example of a **Custom Section** |
 | Header links shown as the address (e.g. "github.com/asharao") | **As in Ledger** (row 9 of the first table): each link shows its label, or its URL when it has no label |
+| Section titles letter-spaced 0.12em | **No letter spacing**, as in Ledger (row 13 of the first table) |
 | Pine green and Source Serif 4 only | Margin's **defaults**. Its accent, typeface and density come from its Theme Options, as Ledger's do |
 
 ## Positions in an Experience Entry (`linted-multi-position-design/`)
