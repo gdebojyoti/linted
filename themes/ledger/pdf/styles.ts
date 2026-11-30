@@ -33,16 +33,20 @@ export const SPACE_BETWEEN_POSITIONS = 6;
 /** The page's bottom margin, in pt: nothing is drawn below it. */
 export const PAGE_BOTTOM_MARGIN = 42;
 
+/** The page's top margin, in pt. */
+export const PAGE_TOP_MARGIN = 46;
+
+/** The page's left and right margins, in pt. */
+export const PAGE_SIDE_MARGIN = 48;
+
 /** How far each level of Bullets is indented, in pt. */
 export const BULLET_INDENT = 14;
 
 const BULLET_DOT = 3.4;
 
 export const styles = StyleSheet.create({
+  // The margins are set by LedgerDocument, which can shrink them.
   page: {
-    paddingTop: 46,
-    paddingHorizontal: 48,
-    paddingBottom: PAGE_BOTTOM_MARGIN,
     backgroundColor: "#ffffff",
     color: colors.ink,
     fontSize: BODY_SIZE,

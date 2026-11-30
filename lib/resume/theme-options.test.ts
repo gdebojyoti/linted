@@ -11,7 +11,7 @@ describe("setThemeOption", () => {
 
     expect(edited.themeSettings).toEqual({
       ...sampleResume.themeSettings,
-      options: { accent: "cobalt", typeface: null, density: null },
+      options: { accent: "cobalt", typeface: null, density: null, outerMargins: null },
     });
     expect(edited.metadata.lastEditedAt).toBe("2026-11-12T12:00:00.000Z");
     expect(edited.content).toBe(sampleResume.content);
@@ -22,15 +22,24 @@ describe("setThemeOption", () => {
 
     expect(setThemeOption(compact, "density", "compact", { now })).toBe(compact);
   });
+
+  test("picks Outer margins by its share, and null puts it back to none picked", () => {
+    const narrow = setThemeOption(sampleResume, "outerMargins", 0.55, { now });
+
+    expect(narrow.themeSettings.options.outerMargins).toBe(0.55);
+    expect(setThemeOption(narrow, "outerMargins", null, { now }).themeSettings.options).toEqual(
+      sampleResume.themeSettings.options,
+    );
+  });
 });
 
 describe("themeOptionsOf", () => {
-  const ledgerDefaults = { accent: "pine", typeface: "serif", density: "comfortable" } as const;
+  const ledgerDefaults = { accent: "pine", typeface: "serif", density: "comfortable", outerMargins: 1 } as const;
 
   test("gives each option picked, and the Theme's default for each one not picked", () => {
     const resume = setThemeOption(sampleResume, "typeface", "classic", { now });
 
-    expect(themeOptionsOf(resume, ledgerDefaults)).toEqual({ accent: "pine", typeface: "classic", density: "comfortable" });
+    expect(themeOptionsOf(resume, ledgerDefaults)).toEqual({ accent: "pine", typeface: "classic", density: "comfortable", outerMargins: 1 });
   });
 
   test("a name it doesn't know, from hand-edited or future data, means the default", () => {
@@ -38,10 +47,33 @@ describe("themeOptionsOf", () => {
       ...sampleResume,
       themeSettings: {
         ...sampleResume.themeSettings,
-        options: { accent: "neon", typeface: "comic", density: "cosy" },
+        options: { accent: "neon", typeface: "comic", density: "cosy", outerMargins: 0.3 },
       },
     } as unknown as Resume;
 
     expect(themeOptionsOf(resume, ledgerDefaults)).toEqual(ledgerDefaults);
+  });
+
+  test("Outer margins is one of its seven shares, or the default", () => {
+    const withOuterMargins = (outerMargins: unknown) =>
+      ({
+        ...sampleResume,
+        themeSettings: { ...sampleResume.themeSettings, options: { ...sampleResume.themeSettings.options, outerMargins } },
+      }) as unknown as Resume;
+
+    for (const scale of [0.25, 0.4, 0.55, 0.7, 0.85, 1, 1.15]) {
+      expect(themeOptionsOf(withOuterMargins(scale), ledgerDefaults).outerMargins).toBe(scale);
+    }
+    for (const bad of [0, 0.3, 1.5, -1, 5, "1", "wide", true, [1], {}, Number.NaN]) {
+      expect(themeOptionsOf(withOuterMargins(bad), ledgerDefaults).outerMargins).toBe(1);
+    }
+  });
+
+  test("a Resume saved before Outer margins existed draws the default", () => {
+    const older: Partial<Resume["themeSettings"]["options"]> = { ...sampleResume.themeSettings.options };
+    delete older.outerMargins;
+    const resume = { ...sampleResume, themeSettings: { ...sampleResume.themeSettings, options: older } } as Resume;
+
+    expect(themeOptionsOf(resume, ledgerDefaults).outerMargins).toBe(1);
   });
 });

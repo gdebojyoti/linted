@@ -90,6 +90,25 @@ describe("MarginDocument's look", () => {
     expect(main?.style.marginLeft).toBe("auto");
   });
 
+  test("Outer margins scale all four page margins, and widen or narrow both columns in proportion", () => {
+    for (const scale of [0.25, 1.15] as const) {
+      const tree = marginTree(setThemeOption(sampleResume, "outerMargins", scale));
+      const page = pathTo(tree, "Languages").find((node) => node.type === "PAGE");
+      const column = (text: string) =>
+        pathTo(tree, text).find((node) => node.type === "VIEW" && typeof node.style.width === "number");
+      const sidebar = column("Languages")?.style.width as number;
+      const main = column("Mentor to four engineers; two promoted to senior.")?.style.width as number;
+
+      expect(page?.style).toMatchObject({
+        paddingTop: 46 * scale,
+        paddingHorizontal: 48 * scale,
+        paddingBottom: 42 * scale,
+      });
+      expect(sidebar + main).toBeCloseTo(595.28 - 2 * 48 * scale - 28, 2);
+      expect(sidebar / main).toBeCloseTo(164 / (595.28 - 2 * 48 - 164 - 28), 5);
+    }
+  });
+
   test("marks top-level Bullets with a dot and nested ones with a ring, indented", () => {
     const tree = marginTree();
     const rowOf = (text: string) => pathTo(tree, text).findLast((node) => node.props.wrap === false);

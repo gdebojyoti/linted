@@ -50,21 +50,30 @@ export const DENSITY_IDS = ["comfortable", "compact"] as const;
 export type DensityId = (typeof DENSITY_IDS)[number];
 
 /**
- * The Theme Options picked for this Resume, each stored by name (#89). null =
- * the Theme's default, and all three go back to null when the Theme changes.
- * A name the app doesn't know (hand-edited or future data) also means the
- * default.
+ * The Outer margins Theme Option's choices, Narrow to Wide: the share of the
+ * Theme's own page margins to draw all four with. 1 is the Theme's own.
+ */
+export const OUTER_MARGIN_SCALES = [0.25, 0.4, 0.55, 0.7, 0.85, 1, 1.15] as const;
+export type OuterMarginScale = (typeof OUTER_MARGIN_SCALES)[number];
+
+/**
+ * The Theme Options picked for this Resume (#89): accent, typeface and density
+ * stored by name, Outer margins by its share. null = the Theme's default, and
+ * all of them go back to null when the Theme changes. A value the app doesn't
+ * know (hand-edited or future data), or a missing one (a Resume saved before
+ * that option existed), also means the default.
  */
 export type ThemeOptions = {
   accent: AccentId | null;
   typeface: TypefaceId | null;
   density: DensityId | null;
+  outerMargins: OuterMarginScale | null;
 };
 
 export type ThemeOption = keyof ThemeOptions;
 
 /** No Theme Option picked: every one is the Theme's default. */
-export const NO_THEME_OPTIONS_PICKED: ThemeOptions = { accent: null, typeface: null, density: null };
+export const NO_THEME_OPTIONS_PICKED: ThemeOptions = { accent: null, typeface: null, density: null, outerMargins: null };
 
 /** Every Zone a Theme may define. Each Theme uses some of them. */
 export const ZONES = ["header", "aside-left", "main", "aside-right", "footer"] as const;

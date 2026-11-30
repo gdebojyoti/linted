@@ -29,6 +29,20 @@ function unbreakableAround(text: string): Primitive | undefined {
 }
 
 describe("LedgerDocument's look", () => {
+  test("draws its own page margins, which Outer margins scale on all four sides", () => {
+    for (const scale of [1, 0.25, 1.15] as const) {
+      const page = pathTo(ledgerTree(setThemeOption(sampleResume, "outerMargins", scale)), "Maya Okafor").find(
+        (node) => node.type === "PAGE",
+      );
+
+      expect(page?.style).toMatchObject({
+        paddingTop: 46 * scale,
+        paddingHorizontal: 48 * scale,
+        paddingBottom: 42 * scale,
+      });
+    }
+  });
+
   test("draws the name large and bold", () => {
     const name = findByText(ledgerTree(), "Maya Okafor");
 

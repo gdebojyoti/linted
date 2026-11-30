@@ -5,14 +5,16 @@ import { setThemeOption, themeOptionsOf } from "@/lib/resume/theme-options";
 import { ACCENT_IDS, DENSITY_IDS, TYPEFACE_IDS, type Resume, type ResumeEdit } from "@/lib/resume/types";
 import { ACCENTS, DENSITIES, TYPEFACES } from "@/lib/theme/theme-option-choices";
 import { themeName } from "@/lib/theme/theme-name";
+import { OuterMarginsRow } from "./outer-margins-row";
 import { ThemeOptionRow } from "./theme-option-row";
 import { ThemePicker } from "./theme-picker";
 
 /**
  * The Theme tab: the Theme cards (#107), then the Resume's Theme Options
- * (#89), accent, typeface and density, saved in its Theme Settings so the
- * preview and Export follow them. Each shows the Theme's default until
- * another is picked.
+ * (#89), accent, typeface, density and Outer margins, saved in its Theme
+ * Settings so the preview and Export follow them. Each shows the Theme's
+ * default until another is picked. Outer margins' reset puts it back to none
+ * picked, and is disabled while it already draws as the Theme's default.
  *
  * The cards don't wait for the Theme to load, so they stay put, and keep
  * focus, while a newly picked Theme loads.
@@ -53,6 +55,12 @@ export function ThemePane({ resume, onEdit }: { resume: Resume; onEdit: (edit: R
               choices={DENSITY_IDS.map((id) => ({ value: id, label: DENSITIES[id].label }))}
               value={options.density}
               onChange={(density) => onEdit((current) => setThemeOption(current, "density", density))}
+            />
+            <OuterMarginsRow
+              value={options.outerMargins}
+              onChange={(outerMargins) => onEdit((current) => setThemeOption(current, "outerMargins", outerMargins))}
+              canReset={options.outerMargins !== theme.defaultOptions.outerMargins}
+              onReset={() => onEdit((current) => setThemeOption(current, "outerMargins", null))}
             />
           </>
         ) : (

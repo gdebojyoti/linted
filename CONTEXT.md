@@ -95,8 +95,11 @@ The visual design that renders a Resume's Enabled Content. A Theme defines its Z
 _Avoid_: Template, skin
 
 **Theme Options**:
-The choices a Theme offers for one Resume: accent colour, typeface and density, each picked from a fixed list. Part of Theme Settings.
+The choices a Theme offers for one Resume: accent colour, typeface, density and Outer margins, each picked from a fixed list. Part of Theme Settings.
 _Avoid_: Customizations, preferences, style
+
+**Outer margins**:
+The space between the page's edges and its content, on all four sides, as a share of the Theme's own. A Theme Option, picked on a slider from Narrow to Wide; the sizes themselves are never shown.
 
 **Zone**:
 A named area of the page that a Theme defines, such as header, sidebar or main, holding Sections in order. Each Zone belongs to one Theme.

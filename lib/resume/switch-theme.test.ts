@@ -22,7 +22,7 @@ describe("switchTheme", () => {
     expect(switched.themeSettings).toEqual({
       themeId: "margin",
       layout: null,
-      options: { accent: null, typeface: null, density: null },
+      options: { accent: null, typeface: null, density: null, outerMargins: null },
     });
     expect(switched.metadata.lastEditedAt).toBe("2026-11-15T12:00:00.000Z");
   });

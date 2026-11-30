@@ -90,6 +90,7 @@ describe("duplicateResume", () => {
       accent: "wine",
       typeface: null,
       density: "compact",
+      outerMargins: null,
     });
   });
 

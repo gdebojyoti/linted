@@ -110,7 +110,7 @@ describe("newResume", () => {
     expect(resume.themeSettings).toEqual({
       themeId: DEFAULT_THEME_ID,
       layout: null,
-      options: { accent: null, typeface: null, density: null },
+      options: { accent: null, typeface: null, density: null, outerMargins: null },
     });
   });
 });
