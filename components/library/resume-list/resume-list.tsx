@@ -1,9 +1,8 @@
 import { ArrowDown } from "lucide-react";
-import { type Ref, useState } from "react";
+import { useState } from "react";
 import { formatLibraryCount } from "@/lib/format/library-count";
 import { searchResumes } from "@/lib/resume/search-resumes";
 import type { Resume } from "@/lib/resume/types";
-import { NewResumeButton } from "@/components/library/new-resume-button";
 import { StorageNote } from "@/components/library/storage-note";
 import { NoMatches } from "./no-matches";
 import { ResumeRow } from "./resume-row";
@@ -19,21 +18,15 @@ import { LIBRARY_COLUMNS } from "./utils";
 export function ResumeList({
   resumes,
   now,
-  creating,
-  onCreate,
   onRename,
   onDuplicate,
   onDelete,
-  newResumeRef,
 }: {
   resumes: Resume[];
   now: Date;
-  creating: boolean;
-  onCreate: (opener: HTMLElement) => void;
   onRename: (resume: Resume, opener: HTMLElement) => void;
   onDuplicate: (resume: Resume, opener: HTMLElement) => void;
   onDelete: (resume: Resume, opener: HTMLElement) => void;
-  newResumeRef: Ref<HTMLButtonElement>;
 }) {
   const [query, setQuery] = useState("");
   const shown = searchResumes(resumes, query);
@@ -50,8 +43,6 @@ export function ResumeList({
           </div>
           <div className="grow max-md:hidden" />
           <SearchBox query={query} onQueryChange={setQuery} />
-          {/* On mobile, New resume is in the bar below the list instead. */}
-          <NewResumeButton ref={newResumeRef} creating={creating} onCreate={onCreate} className="max-md:hidden" />
         </div>
 
         {shown.length === 0 ? (
