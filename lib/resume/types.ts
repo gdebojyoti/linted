@@ -14,7 +14,7 @@ export const DEFAULT_CUSTOM_SECTION_TITLE = "Untitled Section";
 export const DEFAULT_THEME_ID = "classic";
 
 /** The two-column Theme (#105), picked in the Theme tab (#107). */
-export const MARGIN_THEME_ID = "margin";
+export const LEDGER_THEME_ID = "ledger";
 
 export type Resume = {
   schemaVersion: typeof SCHEMA_VERSION;

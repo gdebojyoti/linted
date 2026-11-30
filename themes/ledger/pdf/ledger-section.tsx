@@ -14,7 +14,7 @@ import { styles } from "./styles";
 import { SummarySection } from "./summary-section";
 
 /** One Section, `spaceBefore` pt below the one above it. */
-export function MarginSection({
+export function LedgerSection({
   section,
   spaceBefore,
 }: {

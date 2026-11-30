@@ -5,10 +5,10 @@ import { sampleResume } from "@/lib/resume/sample-resume";
 import { setThemeOption, themeOptionsOf } from "@/lib/resume/theme-options";
 import type { Resume } from "@/lib/resume/types";
 import { placeSections } from "@/lib/theme/place-sections";
-import { MARGIN_LAYOUT } from "@/themes/margin/default-layout";
-import { MARGIN_DEFAULT_OPTIONS } from "@/themes/margin/default-options";
+import { LEDGER_LAYOUT } from "@/themes/ledger/default-layout";
+import { LEDGER_DEFAULT_OPTIONS } from "@/themes/ledger/default-options";
 import { findByText, pathTo, primitiveTree, textOf, type Primitive } from "@/themes/testing/primitive-tree";
-import { MarginDocument } from "./margin-document";
+import { LedgerDocument } from "./ledger-document";
 import { colors } from "./styles";
 
 // What reading the PDF back can't show: colours, sizes, widths and what is kept together.
@@ -18,28 +18,28 @@ const PINE = "#17784a";
 const COBALT = "#2456c7";
 const MUTED = colors.inkMuted;
 
-function marginTree(resume: Resume = sampleResume) {
-  const zones = placeSections(renderableView(resume).sections, layoutOf(resume, MARGIN_LAYOUT));
-  return primitiveTree(<MarginDocument zones={zones} options={themeOptionsOf(resume, MARGIN_DEFAULT_OPTIONS)} />);
+function ledgerTree(resume: Resume = sampleResume) {
+  const zones = placeSections(renderableView(resume).sections, layoutOf(resume, LEDGER_LAYOUT));
+  return primitiveTree(<LedgerDocument zones={zones} options={themeOptionsOf(resume, LEDGER_DEFAULT_OPTIONS)} />);
 }
 
 /** The innermost part around `text` that a page never splits. */
 function unbreakableAround(text: string): Primitive | undefined {
-  return pathTo(marginTree(), text).findLast((node) => node.props.wrap === false);
+  return pathTo(ledgerTree(), text).findLast((node) => node.props.wrap === false);
 }
 
 /** The column `text` is drawn in: the outermost View around it with a fixed width. */
 function columnAround(text: string): Primitive | undefined {
-  return pathTo(marginTree(), text).find((node) => node.type === "VIEW" && typeof node.style.width === "number");
+  return pathTo(ledgerTree(), text).find((node) => node.type === "VIEW" && typeof node.style.width === "number");
 }
 
-describe("MarginDocument's look", () => {
+describe("LedgerDocument's look", () => {
   test("draws the name large and bold", () => {
-    expect(findByText(marginTree(), "Maya Okafor").style).toMatchObject({ fontSize: 22.8, fontWeight: 600 });
+    expect(findByText(ledgerTree(), "Maya Okafor").style).toMatchObject({ fontSize: 22.8, fontWeight: 600 });
   });
 
   test("draws Section titles as Pine green capitals over a rule", () => {
-    expect(findByText(marginTree(), "Education").style).toMatchObject({
+    expect(findByText(ledgerTree(), "Education").style).toMatchObject({
       color: PINE,
       textTransform: "uppercase",
       fontWeight: 600,
@@ -48,21 +48,21 @@ describe("MarginDocument's look", () => {
   });
 
   test("draws links in Pine green", () => {
-    const link = findByText(marginTree(), "LinkedIn");
+    const link = findByText(ledgerTree(), "LinkedIn");
 
     expect(link.type).toBe("LINK");
     expect(link.style).toMatchObject({ color: PINE });
   });
 
   test("draws Section titles and links in the accent picked", () => {
-    const tree = marginTree(setThemeOption(sampleResume, "accent", "cobalt"));
+    const tree = ledgerTree(setThemeOption(sampleResume, "accent", "cobalt"));
 
     expect(findByText(tree, "Education").style).toMatchObject({ color: COBALT });
     expect(findByText(tree, "LinkedIn").style).toMatchObject({ color: COBALT });
   });
 
   test("draws an Entry's dates smaller and muted, on a line that wraps them below when they don't fit", () => {
-    const tree = marginTree();
+    const tree = ledgerTree();
     const [line] = pathTo(tree, "London, UK (hybrid) · Mar 2022 – Present").filter(
       (node) => node.style.flexDirection === "row",
     ).slice(-1);
@@ -75,7 +75,7 @@ describe("MarginDocument's look", () => {
   });
 
   test("draws Education's place, years and results smaller and muted", () => {
-    expect(findByText(marginTree(), "Manchester, UK · 2013 – 2017 · First-class honours").style).toMatchObject({
+    expect(findByText(ledgerTree(), "Manchester, UK · 2013 – 2017 · First-class honours").style).toMatchObject({
       fontSize: 8.75,
       color: MUTED,
     });
@@ -92,7 +92,7 @@ describe("MarginDocument's look", () => {
 
   test("Outer margins scale all four page margins, and widen or narrow both columns in proportion", () => {
     for (const scale of [0.25, 1.15] as const) {
-      const tree = marginTree(setThemeOption(sampleResume, "outerMargins", scale));
+      const tree = ledgerTree(setThemeOption(sampleResume, "outerMargins", scale));
       const page = pathTo(tree, "Languages").find((node) => node.type === "PAGE");
       const column = (text: string) =>
         pathTo(tree, text).find((node) => node.type === "VIEW" && typeof node.style.width === "number");
@@ -110,7 +110,7 @@ describe("MarginDocument's look", () => {
   });
 
   test("marks top-level Bullets with a dot and nested ones with a ring, indented", () => {
-    const tree = marginTree();
+    const tree = ledgerTree();
     const rowOf = (text: string) => pathTo(tree, text).findLast((node) => node.props.wrap === false);
     const dotOf = (row: Primitive | undefined) => (row?.children[0] as Primitive).children[0] as Primitive;
 
@@ -136,7 +136,7 @@ describe("MarginDocument's look", () => {
 
   test("keeps a Skills Section's title with its first Entry, the label above its list", () => {
     const group = unbreakableAround("Languages");
-    const entry = pathTo(marginTree(), "Languages").at(-2);
+    const entry = pathTo(ledgerTree(), "Languages").at(-2);
 
     expect(group && textOf(group)).toContain("Skills");
     expect(group && textOf(group)).not.toContain("Infrastructure");

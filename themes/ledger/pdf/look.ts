@@ -6,11 +6,11 @@ import { createContext, useContext } from "react";
 import type { ResolvedThemeOptions } from "@/lib/resume/theme-options";
 import type { DensityId } from "@/lib/resume/types";
 import { ACCENTS } from "@/lib/theme/theme-option-choices";
-import { MARGIN_FONT_FAMILIES } from "./fonts";
+import { LEDGER_FONT_FAMILIES } from "./fonts";
 import { BODY_SIZE } from "./styles";
 
-/** The parts of Margin's look that its Theme Options change. */
-export type MarginLook = {
+/** The parts of Ledger's look that its Theme Options change. */
+export type LedgerLook = {
   /** For Section titles and links. */
   accent: string;
   fontFamily: string;
@@ -26,7 +26,7 @@ export type MarginLook = {
 
 /**
  * Each Density's line height and space between Sections (docs/design/NOTES.md,
- * the Margin page). The same space sits below the `header` Zone, so Sections
+ * the Ledger page). The same space sits below the `header` Zone, so Sections
  * are spaced alike whether they run in one column or two.
  */
 const DENSITY: Record<DensityId, { lineHeight: number; spaceBetweenSections: number }> = {
@@ -34,12 +34,12 @@ const DENSITY: Record<DensityId, { lineHeight: number; spaceBetweenSections: num
   compact: { lineHeight: 1.32, spaceBetweenSections: 9 },
 };
 
-export function marginLook(options: ResolvedThemeOptions): MarginLook {
+export function ledgerLook(options: ResolvedThemeOptions): LedgerLook {
   const { lineHeight, spaceBetweenSections } = DENSITY[options.density];
   const oneLine = BODY_SIZE * lineHeight;
   return {
     accent: ACCENTS[options.accent].hex,
-    fontFamily: MARGIN_FONT_FAMILIES[options.typeface],
+    fontFamily: LEDGER_FONT_FAMILIES[options.typeface],
     lineHeight,
     oneLine,
     twoLines: oneLine * 2,
@@ -47,11 +47,11 @@ export function marginLook(options: ResolvedThemeOptions): MarginLook {
   };
 }
 
-/** Hands the look down from MarginDocument to every part that needs it. */
-export const MarginLookContext = createContext<MarginLook | null>(null);
+/** Hands the look down from LedgerDocument to every part that needs it. */
+export const LedgerLookContext = createContext<LedgerLook | null>(null);
 
-export function useMarginLook(): MarginLook {
-  const look = useContext(MarginLookContext);
-  if (!look) throw new Error("Margin's parts are drawn only inside MarginDocument, which gives them their look");
+export function useLedgerLook(): LedgerLook {
+  const look = useContext(LedgerLookContext);
+  if (!look) throw new Error("Ledger's parts are drawn only inside LedgerDocument, which gives them their look");
   return look;
 }

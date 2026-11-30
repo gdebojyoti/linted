@@ -3,7 +3,7 @@
 // needs the same fix.
 
 import { Text } from "@react-pdf/renderer";
-import { useMarginLook } from "./look";
+import { useLedgerLook } from "./look";
 import { styles } from "./styles";
 
 /**
@@ -19,7 +19,7 @@ export function SectionTitle({
   spaceBefore?: number;
   keepWithNext?: number;
 }) {
-  const { accent } = useMarginLook();
+  const { accent } = useLedgerLook();
   return (
     <Text style={[styles.sectionTitle, { marginTop: spaceBefore, color: accent }]} minPresenceAhead={keepWithNext}>
       {title}

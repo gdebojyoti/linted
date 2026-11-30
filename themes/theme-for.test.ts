@@ -6,10 +6,10 @@ describe("themeFor", () => {
     expect((await themeFor("classic")).id).toBe("classic");
   });
 
-  test("loads Margin, so the preview and Export draw a Resume whose Theme is Margin", async () => {
-    const theme = await themeFor("margin");
+  test("loads Ledger, so the preview and Export draw a Resume whose Theme is Ledger", async () => {
+    const theme = await themeFor("ledger");
 
-    expect(theme.id).toBe("margin");
+    expect(theme.id).toBe("ledger");
     expect(theme.zones).toEqual(["header", "aside-left", "main"]);
   });
 

@@ -5,7 +5,7 @@ import { setThemeOption } from "@/lib/resume/theme-options";
 import type { Resume } from "@/lib/resume/types";
 import { ACCENTS } from "@/lib/theme/theme-option-choices";
 import { classic } from "@/themes/classic/classic";
-import { margin } from "@/themes/margin/margin";
+import { ledger } from "@/themes/ledger/ledger";
 import { findByText, primitiveTree } from "@/themes/testing/primitive-tree";
 import { pageText, readPdf, type PdfPage } from "@/themes/testing/read-pdf";
 import { exportDocument } from "./export-document";
@@ -51,8 +51,8 @@ describe("exportDocument", () => {
     expect(page.links.map((link) => link.url)).toContain("https://github.com/example-maya");
   });
 
-  test("draws the Theme it's given, such as Margin with its default Layout", async () => {
-    const pdfDocument = exportDocument(sampleResume, margin);
+  test("draws the Theme it's given, such as Ledger with its default Layout", async () => {
+    const pdfDocument = exportDocument(sampleResume, ledger);
     if (!pdfDocument) throw new Error("Nothing was exported");
     const [page] = await readPdf(pdfDocument);
     const xOf = (text: string) => page.text.find((run) => run.text.startsWith(text))?.x;

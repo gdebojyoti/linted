@@ -1,5 +1,5 @@
 // Copied from Classic (themes/classic/pdf/styles.ts), so each Theme stays independent.
-// Changed for Margin: the sidebar and main column, Skills with the label above
+// Changed for Ledger: the sidebar and main column, Skills with the label above
 // its list, Education's stacked lines, and an Entry's dates moving below
 // its main line when they don't fit beside it.
 // The copies may drift apart. When you fix one, check whether the other
@@ -8,7 +8,7 @@
 import { StyleSheet } from "@react-pdf/renderer";
 
 /*
- * Margin's look (docs/design/linted-editor-tabs-design/PreviewTwoCol.dc.html),
+ * Ledger's look (docs/design/linted-editor-tabs-design/PreviewTwoCol.dc.html),
  * apart from what the Theme Options change, which is in ./look.ts. The design
  * is drawn on a 612 x 792 page, so its px values are used as pt, on an A4
  * page. react-pdf's lengths are in pt.
@@ -54,13 +54,13 @@ export const PAGE_SIDE_MARGIN = 48;
 /** A4's width, in pt. */
 const A4_WIDTH = 595.28;
 
-/** The sidebar's width at Margin's own page margins, in pt. */
+/** The sidebar's width at Ledger's own page margins, in pt. */
 const SIDEBAR_WIDTH = 164;
 const SPACE_BETWEEN_COLUMNS = 28;
 
 /**
  * The sidebar's and `main`'s widths, in pt, when the side margins are
- * `sideMargin` pt. At Margin's own margins the sidebar is 164pt and `main`
+ * `sideMargin` pt. At Ledger's own margins the sidebar is 164pt and `main`
  * about 307pt. Narrower margins widen both and wider ones narrow both,
  * keeping that proportion; the space between them stays the same.
  */
@@ -72,7 +72,7 @@ export function columnWidths(sideMargin: number): { sidebar: number; main: numbe
 }
 
 export const styles = StyleSheet.create({
-  // The margins are set by MarginDocument, which can shrink them.
+  // The margins are set by LedgerDocument, which can shrink them.
   page: {
     backgroundColor: "#ffffff",
     color: colors.ink,
@@ -97,12 +97,12 @@ export const styles = StyleSheet.create({
   // Columns
 
   // The sidebar and `main` side by side, each carrying on onto later pages
-  // in its own place (docs/design/NOTES.md, the Margin page).
+  // in its own place (docs/design/NOTES.md, the Ledger page).
   columns: {
     flexDirection: "row",
     alignItems: "flex-start",
   },
-  // Each column's width is set by MarginDocument (columnWidths).
+  // Each column's width is set by LedgerDocument (columnWidths).
   sidebar: {
     flexDirection: "column",
     flexShrink: 0,

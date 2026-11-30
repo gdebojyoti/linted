@@ -8,7 +8,7 @@ import type { Rendered } from "@/lib/resume/renderable-view";
 import type { SummarySection as StoredSummarySection } from "@/lib/resume/types";
 import { ProseText } from "./prose-text";
 import { SectionTitle } from "./section-title";
-import { useMarginLook } from "./look";
+import { useLedgerLook } from "./look";
 import { SPACE_BETWEEN_PARAGRAPHS } from "./styles";
 
 /**
@@ -25,7 +25,7 @@ export function SummarySection({
   section: Rendered<StoredSummarySection>;
   spaceBefore: number;
 }) {
-  const { twoLines } = useMarginLook();
+  const { twoLines } = useLedgerLook();
   return (
     <>
       <SectionTitle title={section.title} spaceBefore={spaceBefore} keepWithNext={twoLines} />

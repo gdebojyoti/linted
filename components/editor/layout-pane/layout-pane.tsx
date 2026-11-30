@@ -54,7 +54,7 @@ const FOCUS_AFTER: Record<SectionMoveDirection, SectionMoveDirection> = {
  * with their arrows, the keyboard path.
  *
  * Classic has one column, so its Zones show as one list, the Pinned Header
- * first, and chips are dropped only within their own Zone. Margin shows a
+ * first, and chips are dropped only within their own Zone. Ledger shows a
  * box per Zone (the top Zone, then the sidebar beside main), and chips are
  * dropped and moved between them (#108).
  *

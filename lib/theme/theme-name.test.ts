@@ -6,8 +6,8 @@ describe("themeName", () => {
     expect(themeName("classic")).toBe("Classic");
   });
 
-  test("names Margin", () => {
-    expect(themeName("margin")).toBe("Margin");
+  test("names Ledger", () => {
+    expect(themeName("ledger")).toBe("Ledger");
   });
 
   test("an unknown Theme id falls back to Classic's name", () => {

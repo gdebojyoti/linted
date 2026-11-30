@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { formatDateRange } from "@/lib/format/date-range";
 import type { Rendered } from "@/lib/resume/renderable-view";
 import type { EducationEntry as StoredEducationEntry } from "@/lib/resume/types";
-import { joinMeta } from "@/themes/margin/join-meta";
+import { joinMeta } from "@/themes/ledger/join-meta";
 import { EntryBlock } from "./entry-block";
 import { styles } from "./styles";
 

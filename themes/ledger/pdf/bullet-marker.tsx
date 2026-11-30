@@ -3,7 +3,7 @@
 // needs the same fix.
 
 import { View } from "@react-pdf/renderer";
-import { useMarginLook } from "./look";
+import { useLedgerLook } from "./look";
 import { styles } from "./styles";
 
 /**
@@ -13,7 +13,7 @@ import { styles } from "./styles";
  */
 export function BulletMarker({ hollow }: { hollow: boolean }) {
   // As tall as a line of text, so the dot sits beside the first line.
-  const { oneLine } = useMarginLook();
+  const { oneLine } = useLedgerLook();
   return (
     <View style={[styles.bulletMarker, { height: oneLine }]}>
       <View style={hollow ? styles.bulletDotHollow : styles.bulletDot} />

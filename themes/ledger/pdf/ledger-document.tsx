@@ -3,23 +3,23 @@ import type { RenderedSection } from "@/lib/resume/renderable-view";
 import type { ResolvedThemeOptions } from "@/lib/resume/theme-options";
 import type { PlacedSections } from "@/lib/theme/place-sections";
 import { registerFonts } from "@/themes/fonts/fonts";
-import { MarginSection } from "./margin-section";
-import { marginLook, MarginLookContext } from "./look";
+import { LedgerSection } from "./ledger-section";
+import { ledgerLook, LedgerLookContext } from "./look";
 import { columnWidths, PAGE_BOTTOM_MARGIN, PAGE_SIDE_MARGIN, PAGE_TOP_MARGIN, styles } from "./styles";
 
 registerFonts();
 
 /**
- * Margin drawn with react-pdf (ADR 0006): an A4 PDF of the Sections it is
+ * Ledger drawn with react-pdf (ADR 0006): an A4 PDF of the Sections it is
  * given, already filtered and placed into its Zones, in the Resume's Theme
  * Options. The `header` Zone runs across the top of page 1, then the sidebar
  * (`aside-left`) and `main` sit side by side, each carrying on onto later
  * pages in its own place. When either column has nothing to draw, the other
- * takes the full width (docs/design/NOTES.md, the Margin page; #105). Every
- * page's margins are Margin's own, times the Outer margins option.
+ * takes the full width (docs/design/NOTES.md, the Ledger page; #105). Every
+ * page's margins are Ledger's own, times the Outer margins option.
  */
-export function MarginDocument({ zones, options }: { zones: PlacedSections; options: ResolvedThemeOptions }) {
-  const look = marginLook(options);
+export function LedgerDocument({ zones, options }: { zones: PlacedSections; options: ResolvedThemeOptions }) {
+  const look = ledgerLook(options);
   const scale = options.outerMargins;
   const sideMargin = PAGE_SIDE_MARGIN * scale;
   const margins = {
@@ -36,7 +36,7 @@ export function MarginDocument({ zones, options }: { zones: PlacedSections; opti
   /** A Zone's Sections, the first `spaceBefore` pt below what's above it. */
   const draw = (sections: RenderedSection[], spaceBefore = 0) =>
     sections.map((section, i) => (
-      <MarginSection
+      <LedgerSection
         key={section.id}
         section={section}
         spaceBefore={i === 0 ? spaceBefore : look.spaceBetweenSections}
@@ -44,7 +44,7 @@ export function MarginDocument({ zones, options }: { zones: PlacedSections; opti
     ));
 
   return (
-    <MarginLookContext value={look}>
+    <LedgerLookContext value={look}>
       <Document>
         <Page size="A4" style={[styles.page, margins, { fontFamily: look.fontFamily, lineHeight: look.lineHeight }]}>
           {draw(headerZone)}
@@ -58,6 +58,6 @@ export function MarginDocument({ zones, options }: { zones: PlacedSections; opti
           )}
         </Page>
       </Document>
-    </MarginLookContext>
+    </LedgerLookContext>
   );
 }
