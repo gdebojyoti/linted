@@ -3,8 +3,7 @@ import type { Ref } from "react";
 import { Button } from "@/components/ui/button";
 
 /**
- * Opens the New resume dialog. `lg` on desktop, matching the search box's
- * height; `xl` (48px) on mobile. Disabled while a Resume is being created. Passes itself to
+ * Opens the New resume dialog. `lg` on desktop; `xl` (48px) on mobile. Disabled while a Resume is being created. Passes itself to
  * `onCreate`, so focus can return to it when the dialog closes; `ref` lets
  * the Library send focus here after a Resume is deleted.
  */

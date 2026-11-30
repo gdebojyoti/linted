@@ -3,7 +3,7 @@ import { NewResumeButton } from "./new-resume-button";
 
 /**
  * On mobile, New resume sits in a bar stuck to the bottom of the screen,
- * below the list. Hidden from `md` up, where it's beside the search box.
+ * below the list. Hidden from `md` up, where it's in the header.
  */
 export function MobileNewResumeBar({
   creating,

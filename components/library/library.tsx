@@ -14,6 +14,7 @@ import { EmptyLibrary } from "./empty-state/empty-library";
 import { LibraryHeader } from "./header/library-header";
 import { LibraryFooter } from "./library-footer";
 import { MobileNewResumeBar } from "./mobile-new-resume-bar";
+import { NewResumeButton } from "./new-resume-button";
 import { ResumeList } from "./resume-list/resume-list";
 
 type Status =
@@ -138,7 +139,7 @@ export function Library() {
 
   /**
    * The button that opened a dialog while it's still on the page, else New
-   * resume: the one beside the search box, or on mobile the one in the bar.
+   * resume: the one in the header (or the empty state's), or on mobile the one in the bar.
    */
   const focusAfterClose = () => {
     if (openerRef.current?.isConnected) return openerRef.current;
@@ -150,7 +151,21 @@ export function Library() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <LibraryHeader />
+      <LibraryHeader
+        newResume={
+          // Once the Resumes are read. On mobile it's in the bar below the list, or
+          // the empty state's, instead. With no Resumes, focus falls back to the
+          // empty state's button, so this one gets `newResumeRef` only beside a list.
+          status.kind === "ready" && (
+            <NewResumeButton
+              ref={showingList ? newResumeRef : undefined}
+              creating={saving}
+              onCreate={openNew}
+              className="max-md:hidden"
+            />
+          )
+        }
+      />
       {status.kind !== "ready" && (
         <main className="flex grow items-center justify-center px-4 pb-14">
           {status.kind === "loading" ? (
@@ -177,12 +192,9 @@ export function Library() {
           <ResumeList
             resumes={status.resumes}
             now={status.now}
-            creating={saving}
-            onCreate={openNew}
             onRename={(resume, opener) => openDialog(opener, { kind: "rename", resume })}
             onDuplicate={(resume, opener) => openDialog(opener, { kind: "duplicate", resume })}
             onDelete={openDelete}
-            newResumeRef={newResumeRef}
           />
         ))}
       <ConfirmDeleteDialog
