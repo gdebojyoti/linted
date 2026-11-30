@@ -178,12 +178,19 @@ function renderEducationEntry(entry: EducationEntry): Rendered<EducationEntry> |
     id: entry.id,
     institution: trimmed(entry.institution),
     degree: trimmed(entry.degree),
+    fieldOfStudy: trimmed(entry.fieldOfStudy),
     location: trimmed(entry.location),
     dates: entry.dates,
     results: trimmed(entry.results),
     bullets: renderBullets(entry.bullets),
   };
-  return anyFilled(rendered, [rendered.institution, rendered.degree, rendered.location, rendered.results])
+  return anyFilled(rendered, [
+    rendered.institution,
+    rendered.degree,
+    rendered.fieldOfStudy,
+    rendered.location,
+    rendered.results,
+  ])
     ? rendered
     : null;
 }

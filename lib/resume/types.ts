@@ -186,7 +186,10 @@ export type SkillsEntry = Enableable & {
 
 export type EducationEntry = Enableable & {
   institution: string;
+  /** e.g. "BSc"; what it's in goes in fieldOfStudy. */
   degree: string;
+  /** e.g. "Computer Science". */
+  fieldOfStudy: string;
   location: string;
   dates: DateRange;
   /** GPA or results. */

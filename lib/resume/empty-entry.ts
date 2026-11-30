@@ -40,6 +40,7 @@ export function emptyEntry(
         enabled,
         institution: "",
         degree: "",
+        fieldOfStudy: "",
         location: "",
         dates: noDates,
         results: "",

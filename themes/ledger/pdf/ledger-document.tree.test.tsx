@@ -74,6 +74,10 @@ describe("LedgerDocument's look", () => {
     expect(line.style).toMatchObject({ flexWrap: "wrap", justifyContent: "space-between" });
   });
 
+  test("draws the \"in\" between Education's degree and field of study muted", () => {
+    expect(findByText(ledgerTree(), " in ").style).toMatchObject({ color: MUTED });
+  });
+
   test("draws Education's place, years and results smaller and muted", () => {
     expect(findByText(ledgerTree(), "Manchester, UK · 2013 – 2017 · First-class honours").style).toMatchObject({
       fontSize: 8.75,
@@ -130,7 +134,7 @@ describe("LedgerDocument's look", () => {
     const group = unbreakableAround("University of Manchester");
 
     expect(group && textOf(group)).toContain("Education");
-    expect(group && textOf(group)).toContain("BSc Computer Science");
+    expect(group && textOf(group)).toContain("BSc in Computer Science");
     expect(group && textOf(group)).toContain("Dissertation:");
   });
 

@@ -13,13 +13,14 @@ function educationEntry(resume: Resume, id: string): EducationEntry {
 }
 
 describe("updateEducationEntry", () => {
-  test("sets the institution, degree, location and results exactly as typed", () => {
+  test("sets the institution, degree, field of study, location and results exactly as typed", () => {
     const updated = updateEducationEntry(
       sampleResume,
       "edu-manchester",
       {
         institution: "The University of Manchester ",
-        degree: "MEng Computer Science",
+        degree: "MEng",
+        fieldOfStudy: "Computer Science ",
         location: "UK",
         results: "3.9 GPA",
       },
@@ -29,7 +30,8 @@ describe("updateEducationEntry", () => {
     expect(educationEntry(updated, "edu-manchester")).toEqual({
       ...educationEntry(sampleResume, "edu-manchester"),
       institution: "The University of Manchester ",
-      degree: "MEng Computer Science",
+      degree: "MEng",
+      fieldOfStudy: "Computer Science ",
       location: "UK",
       results: "3.9 GPA",
     });

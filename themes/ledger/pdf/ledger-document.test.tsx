@@ -187,7 +187,7 @@ describe("LedgerDocument", () => {
     const pages = await ledgerPdf(sampleResume);
     const { runOf } = finder(pages);
     // The last line wraps in the 164pt sidebar, so it's checked by where it starts.
-    const lines = ["University of Manchester", "BSc Computer Science", "2013 – 2017"];
+    const lines = ["University of Manchester", "BSc", "2013 – 2017"];
 
     const ys = lines.map((text) => runOf(text).y);
     expect(ys).toEqual([...ys].sort((a, b) => a - b));
