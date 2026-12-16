@@ -11,20 +11,23 @@ import { LIBRARY_COLUMNS } from "./utils";
 /**
  * One Resume in the Library. Clicking anywhere on the row opens it in the
  * editor: the title's link stretches over the whole row. Its "…" button
- * (Rename, Duplicate, Delete) opens a menu, or on mobile a sheet from the
- * bottom, and passes itself along, so focus can return to it.
+ * (Rename, Duplicate, Download JSON, Delete) opens a menu, or on mobile a
+ * sheet from the bottom. It passes itself to the actions that open a dialog,
+ * so focus can return to it.
  */
 export function ResumeRow({
   resume,
   now,
   onRename,
   onDuplicate,
+  onDownloadJson,
   onDelete,
 }: {
   resume: Resume;
   now: Date;
   onRename: (resume: Resume, opener: HTMLElement) => void;
   onDuplicate: (resume: Resume, opener: HTMLElement) => void;
+  onDownloadJson: (resume: Resume) => void;
   onDelete: (resume: Resume, opener: HTMLElement) => void;
 }) {
   const { id, title, lastEditedAt, createdAt } = resume.metadata;
@@ -33,6 +36,7 @@ export function ResumeRow({
     title,
     onRename: (opener: HTMLElement) => onRename(resume, opener),
     onDuplicate: (opener: HTMLElement) => onDuplicate(resume, opener),
+    onDownloadJson: () => onDownloadJson(resume),
     onDelete: (opener: HTMLElement) => onDelete(resume, opener),
   };
 

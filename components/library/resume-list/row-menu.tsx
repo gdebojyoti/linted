@@ -1,4 +1,4 @@
-import { Copy, Ellipsis, Pencil, Trash2 } from "lucide-react";
+import { Copy, Download, Ellipsis, Pencil, Trash2 } from "lucide-react";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -14,19 +14,21 @@ import {
 const ITEM = "h-8.5 gap-2 rounded-[5px] px-2.5 text-[13px] text-ink focus:bg-subtle focus:text-ink [&_svg]:size-3.5";
 
 /**
- * A Resume row's "…" menu: Rename, Duplicate and, after a divider, Delete
- * in red. Each action gets the "…" button, so focus can return to it when
- * the dialog it opens closes.
+ * A Resume row's "…" menu: Rename, Duplicate and, after a divider, Download
+ * JSON and Delete in red. Each action that opens a dialog gets the "…"
+ * button, so focus can return to it when the dialog closes.
  */
 export function RowMenu({
   title,
   onRename,
   onDuplicate,
+  onDownloadJson,
   onDelete,
 }: {
   title: string;
   onRename: (opener: HTMLElement) => void;
   onDuplicate: (opener: HTMLElement) => void;
+  onDownloadJson: () => void;
   onDelete: (opener: HTMLElement) => void;
 }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -54,6 +56,10 @@ export function RowMenu({
           Duplicate
         </DropdownMenuItem>
         <DropdownMenuSeparator className="bg-line-soft" />
+        <DropdownMenuItem className={ITEM} onClick={onDownloadJson}>
+          <Download aria-hidden="true" />
+          Download JSON
+        </DropdownMenuItem>
         <DropdownMenuItem className={cn(ITEM, "text-danger focus:text-danger")} onClick={() => onDelete(trigger())}>
           <Trash2 aria-hidden="true" />
           Delete resume

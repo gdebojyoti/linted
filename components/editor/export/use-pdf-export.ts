@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ResumePdf } from "@/components/editor/pdf/use-pdf-file";
 import { downloadFile } from "@/lib/export/download-file";
-import { pdfFileName } from "@/lib/export/pdf-file-name";
+import { resumeFileName } from "@/lib/export/resume-file-name";
 
 /**
  * Export: saves the Resume's PDF, the same file the preview shows
@@ -20,7 +20,7 @@ export function usePdfExport(resumeTitle: string, pdf: ResumePdf) {
     if (!pdf.canExport || exporting) return;
     setExporting(true);
     try {
-      downloadFile(await pdf.fileNow(), pdfFileName(resumeTitle));
+      downloadFile(await pdf.fileNow(), resumeFileName(resumeTitle, "pdf"));
     } catch (error) {
       console.error("Exporting the PDF failed", error);
     } finally {

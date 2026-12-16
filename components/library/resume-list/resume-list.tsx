@@ -20,12 +20,14 @@ export function ResumeList({
   now,
   onRename,
   onDuplicate,
+  onDownloadJson,
   onDelete,
 }: {
   resumes: Resume[];
   now: Date;
   onRename: (resume: Resume, opener: HTMLElement) => void;
   onDuplicate: (resume: Resume, opener: HTMLElement) => void;
+  onDownloadJson: (resume: Resume) => void;
   onDelete: (resume: Resume, opener: HTMLElement) => void;
 }) {
   const [query, setQuery] = useState("");
@@ -69,6 +71,7 @@ export function ResumeList({
                   now={now}
                   onRename={onRename}
                   onDuplicate={onDuplicate}
+                  onDownloadJson={onDownloadJson}
                   onDelete={onDelete}
                 />
               ))}
