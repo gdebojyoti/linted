@@ -84,6 +84,11 @@ export function Library() {
     };
   }, []);
 
+  /** Reads the Resumes again and shows them, after a change to the Library. */
+  async function refreshList() {
+    setStatus({ kind: "ready", resumes: await library.list(), now: new Date() });
+  }
+
   // A new Resume or a Duplicate is saved first, so the editor always opens a
   // Resume that exists; the dialog stays open, its button disabled, until the
   // editor replaces the page. A rename stays in the Library, which is read
@@ -95,7 +100,7 @@ export function Library() {
       if (request.kind === "rename") {
         const renamed = renameResume(request.resume, title);
         if (renamed !== request.resume) await library.save(renamed);
-        setStatus({ kind: "ready", resumes: await library.list(), now: new Date() });
+        await refreshList();
         setSaving(false);
         setNaming(false);
         return;
@@ -132,7 +137,7 @@ export function Library() {
     setSaving(true);
     try {
       await library.delete(toDelete.metadata.id);
-      setStatus({ kind: "ready", resumes: await library.list(), now: new Date() });
+      await refreshList();
     } catch {
       setStatus({ kind: "failed" });
     }
@@ -149,7 +154,7 @@ export function Library() {
         const file = new Blob([resumeJson(resume)], { type: "application/json" });
         downloadFile(file, resumeFileName(resume.metadata.title, "json"));
       } else {
-        setStatus({ kind: "ready", resumes: await library.list(), now: new Date() });
+        await refreshList();
       }
     } catch {
       setStatus({ kind: "failed" });
