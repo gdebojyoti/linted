@@ -103,6 +103,11 @@ describe("formatProse", () => {
       expect(format("See |", "link")).toBe("See [|](https://)");
     });
 
+    test("square brackets in the selected text don't end the label", () => {
+      expect(format("Fixed |arr[0]|", "link")).toBe("Fixed [arr[0\\]](|https://|)");
+      expect(format("|a\\]|", "link")).toBe("[a\\]](|https://|)");
+    });
+
     test("a link isn't put inside another", () => {
       expect(format("[|notes|](https://a.example)", "link")).toBe("[|notes|](https://a.example)");
       expect(format("[notes](|https://|)", "link")).toBe("[notes](|https://|)");

@@ -83,6 +83,15 @@ function parseInline(source: string, context: Context): ProseNode[] {
     nodes.push(node);
   }
 
+  /** Notes a span at `from` in `source`, and returns where its content starts in the whole source. */
+  function addSpan(type: ProseSpan["type"], from: number, end: number, markerLength: number, content: string) {
+    const start = context.offset + from;
+    const contentStart = start + markerLength;
+    const contentEnd = contentStart + content.length;
+    context.spans.push({ type, start, end: context.offset + end, contentStart, contentEnd });
+    return contentStart;
+  }
+
   let i = 0;
   while (i < source.length) {
     const char = source[i];
@@ -96,16 +105,8 @@ function parseInline(source: string, context: Context): ProseNode[] {
     if (char === "[" && context.allowLinks) {
       const link = matchLink(source, i);
       if (link) {
-        const start = context.offset + i;
-        const contentStart = start + 1;
-        context.spans.push({
-          type: "link",
-          start,
-          end: context.offset + link.end,
-          contentStart,
-          contentEnd: contentStart + link.label.length,
-        });
-        const children = parseInline(link.label, { ...context, allowLinks: false, offset: contentStart });
+        const offset = addSpan("link", i, link.end, 1, link.label);
+        const children = parseInline(link.label, { ...context, allowLinks: false, offset });
         const href = linkHref(link.url);
         if (href) {
           push({ type: "link", href, children });
@@ -122,15 +123,8 @@ function parseInline(source: string, context: Context): ProseNode[] {
       const emphasis = matchOutermostEmphasis(source, i);
       if (emphasis) {
         const type = emphasis.length === 2 ? "bold" : "italic";
-        const contentStart = context.offset + i + emphasis.length;
-        context.spans.push({
-          type,
-          start: context.offset + i,
-          end: context.offset + emphasis.end,
-          contentStart,
-          contentEnd: contentStart + emphasis.content.length,
-        });
-        push({ type, children: parseInline(emphasis.content, { ...context, offset: contentStart }) });
+        const offset = addSpan(type, i, emphasis.end, emphasis.length, emphasis.content);
+        push({ type, children: parseInline(emphasis.content, { ...context, offset }) });
         i = emphasis.end;
         continue;
       }

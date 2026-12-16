@@ -15,6 +15,7 @@ export type ProseEdit = {
 };
 
 type Range = { start: number; end: number };
+type Emphasis = Exclude<ProseFormat, "link">;
 
 const MARKERS = { bold: "**", italic: "*" };
 const NEW_URL = "https://";
@@ -33,7 +34,7 @@ export function formatProse(source: string, start: number, end: number, format: 
   return format === "link" ? addLink(source, selection) : toggleEmphasis(source, selection, format);
 }
 
-function toggleEmphasis(source: string, selection: Range, format: "bold" | "italic"): ProseEdit {
+function toggleEmphasis(source: string, selection: Range, format: Emphasis): ProseEdit {
   const marker = MARKERS[format];
   const spans = proseSpans(source);
   const sameFormat = spans.filter((span) => span.type === format);
@@ -59,15 +60,11 @@ function toggleEmphasis(source: string, selection: Range, format: "bold" | "ital
 
 function addLink(source: string, selection: Range): ProseEdit | null {
   const spans = proseSpans(source);
-  const { start, end } = growToWholeSpans(selection, spans, "link");
-  const overlapsLink = spans.some(
-    (span) =>
-      span.type === "link" &&
-      (start === end ? span.start < start && start < span.end : span.start < end && start < span.end),
-  );
-  if (overlapsLink) return null;
+  const { start, end } = growToWholeSpans(selection, spans);
+  if (spans.some((span) => span.type === "link" && overlaps({ start, end }, span))) return null;
 
-  const label = source.slice(start, end);
+  // A "]" would end the label early, unless it's escaped already.
+  const label = source.slice(start, end).replace(/\\.|\]/g, (match) => (match === "]" ? "\\]" : match));
   const labelStart = start + 1;
   const urlStart = labelStart + label.length + 2;
   const insert = `[${label}](${NEW_URL})`;
@@ -76,16 +73,21 @@ function addLink(source: string, selection: Range): ProseEdit | null {
     : { start, end, insert, selectionStart: urlStart, selectionEnd: urlStart + NEW_URL.length };
 }
 
-/** The range without the spaces at its ends. Only spaces count as a caret at its start. */
+/** The range without the spaces at its ends. A range of only spaces becomes a caret at its start. */
 function trimRange(source: string, { start, end }: Range): Range {
   const text = source.slice(start, end);
   if (text.trim() === "") return { start, end: start };
   return { start: end - text.trimStart().length, end: start + text.trimEnd().length };
 }
 
+/** Whether the range and the span share any text, or the span has the caret in it. */
+function overlaps({ start, end }: Range, span: ProseSpan): boolean {
+  return start === end ? span.start < start && start < span.end : span.start < end && start < span.end;
+}
+
 /** Whether the selection is in the span, not counting asterisks at the selection's ends. */
 function isInside(source: string, { start, end }: Range, span: ProseSpan): boolean {
-  if (start === end) return span.start < start && start < span.end;
+  if (start === end) return overlaps({ start, end }, span);
   while (start < end && source[start] === "*") start++;
   while (end > start && source[end - 1] === "*") end--;
   return start < end && span.start <= start && end <= span.end;
@@ -105,13 +107,13 @@ function removeMarkers(source: string, span: ProseSpan, selection: Range): Prose
 }
 
 /** Adds markers around the caret, or removes them when it's already between empty ones. */
-function toggleEmptyMarkers(source: string, caret: number, format: "bold" | "italic"): ProseEdit {
+function toggleEmptyMarkers(source: string, caret: number, format: Emphasis): ProseEdit {
   const { length } = MARKERS[format];
-  let around = 0;
-  while (source[caret - around - 1] === "*" && source[caret + around] === "*") around++;
+  let asterisks = 0;
+  while (source[caret - asterisks - 1] === "*" && source[caret + asterisks] === "*") asterisks++;
   // One asterisk each side is italic, two are bold, and three are both.
-  const has = format === "bold" ? around >= 2 : around === 1 || around >= 3;
-  if (has) {
+  const hasFormat = format === "bold" ? asterisks >= 2 : asterisks === 1 || asterisks >= 3;
+  if (hasFormat) {
     const start = caret - length;
     return { start, end: caret + length, insert: "", selectionStart: start, selectionEnd: start };
   }
@@ -127,22 +129,19 @@ function toggleEmptyMarkers(source: string, caret: number, format: "bold" | "ita
 
 /**
  * Grows the range until it cuts through no span: each one is wholly in it,
- * wholly outside it, or has it in its content. Spans of `format` that touch
- * the range are taken in too.
+ * wholly outside it, or has it in its content. Spans of the `joining` format
+ * right beside the range are taken in too.
  */
-function growToWholeSpans(range: Range, spans: ProseSpan[], format: ProseFormat): Range {
+function growToWholeSpans(range: Range, spans: ProseSpan[], joining?: Emphasis): Range {
   let { start, end } = range;
   if (start === end) return range;
   for (let grown = true; grown; ) {
     grown = false;
     for (const span of spans) {
-      const touches =
-        span.type === format && format !== "link"
-          ? span.start <= end && start <= span.end
-          : span.start < end && start < span.end;
+      const beside = span.type === joining && (span.start === end || span.end === start);
       const inContent = span.contentStart <= start && end <= span.contentEnd;
       const contained = start <= span.start && span.end <= end;
-      if (!touches || inContent || contained) continue;
+      if (!(beside || overlaps({ start, end }, span)) || inContent || contained) continue;
       start = Math.min(start, span.start);
       end = Math.max(end, span.end);
       grown = true;
