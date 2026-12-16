@@ -1,4 +1,4 @@
-import { Copy, Download, Ellipsis, Pencil, Trash2 } from "lucide-react";
+import { Copy, Download, Pencil, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -10,21 +10,25 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
+import { MoreIcon } from "./more-icon";
 
 /** A row of the sheet, as in the mobile Library design. */
 const ACTION =
-  "flex h-13 w-full cursor-pointer items-center gap-3 px-4 text-left text-[15px] text-ink outline-none focus-visible:bg-subtle active:bg-subtle [&_svg]:size-4.5 [&_svg]:shrink-0";
+  "flex h-13 w-full cursor-pointer items-center gap-3 px-4 text-left text-[15px] text-ink outline-none focus-visible:bg-subtle active:bg-subtle disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4.5 [&_svg]:shrink-0";
 
 /**
  * On mobile, a Resume row's "…" button opens this sheet from the bottom of
- * the screen: the Resume Title and when it was edited, then Rename,
- * Duplicate and, after a divider, Download JSON and Delete in red, as in the
- * desktop menu. Every action closes the sheet. One that opens a dialog passes
- * the "…" button along, so focus can return to it when the dialog closes.
+ * the screen: the Resume Title and when it was edited, then Export PDF,
+ * Rename, Duplicate and, after a divider, Download JSON and Delete in red, as
+ * in the desktop menu. Every action closes the sheet. One that opens a dialog
+ * passes the "…" button along, so focus can return to it when the dialog closes.
  * Tapping the scrim, swiping down, Esc or Cancel closes the sheet too.
  */
 export function RowSheet({
   title,
+  exporting,
+  canExport,
+  onExportPdf,
   edited,
   onRename,
   onDuplicate,
@@ -32,6 +36,11 @@ export function RowSheet({
   onDelete,
 }: {
   title: string;
+  /** A PDF is being built; the "…" button shows a spinner, and Export PDF says so. */
+  exporting: boolean;
+  /** False while exporting, and when there's nothing to export. */
+  canExport: boolean;
+  onExportPdf: () => void;
   edited: string;
   onRename: (opener: HTMLElement) => void;
   onDuplicate: (opener: HTMLElement) => void;
@@ -50,9 +59,9 @@ export function RowSheet({
   }
 
   /** Opens no dialog, so focus goes back to the "…" button as the sheet closes. */
-  function downloadJson() {
+  function download(action: () => void) {
     setOpen(false);
-    onDownloadJson();
+    action();
   }
 
   return (
@@ -70,10 +79,11 @@ export function RowSheet({
             variant="ghost"
             size="icon"
             aria-label={`More actions for ${title}`}
+            aria-busy={exporting}
             // A 44px tap target, as in the design.
             className="size-11 text-ink-muted [&_svg]:size-4.5"
           >
-            <Ellipsis aria-hidden="true" />
+            <MoreIcon busy={exporting} />
           </Button>
         }
       />
@@ -87,6 +97,10 @@ export function RowSheet({
           <DrawerTitle className="truncate text-[15px] font-semibold text-ink">{title}</DrawerTitle>
           <DrawerDescription className="text-[12.5px] text-ink-muted">{edited}</DrawerDescription>
         </div>
+        <button type="button" className={ACTION} disabled={!canExport} onClick={() => download(onExportPdf)}>
+          <Download aria-hidden="true" />
+          {exporting ? "Exporting…" : "Export PDF"}
+        </button>
         <button type="button" className={ACTION} onClick={() => act(onRename)}>
           <Pencil aria-hidden="true" />
           Rename
@@ -96,7 +110,7 @@ export function RowSheet({
           Duplicate
         </button>
         <div role="separator" className="my-2 h-px shrink-0 bg-line-soft" />
-        <button type="button" className={ACTION} onClick={downloadJson}>
+        <button type="button" className={ACTION} onClick={() => download(onDownloadJson)}>
           <Download aria-hidden="true" />
           Download JSON
         </button>

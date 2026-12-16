@@ -27,7 +27,7 @@
 - v1 uses the **one-column** page (`PreviewPage.dc.html`). The two-column boards are reference for a later version.
 - The header bar's **"Saved"** indicator is fine to keep. Its **Duplicate** button works (#12): it opens the same dialog as the Library's Duplicate. The **"Rename resume"** pencil next to the title works (#11), and so does clicking the title: it's renamed in place, with Enter or clicking away to save and Esc to cancel.
 - **Export PDF** stays disabled until Export works (#20).
-- **A "…" menu appears only when it has more than one option.** A single action gets its own button. For example, a Resume row in the Library has a menu (Rename, Duplicate, Delete), but a Section has none: it gets a rename button, and a Custom Section a delete button too.
+- **A "…" menu appears only when it has more than one option.** A single action gets its own button. For example, a Resume row in the Library has a menu (Export PDF, Rename, Duplicate, Download JSON, Delete), but a Section has none: it gets a rename button, and a Custom Section a delete button too.
 - **App accent: Amethyst** (`#9b59b6`), in place of the design's Pine green. This is the app only; a Theme's colours are its own.
 - **Classic accent: Pine green** (`#17784a`), as in the design, for the Theme's headings and links (about 5.5:1 on white). Set in the Theme's own variables (#15), separate from the app accent.
 - **Font: Open Sans** for now for the app, in place of the design's Geist and Geist Mono. **Classic uses Source Serif 4**, as in the design.
@@ -42,7 +42,7 @@
 | Geist, and Geist Mono for the logo and grey meta lines | **Open Sans** everywhere |
 | Buttons 38px (list) and 42px (empty state) tall | Button's **set sizes** only, not hand-sized: `lg` (36px) for New resume in both places on desktop (mobile uses `xl`, below), the same height as the search box. The editor's top-bar buttons use `lg` too |
 | A working search box, with no state for "nothing matches" | **It works** (v2, #79): shadcn's **Input**, styled to the design. It filters as you type, ignoring case and spaces at the ends, and the count line reads e.g. "2 of 5 resumes" while it filters. When nothing matches, a centred **Notice**, "No matching resumes", replaces the list |
-| A Duplicate button and a "…" menu (Rename, Duplicate, Export PDF, Delete) on each row | The **"…" menu holds Rename (#11), Duplicate (#12) and, after a divider, Download JSON and a red "Delete resume" (#13)**. Rename and Duplicate open the title dialog below. There's **no separate Duplicate button** on the row, and Export PDF isn't in the menu |
+| A Duplicate button and a "…" menu (Rename, Duplicate, Export PDF, Delete) on each row | The **"…" menu holds Export PDF, Rename (#11), Duplicate (#12) and, after a divider, Download JSON and a red "Delete resume" (#13)**. Export PDF is first; it's disabled when the Resume has nothing to export, and until the download starts the "…" button shows a spinner and the item reads "Exporting…", disabled. Rename and Duplicate open the title dialog below. There's **no separate Duplicate button** on the row |
 | "all sections empty" when nothing will show | **Always counts**, e.g. "0 of 6 sections" |
 | Only the title opens a Resume | **The whole row** opens it |
 | "Untitled resume" | **"Untitled Resume"**, the code's default |
@@ -59,7 +59,7 @@ The export was updated with three mobile screens (`LibraryMobileEmpty`, `Library
 | 48px New resume and Cancel buttons | **As designed**, with our own Button size **`xl`** (48px), added to shadcn's. From `md` up, New resume is `lg` (36px), as before |
 | A sticky New resume bar with 16px padding | **12px** above and below the button, 16px at the sides |
 | A hand-built actions sheet | shadcn's **Drawer**, styled to the design |
-| Rename, Duplicate, Export PDF and Delete resume in the sheet, with no divider | **As in the "…" menu**: Rename and Duplicate, a divider, then Download JSON and a red Delete resume. No Export PDF |
+| Rename, Duplicate, Export PDF and Delete resume in the sheet, with no divider | **As in the "…" menu**: Export PDF, Rename and Duplicate, a divider, then Download JSON and a red Delete resume |
 | "all empty" on a row | **Always counts**, e.g. "0 of 6 sections" |
 | Only the title opens a Resume | **The whole row** opens it, as on desktop |
 | A second wording of the storage note | **The one wording** above |
