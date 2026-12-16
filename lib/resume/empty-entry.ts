@@ -1,3 +1,4 @@
+import { onlyRoleName } from "./role-names";
 import type { DateRange, Entry, FixedContactEntry, FixedContactKind, Position, SectionType } from "./types";
 
 const noDates: DateRange = { start: null, current: false, end: null };
@@ -9,7 +10,7 @@ export function emptyContact(kind: FixedContactKind, id: string): FixedContactEn
 
 /** An Empty, Enabled Position: a role at an Experience Entry's company. */
 export function emptyPosition(id: string): Position {
-  return { id, enabled: true, role: "", dates: noDates, bullets: [] };
+  return { id, enabled: true, roleNames: onlyRoleName(id, ""), dates: noDates, bullets: [] };
 }
 
 /**

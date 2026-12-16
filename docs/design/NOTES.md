@@ -154,7 +154,9 @@ Where we build something different from `PreviewTwoCol`:
 
 **Existing Resumes** are converted when they're read: each Experience Entry becomes an Entry with one Position, keeping its role, dates and Bullets. `SCHEMA_VERSION` stays 1.
 
-**The last Position can't be deleted.** An Entry with one Position shows the single-Position form (Company, Role, Location, dates, Bullets, then "Add position" with the hint "Promoted, or changed roles at the same company?"), with no Position card and so no delete button. Deleting down to one Position brings that form back, and **Enables** that Position if it was Disabled, since the form has no checkbox for it.
+**The last Position can't be deleted.** An Entry with one Position shows the single-Position form (Company and Location side by side, Role, dates, Bullets, then "Add position" with the hint "Promoted, or changed roles at the same company?"), with no Position card and so no delete button. Deleting down to one Position brings that form back, and **Enables** that Position if it was Disabled, since the form has no checkbox for it.
+
+**Role names** (not in the export): a Position's role can go by more than one name, with one shown on the page. With one name, Role is a plain field on its own line. With more, each has a radio button (shadcn's **Radio Group**, in Amethyst) before its field and a delete button after it. **"Add alternate role name"** sits below in both cases. A new name gets focus but **isn't selected**. Deleting the selected one selects the one above it, or the new first one. This works the same in the single-Position form and in a Position card.
 
 ## The Content panel with Sections as tabs (`linted-a8-content-panel/`)
 

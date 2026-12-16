@@ -1,4 +1,5 @@
 import { formatCount } from "@/lib/format/count";
+import { positionRole } from "@/lib/resume/role-names";
 import type {
   CustomSection,
   EducationSection,
@@ -27,12 +28,12 @@ export function entryHeading(section: CardSection, index: number): EntryHeading 
     case "experience": {
       const entry = section.entries[index];
       if (!entry) return heading();
-      if (entry.positions.length === 1) return heading(entry.company, entry.positions[0].role);
+      if (entry.positions.length === 1) return heading(entry.company, positionRole(entry.positions[0]));
       // Only Enabled Positions count: "3 positions" when two or more are, or
       // else the one Enabled Position's role, if there is one.
       const enabled = entry.positions.filter((p) => p.enabled);
-      const detail = enabled.length > 1 ? formatCount(enabled.length, "position", "positions") : enabled[0]?.role;
-      return heading(entry.company, detail);
+      if (enabled.length > 1) return heading(entry.company, formatCount(enabled.length, "position", "positions"));
+      return heading(entry.company, enabled[0] && positionRole(enabled[0]));
     }
     case "projects": {
       const entry = section.entries[index];

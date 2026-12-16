@@ -91,7 +91,15 @@ describe("localStorageResumeStore", () => {
         enabled: false,
         company: "Paystream",
         location: "London",
-        positions: [{ id: "job-position-1", enabled: true, role: "Engineer", dates, bullets }],
+        positions: [
+          {
+            id: "job-position-1",
+            enabled: true,
+            roleNames: [{ id: "job-position-1-role-1", text: "Engineer", selected: true }],
+            dates,
+            bullets,
+          },
+        ],
       },
     ]);
     // Every other Section, and reading it again, are as they were.
@@ -99,6 +107,26 @@ describe("localStorageResumeStore", () => {
       resume.content.sections.filter((s) => s.type !== "experience"),
     );
     expect(await store.list()).toEqual([read]);
+  });
+
+  test("a Position saved before role names existed reads with its role as the only one, selected", async () => {
+    const resume = sampleResume;
+    const oldSections = resume.content.sections.map((section) =>
+      section.type === "experience"
+        ? {
+            ...section,
+            entries: section.entries.map((entry) => ({
+              ...entry,
+              positions: entry.positions.map(({ roleNames, ...position }) => ({ ...position, role: roleNames[0].text })),
+            })),
+          }
+        : section,
+    );
+    const storage = fakeStorage({
+      [`linted:resume:${resume.metadata.id}`]: JSON.stringify({ ...resume, content: { sections: oldSections } }),
+    });
+
+    expect(await localStorageResumeStore(storage).get(resume.metadata.id)).toEqual(resume);
   });
 
   test("an Education Entry saved before the field of study existed reads with an empty one", async () => {

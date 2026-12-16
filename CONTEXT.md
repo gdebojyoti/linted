@@ -64,6 +64,10 @@ _Avoid_: Item, record, row
 One role held at an Experience Entry's company, with its own dates, Current flag and Bullets. An Experience Entry holds the company and location and one or more Positions, so a promotion doesn't repeat the company. Positions stay in the order the user saved them, newest at the top by convention; they're only reordered when the user sorts them by date. The Entry's overall dates are worked out from its Enabled Positions, never stored. An Entry's last Position can't be deleted.
 _Avoid_: Role (for the whole record), job, title
 
+**Role name**:
+One of the names a Position's role can go by, such as "Senior Backend Engineer" or "Senior Software Engineer". A Position has one or more, all sharing its dates and Bullets, and exactly one is selected: the only one shown in the preview, the Export and the editor's header lines. Adding one doesn't select it. Deleting the selected one selects the one above it, or the new first one. A Position's last role name can't be deleted.
+_Avoid_: Alias, alternate title, variant
+
 **Prose**:
 Free-text Content that supports inline formatting (bold, italic, links): Summaries and Bullets. All other fields are plain text.
 _Avoid_: Rich text, description

@@ -98,7 +98,7 @@ export const sampleResume: Resume = {
               {
                 id: "exp-paystream-position-1",
                 enabled: true,
-                role: "Senior Backend Engineer",
+                roleNames: [{ id: "exp-paystream-position-1-role-1", text: "Senior Backend Engineer", selected: true }],
                 dates: { start: month(2022, 3), current: true, end: null },
                 bullets: [
                   {
@@ -145,7 +145,7 @@ export const sampleResume: Resume = {
               {
                 id: "exp-northwind-position-1",
                 enabled: true,
-                role: "Backend Engineer",
+                roleNames: [{ id: "exp-northwind-position-1-role-1", text: "Backend Engineer", selected: true }],
                 dates: { start: month(2019, 6), current: false, end: month(2022, 2) },
                 bullets: [
                   {
@@ -173,7 +173,7 @@ export const sampleResume: Resume = {
               {
                 id: "exp-first-job-position-1",
                 enabled: true,
-                role: "Junior Developer",
+                roleNames: [{ id: "exp-first-job-position-1-role-1", text: "Junior Developer", selected: true }],
                 dates: { start: year(2017), current: false, end: year(2019) },
                 bullets: [
                   {

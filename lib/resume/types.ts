@@ -162,9 +162,17 @@ export type ExperienceEntry = Enableable & {
 
 /** One role at an Experience Entry's company. */
 export type Position = Enableable & {
-  role: string;
+  /** At least one, exactly one of them selected: the role as it's shown (positionRole). */
+  roleNames: RoleName[];
   dates: DateRange;
   bullets: Bullet[];
+};
+
+/** One of the names a Position's role can go by, e.g. "Senior Software Engineer". */
+export type RoleName = {
+  id: string;
+  text: string;
+  selected: boolean;
 };
 
 export type ProjectEntry = Enableable & {
