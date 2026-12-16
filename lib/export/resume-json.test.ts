@@ -55,10 +55,14 @@ const resume: Resume = {
 };
 
 describe("resumeJson", () => {
-  test("holds the Resume Title and all the Content, Disabled and Empty too, with no ids, dates or Theme Settings", () => {
+  test("holds the Metadata and all the Content, Disabled and Empty too, with no ids or Theme Settings", () => {
     expect(JSON.parse(resumeJson(resume))).toEqual({
       schemaVersion: 1,
-      metadata: { title: "Stripe backend v2" },
+      metadata: {
+        title: "Stripe backend v2",
+        createdAt: "2026-08-02T09:15:00.000Z",
+        lastEditedAt: "2026-09-21T18:42:00.000Z",
+      },
       content: {
         sections: [
           {
@@ -98,6 +102,6 @@ describe("resumeJson", () => {
   });
 
   test("is indented, so people can read it", () => {
-    expect(resumeJson(resume)).toMatch(/^\{\n  "schemaVersion": 1,\n  "metadata": \{\n    "title": "Stripe backend v2"\n  \},\n/);
+    expect(resumeJson(resume)).toMatch(/^\{\n  "schemaVersion": 1,\n  "metadata": \{\n    "title": "Stripe backend v2",\n/);
   });
 });
