@@ -6,6 +6,9 @@ import { ConfirmDeleteDialog } from "@/components/common/confirm-delete-dialog";
 import { Notice } from "@/components/common/notice";
 import { CHANGE_LATER_HINT, ResumeTitleDialog } from "@/components/common/title-dialog/resume-title-dialog";
 import { Button } from "@/components/ui/button";
+import { downloadFile } from "@/lib/export/download-file";
+import { resumeFileName } from "@/lib/export/resume-file-name";
+import { resumeJson } from "@/lib/export/resume-json";
 import { browserLibrary as library } from "@/lib/resume/browser-library";
 import { copyTitle } from "@/lib/resume/duplicate-resume";
 import { renameResume } from "@/lib/resume/rename-resume";
@@ -81,6 +84,11 @@ export function Library() {
     };
   }, []);
 
+  /** Reads the Resumes again and shows them, after a change to the Library. */
+  async function refreshList() {
+    setStatus({ kind: "ready", resumes: await library.list(), now: new Date() });
+  }
+
   // A new Resume or a Duplicate is saved first, so the editor always opens a
   // Resume that exists; the dialog stays open, its button disabled, until the
   // editor replaces the page. A rename stays in the Library, which is read
@@ -92,7 +100,7 @@ export function Library() {
       if (request.kind === "rename") {
         const renamed = renameResume(request.resume, title);
         if (renamed !== request.resume) await library.save(renamed);
-        setStatus({ kind: "ready", resumes: await library.list(), now: new Date() });
+        await refreshList();
         setSaving(false);
         setNaming(false);
         return;
@@ -129,12 +137,28 @@ export function Library() {
     setSaving(true);
     try {
       await library.delete(toDelete.metadata.id);
-      setStatus({ kind: "ready", resumes: await library.list(), now: new Date() });
+      await refreshList();
     } catch {
       setStatus({ kind: "failed" });
     }
     setSaving(false);
     setConfirming(false);
+  }
+
+  // The Resume is read again, so the file has edits saved in another tab since
+  // the list was read. If it was deleted there, nothing downloads and its row goes.
+  async function handleDownloadJson({ metadata: { id } }: Resume) {
+    try {
+      const resume = await library.get(id);
+      if (resume) {
+        const file = new Blob([resumeJson(resume)], { type: "application/json" });
+        downloadFile(file, resumeFileName(resume.metadata.title, "json"));
+      } else {
+        await refreshList();
+      }
+    } catch {
+      setStatus({ kind: "failed" });
+    }
   }
 
   /**
@@ -195,6 +219,7 @@ export function Library() {
             now={status.now}
             onRename={(resume, opener) => openDialog(opener, { kind: "rename", resume })}
             onDuplicate={(resume, opener) => openDialog(opener, { kind: "duplicate", resume })}
+            onDownloadJson={handleDownloadJson}
             onDelete={openDelete}
           />
         ))}

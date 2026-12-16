@@ -1,4 +1,4 @@
-import { Copy, Ellipsis, Pencil, Trash2 } from "lucide-react";
+import { Copy, Download, Ellipsis, Pencil, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -18,22 +18,24 @@ const ACTION =
 /**
  * On mobile, a Resume row's "…" button opens this sheet from the bottom of
  * the screen: the Resume Title and when it was edited, then Rename,
- * Duplicate and, after a divider, Delete in red, as in the desktop menu.
- * An action closes the sheet and passes the "…" button along, so focus can
- * return to it when the dialog it opens closes. Tapping the scrim, swiping
- * down, Esc or Cancel closes it.
+ * Duplicate and, after a divider, Download JSON and Delete in red, as in the
+ * desktop menu. Every action closes the sheet. One that opens a dialog passes
+ * the "…" button along, so focus can return to it when the dialog closes.
+ * Tapping the scrim, swiping down, Esc or Cancel closes the sheet too.
  */
 export function RowSheet({
   title,
   edited,
   onRename,
   onDuplicate,
+  onDownloadJson,
   onDelete,
 }: {
   title: string;
   edited: string;
   onRename: (opener: HTMLElement) => void;
   onDuplicate: (opener: HTMLElement) => void;
+  onDownloadJson: () => void;
   onDelete: (opener: HTMLElement) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -45,6 +47,12 @@ export function RowSheet({
     handedOff.current = true;
     setOpen(false);
     action(triggerRef.current!);
+  }
+
+  /** Opens no dialog, so focus goes back to the "…" button as the sheet closes. */
+  function downloadJson() {
+    setOpen(false);
+    onDownloadJson();
   }
 
   return (
@@ -88,6 +96,10 @@ export function RowSheet({
           Duplicate
         </button>
         <div role="separator" className="my-2 h-px shrink-0 bg-line-soft" />
+        <button type="button" className={ACTION} onClick={downloadJson}>
+          <Download aria-hidden="true" />
+          Download JSON
+        </button>
         <button type="button" className={cn(ACTION, "text-danger")} onClick={() => act(onDelete)}>
           <Trash2 aria-hidden="true" />
           Delete resume
