@@ -76,7 +76,7 @@ export function RoleNamesFields({
         </div>
       )}
       <AddEntryButton ref={addButtonRef} onClick={add}>
-        Add another role name
+        Add alternate role name
       </AddEntryButton>
     </div>
   );
