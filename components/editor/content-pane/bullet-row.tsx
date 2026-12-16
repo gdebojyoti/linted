@@ -14,6 +14,7 @@ import type { BulletLine } from "@/lib/resume/bullet-lines";
 import { useEditorSettings } from "@/components/editor/settings/use-editor-settings";
 import { BrokenLinksMessage } from "./broken-links-message";
 import { DeleteEntryButton } from "./delete-entry-button";
+import { formatOnShortcut } from "./format-on-shortcut";
 
 /**
  * One Bullet: its grip, its Enabled checkbox, its Prose typed as Markdown
@@ -101,6 +102,7 @@ export function BulletRow({
             value={bullet.text}
             onChange={(event) => onTextChange(event.target.value)}
             onKeyDown={(event) => {
+              formatOnShortcut(event);
               // While an input method (e.g. for Chinese or Japanese) is
               // composing, Enter confirms the text. Safari reports that
               // Enter as keyCode 229 rather than with isComposing.

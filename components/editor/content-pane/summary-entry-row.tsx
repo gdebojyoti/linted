@@ -4,6 +4,7 @@ import { brokenLinks } from "@/lib/prose/parse-prose";
 import type { SummaryEntry } from "@/lib/resume/types";
 import { BrokenLinksMessage } from "./broken-links-message";
 import { DeleteEntryButton } from "./delete-entry-button";
+import { formatOnShortcut } from "./format-on-shortcut";
 import type { RowReorder } from "@/components/common/drag/row-reorder";
 import { MovableEntryRow } from "./movable-entry-row";
 
@@ -53,6 +54,7 @@ export function SummaryEntryRow({
           aria-label={name}
           value={entry.text}
           onChange={(event) => onTextChange(event.target.value)}
+          onKeyDown={formatOnShortcut}
           autoFocus={autoFocus}
           aria-invalid={broken.length > 0 || undefined}
           aria-describedby={broken.length > 0 ? errorId : undefined}

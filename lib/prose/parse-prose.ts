@@ -14,7 +14,20 @@ export type ProseNode =
 /** Characters a backslash turns into plain text: `\*` shows "*", `\\` shows "\". */
 const ESCAPABLE = new Set(["*", "[", "]", "\\"]);
 
-type Parsed = { nodes: ProseNode[]; brokenLinks: string[] };
+/**
+ * Where a piece of formatting sits in the source: `start` to `end` with its
+ * markers, `contentStart` to `contentEnd` without them (a link's content is
+ * its label).
+ */
+export type ProseSpan = {
+  type: "bold" | "italic" | "link";
+  start: number;
+  end: number;
+  contentStart: number;
+  contentEnd: number;
+};
+
+type Parsed = { nodes: ProseNode[]; brokenLinks: string[]; spans: ProseSpan[] };
 
 /**
  * Turns Prose's Markdown source into the nodes a Theme draws. Only
@@ -37,13 +50,28 @@ export function brokenLinks(source: string): string[] {
   return parse(source).brokenLinks;
 }
 
-function parse(source: string): Parsed {
-  const brokenLinks: string[] = [];
-  const nodes = parseInline(source, { allowLinks: true, brokenLinks });
-  return { nodes, brokenLinks };
+/**
+ * Every bold, italic and link in the Prose, outer ones before those inside
+ * them, for the editor to change. Links with a broken URL count too.
+ */
+export function proseSpans(source: string): ProseSpan[] {
+  return parse(source).spans;
 }
 
-type Context = { allowLinks: boolean; brokenLinks: string[] };
+function parse(source: string): Parsed {
+  const brokenLinks: string[] = [];
+  const spans: ProseSpan[] = [];
+  const nodes = parseInline(source, { allowLinks: true, offset: 0, brokenLinks, spans });
+  return { nodes, brokenLinks, spans };
+}
+
+type Context = {
+  allowLinks: boolean;
+  /** Where the text being parsed starts in the whole source. */
+  offset: number;
+  brokenLinks: string[];
+  spans: ProseSpan[];
+};
 
 function parseInline(source: string, context: Context): ProseNode[] {
   const nodes: ProseNode[] = [];
@@ -68,9 +96,19 @@ function parseInline(source: string, context: Context): ProseNode[] {
     if (char === "[" && context.allowLinks) {
       const link = matchLink(source, i);
       if (link) {
+        const start = context.offset + i;
+        const contentStart = start + 1;
+        context.spans.push({
+          type: "link",
+          start,
+          end: context.offset + link.end,
+          contentStart,
+          contentEnd: contentStart + link.label.length,
+        });
+        const children = parseInline(link.label, { ...context, allowLinks: false, offset: contentStart });
         const href = linkHref(link.url);
         if (href) {
-          push({ type: "link", href, children: parseInline(link.label, { ...context, allowLinks: false }) });
+          push({ type: "link", href, children });
         } else {
           text += link.source;
           context.brokenLinks.push(link.source);
@@ -81,12 +119,18 @@ function parseInline(source: string, context: Context): ProseNode[] {
     }
 
     if (char === "*") {
-      const emphasis = matchEmphasis(source, i, 2) ?? matchEmphasis(source, i, 1);
+      const emphasis = matchOutermostEmphasis(source, i);
       if (emphasis) {
-        push({
-          type: emphasis.length === 2 ? "bold" : "italic",
-          children: parseInline(emphasis.content, context),
+        const type = emphasis.length === 2 ? "bold" : "italic";
+        const contentStart = context.offset + i + emphasis.length;
+        context.spans.push({
+          type,
+          start: context.offset + i,
+          end: context.offset + emphasis.end,
+          contentStart,
+          contentEnd: contentStart + emphasis.content.length,
         });
+        push({ type, children: parseInline(emphasis.content, { ...context, offset: contentStart }) });
         i = emphasis.end;
         continue;
       }
@@ -133,12 +177,23 @@ function matchLink(source: string, start: number) {
 }
 
 /**
+ * The emphasis opening at `start`: bold where it can be, except that
+ * `***a** b*` is italic with bold inside it, since its bold closes first.
+ */
+function matchOutermostEmphasis(source: string, start: number) {
+  const bold = matchEmphasis(source, start, 2);
+  if (bold && (!bold.content.startsWith("*") || matchEmphasis(bold.content, 0, 1))) return bold;
+  return matchEmphasis(source, start, 1) ?? bold;
+}
+
+/**
  * Emphasis of `length` asterisks (2 = bold, 1 = italic) opening at `start`.
  * It closes at the next run of asterisks that can close it: a run of two or
  * more for bold (its last two), or any run but exactly two for italic (its
  * last one), so `***both***` and `*a **b** c*` nest. The content can't be
  * empty or start or end with a space, so "5 * 3 * 2" stays as typed; and
- * italic content can't start with "*", which belongs to a longer run.
+ * italic content can't start with "*", which belongs to a longer run, unless
+ * that run opens bold inside it.
  */
 function matchEmphasis(source: string, start: number, length: 1 | 2) {
   if (source.slice(start, start + length) !== "*".repeat(length)) return null;
@@ -161,7 +216,10 @@ function matchEmphasis(source: string, start: number, length: 1 | 2) {
     if (closes) {
       const close = i + run - length;
       const content = source.slice(start + length, close);
-      const fits = content !== "" && content.trim() === content && !(length === 1 && content.startsWith("*"));
+      const fits =
+        content !== "" &&
+        content.trim() === content &&
+        !(length === 1 && content.startsWith("*") && !matchEmphasis(content, 0, 2));
       if (fits) return { length, content, end: close + length };
     }
     i += run;

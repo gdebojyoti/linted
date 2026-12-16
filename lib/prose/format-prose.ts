@@ -1,0 +1,161 @@
+import { proseSpans, type ProseSpan } from "./parse-prose";
+
+export type ProseFormat = ProseSpan["type"];
+
+/**
+ * A change to Prose's source: the text from `start` to `end` becomes
+ * `insert`, then `selectionStart` to `selectionEnd` is selected.
+ */
+export type ProseEdit = {
+  start: number;
+  end: number;
+  insert: string;
+  selectionStart: number;
+  selectionEnd: number;
+};
+
+type Range = { start: number; end: number };
+
+const MARKERS = { bold: "**", italic: "*" };
+const NEW_URL = "https://";
+
+/**
+ * Formats the selected part of Prose (`start` to `end`), or places empty
+ * markers around the caret when nothing is selected. Null when there's
+ * nothing to change.
+ *
+ * Bold and italic are removed from text that already has them. Links are
+ * only added: a selection with a link in it, or inside one, is left alone.
+ */
+export function formatProse(source: string, start: number, end: number, format: ProseFormat): ProseEdit | null {
+  // Spaces stay outside the markers, as "**word **" isn't bold.
+  const selection = trimRange(source, { start, end });
+  return format === "link" ? addLink(source, selection) : toggleEmphasis(source, selection, format);
+}
+
+function toggleEmphasis(source: string, selection: Range, format: "bold" | "italic"): ProseEdit {
+  const marker = MARKERS[format];
+  const spans = proseSpans(source);
+  const sameFormat = spans.filter((span) => span.type === format);
+
+  const around = sameFormat.findLast((span) => isInside(source, selection, span));
+  if (around) return removeMarkers(source, around, selection);
+
+  if (selection.start === selection.end) return toggleEmptyMarkers(source, selection.start, format);
+
+  // Markers can't overlap, so the selection grows to take in what it cuts
+  // through, and joins up with the same formatting in it or beside it.
+  const whole = growToWholeSpans(selection, spans, format);
+  const inside = sameFormat.filter((span) => span.start >= whole.start && span.end <= whole.end);
+  const content = withoutMarkers(source, whole, inside);
+  const selectionStart = whole.start + marker.length;
+  return {
+    ...whole,
+    insert: marker + content + marker,
+    selectionStart,
+    selectionEnd: selectionStart + content.length,
+  };
+}
+
+function addLink(source: string, selection: Range): ProseEdit | null {
+  const spans = proseSpans(source);
+  const { start, end } = growToWholeSpans(selection, spans, "link");
+  const overlapsLink = spans.some(
+    (span) =>
+      span.type === "link" &&
+      (start === end ? span.start < start && start < span.end : span.start < end && start < span.end),
+  );
+  if (overlapsLink) return null;
+
+  const label = source.slice(start, end);
+  const labelStart = start + 1;
+  const urlStart = labelStart + label.length + 2;
+  const insert = `[${label}](${NEW_URL})`;
+  return label === ""
+    ? { start, end, insert, selectionStart: labelStart, selectionEnd: labelStart }
+    : { start, end, insert, selectionStart: urlStart, selectionEnd: urlStart + NEW_URL.length };
+}
+
+/** The range without the spaces at its ends. Only spaces count as a caret at its start. */
+function trimRange(source: string, { start, end }: Range): Range {
+  const text = source.slice(start, end);
+  if (text.trim() === "") return { start, end: start };
+  return { start: end - text.trimStart().length, end: start + text.trimEnd().length };
+}
+
+/** Whether the selection is in the span, not counting asterisks at the selection's ends. */
+function isInside(source: string, { start, end }: Range, span: ProseSpan): boolean {
+  if (start === end) return span.start < start && start < span.end;
+  while (start < end && source[start] === "*") start++;
+  while (end > start && source[end - 1] === "*") end--;
+  return start < end && span.start <= start && end <= span.end;
+}
+
+/** Removes the span's markers, and keeps the same text selected. */
+function removeMarkers(source: string, span: ProseSpan, selection: Range): ProseEdit {
+  const content = source.slice(span.contentStart, span.contentEnd);
+  const moved = (i: number) => span.start + Math.min(Math.max(i - span.contentStart, 0), content.length);
+  return {
+    start: span.start,
+    end: span.end,
+    insert: content,
+    selectionStart: Math.min(selection.start, moved(selection.start)),
+    selectionEnd: moved(selection.end) + Math.max(selection.end - span.end, 0),
+  };
+}
+
+/** Adds markers around the caret, or removes them when it's already between empty ones. */
+function toggleEmptyMarkers(source: string, caret: number, format: "bold" | "italic"): ProseEdit {
+  const { length } = MARKERS[format];
+  let around = 0;
+  while (source[caret - around - 1] === "*" && source[caret + around] === "*") around++;
+  // One asterisk each side is italic, two are bold, and three are both.
+  const has = format === "bold" ? around >= 2 : around === 1 || around >= 3;
+  if (has) {
+    const start = caret - length;
+    return { start, end: caret + length, insert: "", selectionStart: start, selectionEnd: start };
+  }
+  const inner = caret + length;
+  return {
+    start: caret,
+    end: caret,
+    insert: MARKERS[format].repeat(2),
+    selectionStart: inner,
+    selectionEnd: inner,
+  };
+}
+
+/**
+ * Grows the range until it cuts through no span: each one is wholly in it,
+ * wholly outside it, or has it in its content. Spans of `format` that touch
+ * the range are taken in too.
+ */
+function growToWholeSpans(range: Range, spans: ProseSpan[], format: ProseFormat): Range {
+  let { start, end } = range;
+  if (start === end) return range;
+  for (let grown = true; grown; ) {
+    grown = false;
+    for (const span of spans) {
+      const touches =
+        span.type === format && format !== "link"
+          ? span.start <= end && start <= span.end
+          : span.start < end && start < span.end;
+      const inContent = span.contentStart <= start && end <= span.contentEnd;
+      const contained = start <= span.start && span.end <= end;
+      if (!touches || inContent || contained) continue;
+      start = Math.min(start, span.start);
+      end = Math.max(end, span.end);
+      grown = true;
+    }
+  }
+  return { start, end };
+}
+
+/** The range's text without the markers of the spans given, which are all in it. */
+function withoutMarkers(source: string, range: Range, spans: ProseSpan[]): string {
+  const isMarker = (i: number) =>
+    spans.some((s) => (i >= s.start && i < s.contentStart) || (i >= s.contentEnd && i < s.end));
+  let text = "";
+  for (let i = range.start; i < range.end; i++) if (!isMarker(i)) text += source[i];
+  return text;
+}
