@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ConfirmDeleteDialog } from "@/components/common/confirm-delete-dialog";
 import { Notice } from "@/components/common/notice";
 import { CHANGE_LATER_HINT, ResumeTitleDialog } from "@/components/common/title-dialog/resume-title-dialog";
+import { resumePdf } from "@/components/editor/pdf/resume-pdf";
 import { Button } from "@/components/ui/button";
 import { downloadFile } from "@/lib/export/download-file";
 import { resumeFileName } from "@/lib/export/resume-file-name";
@@ -145,19 +146,48 @@ export function Library() {
     setConfirming(false);
   }
 
-  // The Resume is read again, so the file has edits saved in another tab since
-  // the list was read. If it was deleted there, nothing downloads and its row goes.
-  async function handleDownloadJson({ metadata: { id } }: Resume) {
+  /**
+   * Reads a Resume again before it's downloaded, so the file has edits saved
+   * in another tab since the list was read. Null if it was deleted there (its
+   * row goes) or can't be read; then nothing downloads.
+   */
+  async function readAgain({ metadata: { id } }: Resume): Promise<Resume | null> {
     try {
       const resume = await library.get(id);
-      if (resume) {
-        const file = new Blob([resumeJson(resume)], { type: "application/json" });
-        downloadFile(file, resumeFileName(resume.metadata.title, "json"));
-      } else {
-        await refreshList();
-      }
+      if (!resume) await refreshList();
+      return resume;
     } catch {
       setStatus({ kind: "failed" });
+      return null;
+    }
+  }
+
+  async function handleDownloadJson(listed: Resume) {
+    const resume = await readAgain(listed);
+    if (!resume) return;
+    const file = new Blob([resumeJson(resume)], { type: "application/json" });
+    downloadFile(file, resumeFileName(resume.metadata.title, "json"));
+  }
+
+  /**
+   * Export: the same PDF as the editor's Export PDF. Settles once the
+   * download starts, so the row can show it's busy until then. A failed
+   * Export is only logged, as in the editor; telling the user is for the same
+   * work as #49.
+   */
+  async function handleExportPdf(listed: Resume) {
+    const resume = await readAgain(listed);
+    if (!resume) return;
+    try {
+      const file = await resumePdf(resume);
+      if (file) {
+        downloadFile(file, resumeFileName(resume.metadata.title, "pdf"));
+      } else {
+        // Emptied in another tab: the list is read again, which disables its Export PDF.
+        await refreshList();
+      }
+    } catch (error) {
+      console.error("Exporting the PDF failed", error);
     }
   }
 
@@ -217,6 +247,7 @@ export function Library() {
           <ResumeList
             resumes={status.resumes}
             now={status.now}
+            onExportPdf={handleExportPdf}
             onRename={(resume, opener) => openDialog(opener, { kind: "rename", resume })}
             onDuplicate={(resume, opener) => openDialog(opener, { kind: "duplicate", resume })}
             onDownloadJson={handleDownloadJson}

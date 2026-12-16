@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { useState } from "react";
 import { formatDay, formatEditedPhrase, formatLastEdited } from "@/lib/format/timestamp";
+import { renderableView } from "@/lib/resume/renderable-view";
 import { sectionSummary } from "@/lib/resume/section-summary";
 import type { Resume } from "@/lib/resume/types";
 import { themeName } from "@/lib/theme/theme-name";
@@ -11,13 +13,14 @@ import { LIBRARY_COLUMNS } from "./utils";
 /**
  * One Resume in the Library. Clicking anywhere on the row opens it in the
  * editor: the title's link stretches over the whole row. Its "…" button
- * (Rename, Duplicate, Download JSON, Delete) opens a menu, or on mobile a
- * sheet from the bottom. It passes itself to the actions that open a dialog,
- * so focus can return to it.
+ * (Export PDF, Rename, Duplicate, Download JSON, Delete) opens a menu, or on
+ * mobile a sheet from the bottom. It passes itself to the actions that open a
+ * dialog, so focus can return to it. It shows a spinner while a PDF is built.
  */
 export function ResumeRow({
   resume,
   now,
+  onExportPdf,
   onRename,
   onDuplicate,
   onDownloadJson,
@@ -25,15 +28,32 @@ export function ResumeRow({
 }: {
   resume: Resume;
   now: Date;
+  /** Settles once the download starts, or the Export fails. */
+  onExportPdf: (resume: Resume) => Promise<void>;
   onRename: (resume: Resume, opener: HTMLElement) => void;
   onDuplicate: (resume: Resume, opener: HTMLElement) => void;
   onDownloadJson: (resume: Resume) => void;
   onDelete: (resume: Resume, opener: HTMLElement) => void;
 }) {
+  const [exporting, setExporting] = useState(false);
   const { id, title, lastEditedAt, createdAt } = resume.metadata;
   const edited = formatEditedPhrase(lastEditedAt, now);
+
+  async function exportPdf() {
+    setExporting(true);
+    try {
+      await onExportPdf(resume);
+    } finally {
+      setExporting(false);
+    }
+  }
+
   const actions = {
     title,
+    exporting,
+    // Nothing to export disables it, as in the editor; so does an Export under way.
+    canExport: !exporting && renderableView(resume).sections.length > 0,
+    onExportPdf: () => void exportPdf(),
     onRename: (opener: HTMLElement) => onRename(resume, opener),
     onDuplicate: (opener: HTMLElement) => onDuplicate(resume, opener),
     onDownloadJson: () => onDownloadJson(resume),

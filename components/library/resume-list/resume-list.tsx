@@ -18,6 +18,7 @@ import { LIBRARY_COLUMNS } from "./utils";
 export function ResumeList({
   resumes,
   now,
+  onExportPdf,
   onRename,
   onDuplicate,
   onDownloadJson,
@@ -25,6 +26,7 @@ export function ResumeList({
 }: {
   resumes: Resume[];
   now: Date;
+  onExportPdf: (resume: Resume) => Promise<void>;
   onRename: (resume: Resume, opener: HTMLElement) => void;
   onDuplicate: (resume: Resume, opener: HTMLElement) => void;
   onDownloadJson: (resume: Resume) => void;
@@ -69,6 +71,7 @@ export function ResumeList({
                   key={resume.metadata.id}
                   resume={resume}
                   now={now}
+                  onExportPdf={onExportPdf}
                   onRename={onRename}
                   onDuplicate={onDuplicate}
                   onDownloadJson={onDownloadJson}
