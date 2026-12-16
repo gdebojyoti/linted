@@ -1,23 +1,24 @@
 import { useId } from "react";
 import { Badge } from "@/components/common/badge";
-import { TextField } from "@/components/common/text-field";
 import { Checkbox } from "@/components/ui/checkbox";
 import { formatDateRange } from "@/lib/format/date-range";
 import { currentLabel } from "@/lib/resume/current-label";
-import { setPositionEnabled, updatePosition } from "@/lib/resume/positions";
+import { setPositionEnabled } from "@/lib/resume/positions";
+import { positionRole } from "@/lib/resume/role-names";
 import type { Position, ResumeEdit } from "@/lib/resume/types";
 import { BulletsFields } from "./bullets-fields";
 import { DatesFields } from "./dates-fields";
 import { DeleteEntryButton } from "./delete-entry-button";
 import { ExpandButton } from "./expand-button";
 import { isControlClick } from "./is-control-click";
+import { RoleNamesFields } from "./role-names-fields";
 
 /**
  * One Position of an Experience Entry with two or more, as a small card
  * inside the Entry's card: a header line with its Enabled checkbox, its role
  * ("New position" while it's blank), "Current" or its dates, a delete button
  * and a chevron. Clicking anywhere on the line opens or closes it, except on
- * its controls. Open, it holds the role, dates and Bullets. The parent keeps
+ * its controls. Open, it holds the role names, dates and Bullets. The parent keeps
  * one Position open at a time. A new Position has focus on Role.
  *
  * Positions have no grip or arrows: only "Sort by date" reorders them.
@@ -41,7 +42,7 @@ export function PositionCard({
   onEdit: (edit: ResumeEdit) => void;
 }) {
   const bodyId = useId();
-  const role = position.role.trim();
+  const role = positionRole(position).trim();
 
   return (
     <li className="rounded-lg border border-line bg-surface-nested">
@@ -67,13 +68,7 @@ export function PositionCard({
       </div>
       <div id={bodyId} hidden={!expanded} className="border-t border-line-soft px-3 pt-3 pb-4">
         <div className="flex flex-col gap-4">
-          <TextField
-            label="Role"
-            placeholder="e.g. Backend Engineer"
-            value={position.role}
-            onChange={(role) => onEdit((r) => updatePosition(r, position.id, { role }))}
-            autoFocus={isNew}
-          />
+          <RoleNamesFields position={position} autoFocus={isNew} onEdit={onEdit} />
           <DatesFields
             entryId={position.id}
             dates={position.dates}

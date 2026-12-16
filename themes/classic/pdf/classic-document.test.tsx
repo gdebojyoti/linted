@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { renderableView } from "@/lib/resume/renderable-view";
 import { sampleResume } from "@/lib/resume/sample-resume";
+import { onlyRoleName } from "@/lib/resume/role-names";
 import type { CustomSection, DateRange, ExperienceEntry, Position, Resume, SkillsSection } from "@/lib/resume/types";
 import { layoutOf } from "@/lib/resume/layout";
 import { placeSections } from "@/lib/theme/place-sections";
@@ -68,7 +69,7 @@ function position(role: string, bullets: string[], dates: DateRange): Position {
   return {
     id: `${role}-position`,
     enabled: true,
-    role,
+    roleNames: onlyRoleName(`${role}-position`, role),
     dates,
     bullets: bullets.map((text, i) => ({ id: `${role}-${i}`, enabled: true, text, children: [] })),
   };

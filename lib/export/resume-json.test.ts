@@ -34,7 +34,10 @@ const resume: Resume = {
               {
                 id: "position-1",
                 enabled: true,
-                role: "Engineer",
+                roleNames: [
+                  { id: "role-1", text: "Engineer", selected: false },
+                  { id: "role-2", text: "Developer", selected: true },
+                ],
                 dates: { start: { year: 2022, month: 3, day: null }, current: true, end: null },
                 bullets: [
                   {
@@ -77,7 +80,10 @@ describe("resumeJson", () => {
                 positions: [
                   {
                     enabled: true,
-                    role: "Engineer",
+                    roleNames: [
+                      { text: "Engineer", selected: false },
+                      { text: "Developer", selected: true },
+                    ],
                     dates: { start: { year: 2022, month: 3, day: null }, current: true, end: null },
                     bullets: [
                       {

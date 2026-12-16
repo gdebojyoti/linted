@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { addBullet } from "./bullets";
 import { updateDates } from "./dates";
 import { addEntry } from "./entries";
-import { addPosition, deletePosition, setPositionEnabled, sortPositions, updatePosition } from "./positions";
+import { addPosition, deletePosition, setPositionEnabled, sortPositions } from "./positions";
 import { sampleResume } from "./sample-resume";
 import type { ExperienceEntry, Position, Resume } from "./types";
 
@@ -37,7 +37,7 @@ describe("addPosition", () => {
     expect(positionsOf(updated)[1]).toEqual({
       id: "new",
       enabled: true,
-      role: "",
+      roleNames: [{ id: "new-role-1", text: "", selected: true }],
       dates: { start: null, current: false, end: null },
       bullets: [],
     });
@@ -60,22 +60,16 @@ describe("a new Experience Entry", () => {
       enabled: true,
       company: "",
       location: "",
-      positions: [{ id: "id-2", enabled: true, role: "", dates: { start: null, current: false, end: null }, bullets: [] }],
+      positions: [
+        {
+          id: "id-2",
+          enabled: true,
+          roleNames: [{ id: "id-2-role-1", text: "", selected: true }],
+          dates: { start: null, current: false, end: null },
+          bullets: [],
+        },
+      ],
     });
-  });
-});
-
-describe("updatePosition", () => {
-  test("sets the role exactly as typed, leaving the rest", () => {
-    const updated = updatePosition(sampleResume, first, { role: " Staff Engineer" }, { now });
-
-    expect(positionsOf(updated)[0]).toEqual({ ...positionsOf(sampleResume)[0], role: " Staff Engineer" });
-    expect(entryOf(updated, "exp-northwind")).toEqual(entryOf(sampleResume, "exp-northwind"));
-  });
-
-  test("an unknown Position changes nothing", () => {
-    expect(updatePosition(sampleResume, "no-such-position", { role: "x" }, { now })).toBe(sampleResume);
-    expect(updatePosition(sampleResume, paystream, { role: "x" }, { now })).toBe(sampleResume);
   });
 });
 

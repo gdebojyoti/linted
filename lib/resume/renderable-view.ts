@@ -1,4 +1,5 @@
 import { hasDates } from "./dates";
+import { positionRole } from "./role-names";
 import type {
   Bullet,
   ContactEntry,
@@ -16,13 +17,18 @@ import type {
 
 /**
  * A stored shape as a Theme receives it: every `enabled` flag is gone,
- * because everything left is drawn.
+ * because everything left is drawn. A Position has one `role`, its selected
+ * role name, so a Theme never sees the others.
  */
 export type Rendered<T> = T extends (infer Item)[]
   ? Rendered<Item>[]
-  : T extends object
-    ? { [K in keyof T as K extends "enabled" ? never : K]: Rendered<T[K]> }
-    : T;
+  : T extends Position
+    ? RenderedPosition
+    : T extends object
+      ? { [K in keyof T as K extends "enabled" ? never : K]: Rendered<T[K]> }
+      : T;
+
+export type RenderedPosition = Rendered<Omit<Position, "roleNames">> & { role: string };
 
 export type RenderedSection = Rendered<Section>;
 
@@ -139,11 +145,11 @@ function renderExperienceEntry(entry: ExperienceEntry): Rendered<ExperienceEntry
   return rendered.company !== "" || rendered.location !== "" || rendered.positions.length > 0 ? rendered : null;
 }
 
-function renderPosition(position: Position): Rendered<Position> | null {
+function renderPosition(position: Position): RenderedPosition | null {
   if (!position.enabled) return null;
   const rendered = {
     id: position.id,
-    role: trimmed(position.role),
+    role: trimmed(positionRole(position)),
     dates: position.dates,
     bullets: renderBullets(position.bullets),
   };

@@ -2,11 +2,12 @@ import { editEntry, editPosition, editSections, type EditOptions } from "./edit-
 import { emptyPosition } from "./empty-entry";
 import type { AddOptions } from "./entries";
 import { sortedPositions } from "./position-dates";
-import type { ExperienceEntry, Position, Resume } from "./types";
+import type { ExperienceEntry, Resume } from "./types";
 
 // Position operations: the roles held at an Experience Entry's company. A
 // Position's dates and Bullets use the Entry functions, given the Position's
-// id (dates.ts, bullets.ts). An Entry always has at least one Position, and
+// id (dates.ts, bullets.ts), and its role names have their own
+// (role-names.ts). An Entry always has at least one Position, and
 // Positions are never reordered except by sortPositions.
 
 /** The Resume with an Empty, Enabled Position added at the bottom of the Entry's Positions. */
@@ -23,24 +24,6 @@ export function addPosition(
   );
 }
 
-/** A Position's plain-text fields. */
-export type PositionChanges = Partial<Pick<Position, "role">>;
-
-/** The Resume with a Position's role changed, stored exactly as typed. */
-export function updatePosition(
-  resume: Resume,
-  positionId: string,
-  { role }: PositionChanges,
-  options: EditOptions = {},
-): Resume {
-  return editPositions(
-    resume,
-    positionId,
-    (position) => ({ ...position, role: role ?? position.role }),
-    options,
-  );
-}
-
 /** The Resume with the Position Enabled or Disabled. Its Bullets keep their own states. */
 export function setPositionEnabled(
   resume: Resume,
@@ -48,7 +31,14 @@ export function setPositionEnabled(
   enabled: boolean,
   options: EditOptions = {},
 ): Resume {
-  return editPositions(resume, positionId, (position) => ({ ...position, enabled }), options);
+  return editSections(
+    resume,
+    (section) =>
+      section.type === "experience"
+        ? editPosition(section, positionId, (position) => ({ ...position, enabled }))
+        : section,
+    options,
+  );
 }
 
 /**
@@ -102,20 +92,6 @@ function editExperienceEntry(
   return editSections(
     resume,
     (section) => (section.type === "experience" ? editEntry(section, entryId, edit) : section),
-    options,
-  );
-}
-
-function editPositions(
-  resume: Resume,
-  positionId: string,
-  edit: (position: Position) => Position,
-  options: EditOptions,
-): Resume {
-  return editSections(
-    resume,
-    (section) =>
-      section.type === "experience" ? editPosition(section, positionId, edit) : section,
     options,
   );
 }

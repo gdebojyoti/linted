@@ -14,9 +14,9 @@ export function copyTitle(title: string): string {
 
 /**
  * A Duplicate: a full, independent copy of the Resume (CONTEXT.md). The
- * Resume and every Section, Entry, Position and Bullet in it get new ids, so nothing
- * links the two, and the Layout follows the Sections' new ids. Created and
- * last-edited are now. The given Resume is not changed.
+ * Resume and every Section, Entry, Position, role name and Bullet in it get new
+ * ids, so nothing links the two, and the Layout follows the Sections' new ids.
+ * Created and last-edited are now. The given Resume is not changed.
  */
 export function duplicateResume(
   resume: Resume,
@@ -55,6 +55,7 @@ function copyEntry(entry: Entry, newId: () => string): Entry {
     copy.positions = copy.positions.map((position) => ({
       ...position,
       id: newId(),
+      roleNames: position.roleNames.map((roleName) => ({ ...roleName, id: newId() })),
       bullets: copyBullets(position.bullets, newId),
     }));
   }

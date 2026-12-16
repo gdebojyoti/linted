@@ -3,6 +3,7 @@ import { layoutOf } from "@/lib/resume/layout";
 import { renderableView } from "@/lib/resume/renderable-view";
 import { sampleResume } from "@/lib/resume/sample-resume";
 import { setThemeOption, themeOptionsOf } from "@/lib/resume/theme-options";
+import { onlyRoleName } from "@/lib/resume/role-names";
 import type { CustomSection, DateRange, ExperienceEntry, Layout, Position, Resume, Section, SkillsSection } from "@/lib/resume/types";
 import { placeSections } from "@/lib/theme/place-sections";
 import { LEDGER_LAYOUT } from "@/themes/ledger/default-layout";
@@ -55,7 +56,7 @@ function position(role: string, bullets: string[], dates: DateRange): Position {
   return {
     id: `${role}-position`,
     enabled: true,
-    role,
+    roleNames: onlyRoleName(`${role}-position`, role),
     dates,
     bullets: bullets.map((text, i) => ({ id: `${role}-${i}`, enabled: true, text, children: [] })),
   };

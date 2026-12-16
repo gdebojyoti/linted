@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 import { formatDateRange } from "@/lib/format/date-range";
 import { currentLabel } from "@/lib/resume/current-label";
 import { positionsDateRange, positionsOutOfOrder } from "@/lib/resume/position-dates";
-import { addPosition, deletePosition, sortPositions, updatePosition } from "@/lib/resume/positions";
-import type { DateRange, ExperienceEntry, ResumeEdit } from "@/lib/resume/types";
+import { addPosition, deletePosition, sortPositions } from "@/lib/resume/positions";
+import { positionRole } from "@/lib/resume/role-names";
+import type { DateRange, ExperienceEntry, Position, ResumeEdit } from "@/lib/resume/types";
 import { updateExperienceEntry } from "@/lib/resume/update-experience-entry";
 import { AddEntryButton } from "./add-entry-button";
 import { BulletsFields } from "./bullets-fields";
@@ -16,16 +17,22 @@ import { DatesFields } from "./dates-fields";
 import { EntryCard } from "./entry-card";
 import type { EntryCardProps } from "./entry-card-list";
 import { PositionCard } from "./position-card";
+import { RoleNamesFields } from "./role-names-fields";
+
+/** What screen readers call a Position: "Staff Engineer position", or "Position 2" while its role is blank. */
+function positionName(position: Position, index: number): string {
+  const role = positionRole(position).trim();
+  return role ? `${role} position` : `Position ${index + 1}`;
+}
 
 /**
  * An Experience Entry: a company, and the Positions held there. Its card's
  * header line shows the company, then the role, or "3 positions" when two or
  * more are Enabled, and "Current" or the dates its Enabled Positions cover.
  *
- * With one Position the card looks as it did before Positions existed:
- * Company, Role, Location, dates and Bullets, then "Add position". With two
- * or more, Company and Location come first, then a card per Position, one
- * open at a time. Adding one puts it at the bottom, open, with focus on Role.
+ * Company and Location come first, side by side. With one Position, its
+ * role (RoleNamesFields), dates and Bullets follow, then "Add position". With
+ * two or more, a card per Position follows, one open at a time. Adding one puts it at the bottom, open, with focus on Role.
  * Positions are never reordered on their own: while they're out of date
  * order, "Sort by date" offers to sort them. A new Entry has focus on Company.
  */
@@ -85,7 +92,6 @@ export function ExperienceEntryCard({
       meta={range.current ? <Badge>Current</Badge> : formatDateRange(range)}
     >
       <div className="flex flex-col gap-4">
-        {/* Company stays first in both forms, so it isn't remade (and refocused) when the form changes. */}
         <div className="grid grid-cols-2 gap-3">
           <TextField
             label="Company"
@@ -94,32 +100,16 @@ export function ExperienceEntryCard({
             onChange={(company) => onEdit((r) => updateExperienceEntry(r, entry.id, { company }))}
             autoFocus={isNew}
           />
-          {single ? (
-            <TextField
-              key="role"
-              label="Role"
-              placeholder="e.g. Backend Engineer"
-              value={single.role}
-              onChange={(role) => onEdit((r) => updatePosition(r, single.id, { role }))}
-            />
-          ) : (
-            <TextField
-              key="location"
-              label="Location"
-              placeholder="e.g. London, UK"
-              value={entry.location}
-              onChange={(location) => onEdit((r) => updateExperienceEntry(r, entry.id, { location }))}
-            />
-          )}
+          <TextField
+            label="Location"
+            placeholder="e.g. London, UK"
+            value={entry.location}
+            onChange={(location) => onEdit((r) => updateExperienceEntry(r, entry.id, { location }))}
+          />
         </div>
         {single ? (
           <>
-            <TextField
-              label="Location"
-              placeholder="e.g. London, UK"
-              value={entry.location}
-              onChange={(location) => onEdit((r) => updateExperienceEntry(r, entry.id, { location }))}
-            />
+            <RoleNamesFields position={single} onEdit={onEdit} />
             <DatesFields
               entryId={single.id}
               dates={single.dates}
@@ -139,7 +129,7 @@ export function ExperienceEntryCard({
                   <PositionCard
                     key={position.id}
                     position={position}
-                    name={position.role.trim() ? `${position.role.trim()} position` : `Position ${index + 1}`}
+                    name={positionName(position, index)}
                     expanded={position.id === openId}
                     onToggle={() => setOpenId(position.id === openId ? null : position.id)}
                     onDelete={() => remove(position.id)}

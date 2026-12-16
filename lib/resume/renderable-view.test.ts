@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { newResume } from "./new-resume";
 import { renderableView, type RenderedSection } from "./renderable-view";
+import { onlyRoleName } from "./role-names";
 import { sampleResume } from "./sample-resume";
 import type {
   Bullet,
@@ -61,12 +62,19 @@ function experienceEntry({
   dates = noDates,
   bullets = [],
   positions,
-}: Partial<ExperienceEntry> & Partial<Pick<Position, "role" | "dates" | "bullets">> = {}): ExperienceEntry {
+}: Partial<ExperienceEntry> & Partial<Pick<Position, "dates" | "bullets">> & { role?: string } = {}): ExperienceEntry {
   return { id, enabled, company, location, positions: positions ?? [position({ id: `${id}-position`, role, dates, bullets })] };
 }
 
-function position(overrides: Partial<Position> = {}): Position {
-  return { id: "position", enabled: true, role: "", dates: noDates, bullets: [], ...overrides };
+function position({ role = "", ...overrides }: Partial<Position> & { role?: string } = {}): Position {
+  return {
+    id: "position",
+    enabled: true,
+    roleNames: onlyRoleName("position", role),
+    dates: noDates,
+    bullets: [],
+    ...overrides,
+  };
 }
 
 function bullet(text: string, children: Bullet[] = [], overrides: Partial<Bullet> = {}): Bullet {
@@ -446,6 +454,20 @@ describe("renderableView", () => {
       expect(renderableView(resume).sections[0].entries).toEqual([
         { id: "job", company: "Acme", location: "", positions: [] },
       ]);
+    });
+
+    test("a Position comes out with its selected role name only, even when that one is blank", () => {
+      const roles = (selected: string) => {
+        const roleNames = ["Engineer", " Developer ", ""].map((text) => ({ id: text, text, selected: text === selected }));
+        const entry = experienceEntry({ company: "Acme", positions: [position({ roleNames, dates })] });
+        return renderableView(resumeWith(experience([entry]))).sections[0].entries;
+      };
+      const rendered = (role: string) => [
+        { id: "job", company: "Acme", location: "", positions: [{ id: "position", role, dates, bullets: [] }] },
+      ];
+
+      expect(roles(" Developer ")).toEqual(rendered("Developer"));
+      expect(roles("")).toEqual(rendered(""));
     });
 
     test("a Position alone is enough for an Entry to render", () => {
