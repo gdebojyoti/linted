@@ -25,7 +25,9 @@ const NEW_URL = "https://";
  * markers around the caret when nothing is selected. Null when there's
  * nothing to change.
  *
- * Bold and italic are removed from text that already has them. Links are
+ * Bold and italic are removed from text that already has them, except that a
+ * caret right before the closing markers moves past them, to carry on typing
+ * without the formatting. Links are
  * only added: a selection with a link in it, or inside one, is left alone.
  */
 export function formatProse(source: string, start: number, end: number, format: ProseFormat): ProseEdit | null {
@@ -38,6 +40,11 @@ function toggleEmphasis(source: string, selection: Range, format: Emphasis): Pro
   const marker = MARKERS[format];
   const spans = proseSpans(source);
   const sameFormat = spans.filter((span) => span.type === format);
+
+  if (selection.start === selection.end) {
+    const past = pastClosingMarkers(source, selection.start, spans, format);
+    if (past !== null) return { start: past, end: past, insert: "", selectionStart: past, selectionEnd: past };
+  }
 
   const around = sameFormat.findLast((span) => isInside(source, selection, span));
   if (around) return removeMarkers(source, around, selection);
@@ -91,6 +98,35 @@ function isInside(source: string, { start, end }: Range, span: ProseSpan): boole
   while (start < end && source[start] === "*") start++;
   while (end > start && source[end - 1] === "*") end--;
   return start < end && span.start <= start && end <= span.end;
+}
+
+/**
+ * Where the caret goes to leave the formatting it's at the end of, or null
+ * when it isn't right before the closing markers.
+ */
+function pastClosingMarkers(source: string, caret: number, spans: ProseSpan[], format: Emphasis): number | null {
+  // In `***both***` either can close first: `***both** more*` is as good as
+  // `***both* more**`. It's parsed as italic inside bold, so bold closing
+  // first, and italic closing after it, are found here.
+  for (const bold of spans.filter((span) => span.type === "bold")) {
+    const italic = spans.find(
+      (span) => span.type === "italic" && span.start === bold.contentStart && span.end === bold.contentEnd,
+    );
+    if (!italic) continue;
+    if (format === "bold" && caret === italic.contentEnd) return caret + MARKERS.bold.length;
+    if (format === "italic" && caret === bold.end - MARKERS.italic.length) return bold.end;
+  }
+
+  // Only the markers of formatting inside it may be in between, and there has
+  // to be text before the caret: `***|***` is empty markers.
+  const closing = spans.findLast(
+    (span) =>
+      span.type === format &&
+      /[^*]/.test(source.slice(span.contentStart, caret)) &&
+      caret <= span.contentEnd &&
+      /^\**$/.test(source.slice(caret, span.contentEnd)),
+  );
+  return closing ? closing.end : null;
 }
 
 /** Removes the span's markers, and keeps the same text selected. */

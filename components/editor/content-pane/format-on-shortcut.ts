@@ -26,7 +26,9 @@ export function formatOnShortcut(event: KeyboardEvent<HTMLTextAreaElement>) {
   const edit = formatProse(field.value, field.selectionStart, field.selectionEnd, format);
   if (!edit) return;
   field.setSelectionRange(edit.start, edit.end);
-  if (edit.insert === "") document.execCommand("delete");
-  else document.execCommand("insertText", false, edit.insert);
+  // Some edits only move the caret, and "delete" with nothing selected would
+  // delete the character before it.
+  if (edit.insert !== "") document.execCommand("insertText", false, edit.insert);
+  else if (edit.start < edit.end) document.execCommand("delete");
   field.setSelectionRange(edit.selectionStart, edit.selectionEnd);
 }

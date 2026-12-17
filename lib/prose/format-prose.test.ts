@@ -88,6 +88,24 @@ describe("formatProse", () => {
       expect(format("Cut **late|ncy**", "bold")).toBe("Cut late|ncy");
     });
 
+    test("are finished when the caret is right before the closing markers, which it moves past", () => {
+      expect(format("Cut **latency|**", "bold")).toBe("Cut **latency**|");
+      expect(format("Cut *latency|* now", "italic")).toBe("Cut *latency*| now");
+    });
+
+    test("are finished one at a time when text has both", () => {
+      expect(format("***both|***", "bold")).toBe("***both**|*");
+      expect(format("***both**|*", "italic")).toBe("***both***|");
+      expect(format("***both|***", "italic")).toBe("***both*|**");
+      expect(format("***both*|**", "bold")).toBe("***both***|");
+    });
+
+    test("finishing the outer one finishes the one inside it too", () => {
+      expect(format("**one *two|***", "bold")).toBe("**one *two***|");
+      expect(format("*one **two|***", "italic")).toBe("*one **two***|");
+      expect(format("**one *two|***", "italic")).toBe("**one *two*|**");
+    });
+
     test("selected spaces count as nothing selected", () => {
       expect(format("a| |b", "bold")).toBe("a**|** b");
     });
