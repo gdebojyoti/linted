@@ -27,6 +27,8 @@ describe("parseProse", () => {
       expect(parseProse("**a *b* c**")).toEqual([bold(text("a "), italic(text("b")), text(" c"))]);
       expect(parseProse("*a **b** c*")).toEqual([italic(text("a "), bold(text("b")), text(" c"))]);
       expect(parseProse("***both***")).toEqual([bold(italic(text("both")))]);
+      expect(parseProse("***a** b*")).toEqual([italic(bold(text("a")), text(" b"))]);
+      expect(parseProse("***a* b**")).toEqual([bold(italic(text("a")), text(" b"))]);
     });
 
     test("unmatched asterisks stay as typed", () => {
