@@ -111,6 +111,34 @@ describe("formatProse", () => {
     });
   });
 
+  describe("backslashes beside the new markers", () => {
+    test("at the end of the selected text are doubled, so they don't escape the markers", () => {
+      expect(format("In |C:\\tmp\\| now", "bold")).toBe("In **|C:\\tmp\\\\|** now");
+      expect(format("In |C:\\tmp\\| now", "italic")).toBe("In *|C:\\tmp\\\\|* now");
+      expect(format("In |C:\\tmp\\| now", "link")).toBe("In [C:\\tmp\\\\](|https://|) now");
+    });
+
+    test("before the selected text or the caret are doubled too", () => {
+      expect(format("a\\|word|", "bold")).toBe("a\\\\**|word|**");
+      expect(format("a\\|word|", "link")).toBe("a\\\\[word](|https://|)");
+      expect(format("a\\|", "bold")).toBe("a\\\\**|**");
+    });
+
+    test("already doubled are left alone", () => {
+      expect(format("|a\\\\|", "bold")).toBe("**|a\\\\|**");
+      expect(format("a\\\\|word|", "bold")).toBe("a\\\\**|word|**");
+    });
+
+    test("that escape a character stay with it", () => {
+      expect(format("\\|*word|", "bold")).toBe("**|\\*word|**");
+      expect(format("|word\\|* more", "bold")).toBe("**|word\\*|** more");
+    });
+
+    test("don't stop the formatting being removed again", () => {
+      expect(format("In **|C:\\tmp\\\\|** now", "bold")).toBe("In |C:\\tmp\\\\| now");
+    });
+  });
+
   describe("links", () => {
     test("the selected text becomes the label, and https:// is selected", () => {
       expect(format("See |my notes |here", "link")).toBe("See [my notes](|https://|) here");

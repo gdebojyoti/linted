@@ -32,7 +32,7 @@ const NEW_URL = "https://";
  */
 export function formatProse(source: string, start: number, end: number, format: ProseFormat): ProseEdit | null {
   // Spaces stay outside the markers, as "**word **" isn't bold.
-  const selection = trimRange(source, { start, end });
+  const selection = keepEscapesWhole(source, trimRange(source, { start, end }));
   return format === "link" ? addLink(source, selection) : toggleEmphasis(source, selection, format);
 }
 
@@ -55,11 +55,13 @@ function toggleEmphasis(source: string, selection: Range, format: Emphasis): Pro
   // through, and joins up with the same formatting in it or beside it.
   const whole = growToWholeSpans(selection, spans, format);
   const inside = sameFormat.filter((span) => span.start >= whole.start && span.end <= whole.end);
-  const content = withoutMarkers(source, whole, inside);
-  const selectionStart = whole.start + marker.length;
+  const before = extraBackslash(source.slice(0, whole.start));
+  const text = withoutMarkers(source, whole, inside);
+  const content = text + extraBackslash(text);
+  const selectionStart = whole.start + before.length + marker.length;
   return {
     ...whole,
-    insert: marker + content + marker,
+    insert: before + marker + content + marker,
     selectionStart,
     selectionEnd: selectionStart + content.length,
   };
@@ -71,10 +73,12 @@ function addLink(source: string, selection: Range): ProseEdit | null {
   if (spans.some((span) => span.type === "link" && overlaps({ start, end }, span))) return null;
 
   // A "]" would end the label early, unless it's escaped already.
-  const label = source.slice(start, end).replace(/\\.|\]/g, (match) => (match === "]" ? "\\]" : match));
-  const labelStart = start + 1;
+  const escaped = source.slice(start, end).replace(/\\.|\]/g, (match) => (match === "]" ? "\\]" : match));
+  const label = escaped + extraBackslash(escaped);
+  const before = extraBackslash(source.slice(0, start));
+  const labelStart = start + before.length + 1;
   const urlStart = labelStart + label.length + 2;
-  const insert = `[${label}](${NEW_URL})`;
+  const insert = `${before}[${label}](${NEW_URL})`;
   return label === ""
     ? { start, end, insert, selectionStart: labelStart, selectionEnd: labelStart }
     : { start, end, insert, selectionStart: urlStart, selectionEnd: urlStart + NEW_URL.length };
@@ -85,6 +89,23 @@ function trimRange(source: string, { start, end }: Range): Range {
   const text = source.slice(start, end);
   if (text.trim() === "") return { start, end: start };
   return { start: end - text.trimStart().length, end: start + text.trimEnd().length };
+}
+
+/** The range grown so that neither end comes between a backslash and the character it escapes. */
+function keepEscapesWhole(source: string, { start, end }: Range): Range {
+  const splitsEscape = (i: number) => /^[*[\]\\]/.test(source.slice(i)) && extraBackslash(source.slice(0, i)) !== "";
+  const grownStart = splitsEscape(start) ? start - 1 : start;
+  if (start === end) return { start: grownStart, end: grownStart };
+  return { start: grownStart, end: splitsEscape(end) ? end + 1 : end };
+}
+
+/**
+ * The backslash to add after `text` so that it doesn't escape a marker put
+ * there: `\\` shows as one "\". Empty when none is needed.
+ */
+function extraBackslash(text: string): string {
+  const backslashes = text.length - text.replace(/\\+$/, "").length;
+  return backslashes % 2 === 1 ? "\\" : "";
 }
 
 /** Whether the range and the span share any text, or the span has the caret in it. */
@@ -153,11 +174,12 @@ function toggleEmptyMarkers(source: string, caret: number, format: Emphasis): Pr
     const start = caret - length;
     return { start, end: caret + length, insert: "", selectionStart: start, selectionEnd: start };
   }
-  const inner = caret + length;
+  const before = extraBackslash(source.slice(0, caret));
+  const inner = caret + before.length + length;
   return {
     start: caret,
     end: caret,
-    insert: MARKERS[format].repeat(2),
+    insert: before + MARKERS[format].repeat(2),
     selectionStart: inner,
     selectionEnd: inner,
   };
