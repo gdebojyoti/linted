@@ -14,7 +14,11 @@ const FORMATS: Record<string, ProseFormat> = { b: "bold", i: "italic", k: "link"
 export function formatOnShortcut(event: KeyboardEvent<HTMLTextAreaElement>) {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
   const modifier = isMac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
-  const format = FORMATS[event.key.toLowerCase()];
+  // On a layout with no Latin letters (e.g. Russian), the key's place on the
+  // keyboard says which it is. Elsewhere the letter does, as on Dvorak the
+  // key in the place of B is X.
+  const letter = /^[a-z]$/i.test(event.key) ? event.key : event.code.replace("Key", "");
+  const format = FORMATS[letter.toLowerCase()];
   if (!format || !modifier || event.shiftKey || event.altKey) return;
 
   // Holding the keys down shouldn't switch the formatting on and off, but
